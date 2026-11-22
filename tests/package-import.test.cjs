@@ -402,4 +402,37 @@ test('Unconvertible checker languages remain unselected and cannot be blindly ch
     await close();
   }
 });
+test('Dropping a package only selects it until explicit registration and invalid drops preserve the selection', async () => {
+  const { host, close } = await setup();
+  async function drop(files) {
+    const event = new window.Event('drop', { bubbles: true, cancelable: true });
+    Object.defineProperty(event, 'dataTransfer', {
+      value: {
+        types: ['Files'],
+        files,
+        items: files.map(() => ({ kind: 'file' })),
+      },
+    });
+    await act(async () =>
+      host.querySelector('[data-file-drop-zone]').dispatchEvent(event),
+    );
+    assert.equal(event.defaultPrevented, true);
+  }
+  try {
+    await drop([new window.File(['package'], 'dropped.ZIP')]);
+    assert.match(host.textContent, /dropped.ZIP/);
+    assert.equal(
+      requests.some((row) => row.options.method === 'POST'),
+      false,
+    );
+    await drop([new window.File(['invalid'], 'not-a-package.cpp')]);
+    assert.match(host.textContent, /지원하지 않는 파일 형식/);
+    assert.match(host.textContent, /dropped.ZIP/);
+    await click(host, '문제 등록');
+    const request = requests.find((row) => row.url.startsWith('/imports?'));
+    assert.equal(request.options.body.name, 'dropped.ZIP');
+  } finally {
+    await close();
+  }
+});
 after(() => dom.window.close());

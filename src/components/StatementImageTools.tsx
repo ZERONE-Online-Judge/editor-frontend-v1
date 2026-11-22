@@ -8,6 +8,8 @@ import {
   type ReactNode,
 } from 'react';
 import { createPortal } from 'react-dom';
+import { FileDropZone } from './FileDropZone';
+import { useFileDrop } from '../lib/useFileDrop';
 import {
   imageEditContextMatches,
   insertStatementImage,
@@ -131,22 +133,30 @@ function ImageDialog({
             </p>
           )}
           {onUpload && (
-            <label
-              className={`statement-image-upload ${locked ? 'is-disabled' : ''}`}
+            <FileDropZone
+              accept="image/png,image/jpeg,image/webp,.png,.jpg,.jpeg,.webp"
+              disabled={locked}
+              onFiles={(files) => onUpload(files[0])}
+              label="이미지를 끌어 놓으세요"
+              hint="PNG · JPEG · WEBP 이미지 한 개를 추가합니다."
             >
-              새 이미지 업로드
-              <input
-                aria-label="새 이미지 업로드"
-                type="file"
-                accept="image/png,image/jpeg,image/webp"
-                disabled={locked}
-                onChange={(e) => {
-                  const file = e.currentTarget.files?.[0];
-                  e.currentTarget.value = '';
-                  if (file) onUpload(file);
-                }}
-              />
-            </label>
+              <label
+                className={`statement-image-upload ${locked ? 'is-disabled' : ''}`}
+              >
+                새 이미지 업로드
+                <input
+                  aria-label="새 이미지 업로드"
+                  type="file"
+                  accept="image/png,image/jpeg,image/webp"
+                  disabled={locked}
+                  onChange={(e) => {
+                    const file = e.currentTarget.files?.[0];
+                    e.currentTarget.value = '';
+                    if (file) onUpload(file);
+                  }}
+                />
+              </label>
+            </FileDropZone>
           )}
           <p className="statement-image-help">
             PNG · JPEG · WEBP, 최대 16MiB. 붙여넣거나 편집 영역에 끌어 놓아도
@@ -484,9 +494,20 @@ export default function StatementImageTools(props: StatementImageToolsProps) {
       if (mounted.current) setBusy(false);
     }
   }
+  const fileDrop = useFileDrop({
+    accept: 'image/png,image/jpeg,image/webp,.png,.jpg,.jpeg,.webp',
+    disabled: readOnly || !props.onUpload || busy,
+    onFiles: async (files, event) => {
+      capture(event?.target ?? null);
+      await upload(files[0], currentContext());
+    },
+    onReject: setNotice,
+  });
   return (
     <div
       className="statement-image-tools"
+      data-file-drop-zone=""
+      data-file-drop-active={fileDrop.isDragging || undefined}
       onSelectCapture={(e) => capture(e.target)}
       onFocusCapture={(e) => capture(e.target)}
       onPasteCapture={(e) => {
@@ -499,20 +520,10 @@ export default function StatementImageTools(props: StatementImageToolsProps) {
         capture(e.target);
         void upload(file, currentContext());
       }}
-      onDragOverCapture={(e) => {
-        if (
-          !readOnly &&
-          props.onUpload &&
-          e.dataTransfer.types.includes('Files')
-        )
-          e.preventDefault();
-      }}
-      onDropCapture={(e) => {
-        if (readOnly || !props.onUpload || !e.dataTransfer.files.length) return;
-        e.preventDefault();
-        capture(e.target);
-        void upload(e.dataTransfer.files[0], currentContext());
-      }}
+      onDragEnterCapture={fileDrop.dropProps.onDragEnter}
+      onDragOverCapture={fileDrop.dropProps.onDragOver}
+      onDragLeaveCapture={fileDrop.dropProps.onDragLeave}
+      onDropCapture={fileDrop.dropProps.onDrop}
     >
       {props.children}
       {!readOnly && (
@@ -528,7 +539,7 @@ export default function StatementImageTools(props: StatementImageToolsProps) {
           >
             <span aria-hidden="true">▧</span> 이미지 추가·관리
           </button>
-          <span>커서 위치에 삽입 · 정렬과 크기 조절</span>
+          <span>이미지를 끌어 놓거나 붙여넣기 · 정렬과 크기 조절</span>
         </div>
       )}
       {notice && (

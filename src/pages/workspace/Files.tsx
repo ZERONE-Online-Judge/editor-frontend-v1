@@ -1,8 +1,9 @@
 import Pagination from '../../components/Pagination';
 import { usePagination } from '../../lib/pagination';
 import Select from '../../components/Select';
+import { FileDropZone } from '../../components/FileDropZone';
 import { can } from '../../lib/permissions';
-import { useEffect, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import {
   blobPreview,
@@ -46,6 +47,18 @@ export default function Files({ solutions = false }: { solutions?: boolean }) {
     data.problem,
     solutions ? 'edit_solutions' : 'edit_files',
   );
+  const uploadScope = useRef({
+    active: true,
+    editable,
+    problemId: data.problem.id,
+  });
+  useLayoutEffect(() => {
+    const owner = { active: true, editable, problemId: data.problem.id };
+    uploadScope.current = owner;
+    return () => {
+      owner.active = false;
+    };
+  }, [data.problem.id, editable, solutions]);
   const [editing, setEditing] = useState<SourceFile | null | false>(false);
   const [searchParams, setSearchParams] = useSearchParams();
   const requestedName = searchParams.get('file') || '';
@@ -59,6 +72,7 @@ export default function Files({ solutions = false }: { solutions?: boolean }) {
   const [removingSolution, setRemovingSolution] = useState(false);
   const [reusing, setReusing] = useState(false);
   const [busy, setBusy] = useState(false);
+  const uploading = useRef(false);
   const [category, setCategory] = useState('all');
   const [selection, setSelection] = useState<{
     problemId: string;
@@ -104,6 +118,12 @@ export default function Files({ solutions = false }: { solutions?: boolean }) {
     setEditing(file);
   }
   async function addFiles(files: File[]) {
+    if (!editable || busy || uploading.current || !files.length) return;
+    const owner = uploadScope.current;
+    const current = () =>
+      owner.active && owner.editable && uploadScope.current === owner;
+    if (!current()) return;
+    uploading.current = true;
     setBusy(true);
     try {
       const names = new Set([
@@ -118,8 +138,13 @@ export default function Files({ solutions = false }: { solutions?: boolean }) {
         names.add(file.name);
         if (solutions && inferLanguage(file.name) === 'text')
           throw new Error(`${file.name}: 실행 가능한 풀이 소스를 올리세요.`);
-        const blob = await upload(data.problem.id, file);
+      }
+      for (const file of files) {
+        if (!current()) return;
+        const blob = await upload(owner.problemId, file);
+        if (!current()) return;
         mutate((d) => {
+          if (!current()) return;
           const entry = {
             name: file.name,
             kind: (/\.(png|jpg|jpeg|gif|webp|svg|avif)$/i.test(file.name)
@@ -135,11 +160,12 @@ export default function Files({ solutions = false }: { solutions?: boolean }) {
           else d.files[file.name] = entry;
         });
       }
-      notify('파일을 추가했습니다. 작업 사본을 저장하세요.');
+      if (current()) notify('파일을 추가했습니다. 작업 사본을 저장하세요.');
     } catch (e) {
-      notify((e as Error).message, true);
+      if (current()) notify((e as Error).message, true);
     } finally {
-      setBusy(false);
+      uploading.current = false;
+      if (uploadScope.current.active) setBusy(false);
     }
   }
   function remove() {
@@ -195,21 +221,6 @@ export default function Files({ solutions = false }: { solutions?: boolean }) {
                 전체 검증으로 이동
               </Link>
             )}
-            <label className={`button ${!editable || busy ? 'disabled' : ''}`}>
-              <Icon name="upload" />
-              파일 올리기
-              <input
-                type="file"
-                className="sr-only"
-                multiple
-                disabled={!editable || busy}
-                onChange={(e) => {
-                  const files = Array.from(e.target.files || []);
-                  void addFiles(files);
-                  e.target.value = '';
-                }}
-              />
-            </label>
             <button
               className="button primary"
               disabled={!editable}
@@ -220,6 +231,36 @@ export default function Files({ solutions = false }: { solutions?: boolean }) {
           </>
         }
       />
+      <FileDropZone
+        multiple
+        disabled={!editable || busy}
+        onFiles={addFiles}
+        label={solutions ? '풀이 파일을 끌어 놓으세요' : '파일을 끌어 놓으세요'}
+        hint={
+          busy
+            ? '파일을 올리고 있습니다…'
+            : solutions
+              ? '여러 풀이 소스를 한 번에 추가할 수 있습니다.'
+              : '소스 코드, 지문 이미지와 보조 자료를 여러 개 추가할 수 있습니다.'
+        }
+      >
+        <label className={`button ${!editable || busy ? 'disabled' : ''}`}>
+          <Icon name="upload" />
+          파일 선택
+          <input
+            aria-label={solutions ? '풀이 파일 선택' : '파일 선택'}
+            type="file"
+            className="sr-only"
+            multiple
+            disabled={!editable || busy}
+            onChange={(e) => {
+              const files = Array.from(e.target.files || []);
+              void addFiles(files);
+              e.target.value = '';
+            }}
+          />
+        </label>
+      </FileDropZone>
       {!solutions && (
         <div className="library-note">
           <Icon name="shield" />

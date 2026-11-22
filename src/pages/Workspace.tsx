@@ -383,14 +383,24 @@ export default function ProblemWorkspace() {
       setBusy(false);
     }
   }
-  const mutate = useCallback((fn: (d: ProblemDocument) => void) => {
-    setDoc((previous) => {
-      if (!previous) return previous;
-      const next = structuredClone(previous);
-      fn(next);
-      return next;
-    });
-  }, []);
+  const mutationProblemId = data?.problem.id;
+  const mutate = useCallback(
+    (fn: (d: ProblemDocument) => void) => {
+      // Route changes commit before the next workspace fetch returns. An old
+      // upload must not enqueue a write against the new problem's document,
+      // even when that fetch and upload settle in the same React batch.
+      if (!mutationProblemId || activeProblem.current !== mutationProblemId)
+        return;
+      setDoc((previous) => {
+        if (!previous || activeProblem.current !== mutationProblemId)
+          return previous;
+        const next = structuredClone(previous);
+        fn(next);
+        return next;
+      });
+    },
+    [mutationProblemId],
+  );
   const context = useMemo(
     () =>
       data && doc

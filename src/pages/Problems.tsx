@@ -1,6 +1,7 @@
 import Pagination from '../components/Pagination';
 import { usePagination } from '../lib/pagination';
 import Select from '../components/Select';
+import { FileDropZone } from '../components/FileDropZone';
 import { permissionsOf } from '../lib/permissions';
 import { useEffect, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
@@ -1394,21 +1395,43 @@ function ImportProblem({
               placeholder="a-plus-b"
             />
           </label>
-          <label className="upload-area">
-            <Icon name="upload" size={25} />
-            <strong>{file?.name || 'ZIP 파일 선택'}</strong>
-            <small>{file ? bytes(file.size) : 'ZIP 파일을 선택하세요.'}</small>
+          <FileDropZone
+            showSelection={false}
+            accept=".zip"
+            disabled={busy}
+            onFiles={(files) => {
+              setFile(files[0]);
+              setError('');
+            }}
+            label={file?.name || 'ZIP 파일을 끌어 놓으세요'}
+            hint={
+              file
+                ? `${bytes(file.size)} · 문제 등록을 눌러야 가져옵니다.`
+                : '파일을 선택한 뒤 내용을 확인하고 문제를 등록하세요.'
+            }
+          >
+            <label className={`button ${busy ? 'disabled' : ''}`}>
+              <Icon name="upload" />
+              ZIP 파일 선택
+              <input
+                aria-label="문제 패키지 ZIP 파일 선택"
+                className="sr-only"
+                type="file"
+                accept=".zip"
+                disabled={busy}
+                onChange={(e) => {
+                  setFile(e.target.files?.[0] || null);
+                  setError('');
+                  e.target.value = '';
+                }}
+              />
+            </label>
             <small>
               {limits
                 ? `ZIP 최대 ${packageSize(limits.archive_bytes)} · 파일당 ${packageSize(limits.entry_bytes)}`
                 : '업로드 한도 확인 중…'}
             </small>
-            <input
-              type="file"
-              accept=".zip"
-              onChange={(e) => setFile(e.target.files?.[0] || null)}
-            />
-          </label>
+          </FileDropZone>
           {file && limits && file.size > limits.archive_bytes && (
             <Notice tone="error">
               ZIP 파일은 {packageSize(limits.archive_bytes)} 이하여야 합니다.

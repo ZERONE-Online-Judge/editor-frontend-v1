@@ -5,6 +5,7 @@ const fs = require('node:fs'),
   Module = require('node:module'),
   ts = require('typescript');
 const { JSDOM } = require('jsdom');
+const { setImmediate } = require('node:timers');
 const dom = new JSDOM('<body></body>', { pretendToBeVisual: true });
 global.window = dom.window;
 global.document = dom.window.document;
@@ -21,6 +22,7 @@ window.HTMLDialogElement.prototype.close = function () {
 let context,
   uploads = [],
   blobs = [],
+  uploadOverride = null,
   previewOverride = null;
 const router = {
   useSearchParams: () => React.useState(() => new window.URLSearchParams()),
@@ -36,6 +38,7 @@ function source(relative) {
   loaded.paths = Module._nodeModulePaths(path.dirname(file));
   const native = loaded.require.bind(loaded);
   loaded.require = (id) => {
+    if (id.endsWith('.css')) return {};
     if (id.endsWith('/RecentExecutions'))
       return { __esModule: true, default: () => null };
     if (id === 'react-router-dom') return router;
@@ -58,6 +61,7 @@ function source(relative) {
         },
         upload: async (...args) => {
           uploads.push(args);
+          if (uploadOverride) return uploadOverride(...args);
           return { sha256: 'new', size: 20 };
         },
         blobPreview: async (problem, sha, signal) => {
@@ -398,12 +402,215 @@ async function mount(Component, props = {}) {
   await act(async () => root.render(React.createElement(Component, props)));
   return {
     host,
+    render: async () =>
+      act(async () => root.render(React.createElement(Component, props))),
     close: async () => {
       await act(async () => root.unmount());
       host.remove();
     },
   };
 }
+async function dropFiles(target, files) {
+  assert.ok(target, 'The file drop area must be visible');
+  const event = new window.Event('drop', { bubbles: true, cancelable: true });
+  Object.defineProperty(event, 'dataTransfer', {
+    value: {
+      types: ['Files'],
+      files,
+      items: files.map(() => ({ kind: 'file' })),
+    },
+  });
+  await act(async () => {
+    target.dispatchEvent(event);
+    await new Promise((resolve) => setImmediate(resolve));
+  });
+  assert.equal(event.defaultPrevented, true);
+}
+test('File drops reuse resource and solution upload rules and preserve existing sources', async () => {
+  uploads = [];
+  const doc = workspace();
+  const notices = [];
+  context.notify = (message) => notices.push(message);
+  const files = await mount(source('pages/workspace/Files.tsx').default);
+  try {
+    await dropFiles(files.host.querySelector('[data-file-drop-zone]'), [
+      new window.File(['code'], 'helper.cpp'),
+      new window.File(['resource'], 'notes.txt'),
+    ]);
+    assert.deepEqual(
+      uploads.map((row) => row[1].name),
+      ['helper.cpp', 'notes.txt'],
+    );
+    assert.equal(doc.files['helper.cpp'].kind, 'source');
+    assert.equal(doc.files['notes.txt'].kind, 'resource');
+    await dropFiles(files.host.querySelector('[data-file-drop-zone]'), [
+      new window.File(['uncommitted'], 'before-duplicate.cpp'),
+      new window.File(['replacement'], 'main.cpp'),
+    ]);
+    assert.equal(uploads.length, 2);
+    assert.equal(doc.files['before-duplicate.cpp'], undefined);
+    assert.equal(doc.files['main.cpp'].sha256, 'old');
+    assert.match(notices.at(-1), /같은 이름/);
+  } finally {
+    await files.close();
+  }
+  const solutions = await mount(source('pages/workspace/Files.tsx').default, {
+    solutions: true,
+  });
+  try {
+    await dropFiles(solutions.host.querySelector('[data-file-drop-zone]'), [
+      new window.File(['solution'], 'before-invalid.cpp'),
+      new window.File(['text'], 'not-a-solution.txt'),
+    ]);
+    assert.equal(uploads.length, 2);
+    assert.equal(doc.solutions['before-invalid.cpp'], undefined);
+    assert.match(notices.at(-1), /실행 가능한 풀이/);
+    await dropFiles(solutions.host.querySelector('[data-file-drop-zone]'), [
+      new window.File(['solution'], 'accepted.cpp'),
+    ]);
+    assert.equal(doc.solutions['accepted.cpp'].tag, 'OK');
+    assert.equal(doc.files['accepted.cpp'], undefined);
+    assert.equal(uploads.length, 3);
+  } finally {
+    await solutions.close();
+  }
+});
+test('Read-only file and test areas reject drops without uploading or mutating', async () => {
+  uploads = [];
+  const doc = workspace();
+  doc.testsets.tests.groups_enabled = false;
+  doc.testsets.tests.groups = {};
+  context.editable = false;
+  context.data.problem.role = 'READ';
+  const original = global.structuredClone(doc);
+  for (const component of ['Files', 'Tests']) {
+    const view = await mount(
+      source(`pages/workspace/${component}.tsx`).default,
+    );
+    try {
+      const zone = view.host.querySelector('[data-file-drop-zone]');
+      assert.equal(zone.getAttribute('aria-disabled'), 'true');
+      await dropFiles(zone, [new window.File(['test'], 'example.in')]);
+    } finally {
+      await view.close();
+    }
+  }
+  assert.deepEqual(uploads, []);
+  assert.deepEqual(doc, original);
+});
+test('Test file drops import pairs into the selected set and reject unmatched output or invalid extensions', async () => {
+  uploads = [];
+  const doc = workspace();
+  doc.testsets.tests.groups_enabled = false;
+  doc.testsets.tests.groups = {};
+  const notices = [];
+  context.notify = (message) => notices.push(message);
+  const view = await mount(source('pages/workspace/Tests.tsx').default);
+  try {
+    const zone = () => view.host.querySelector('[data-file-drop-zone]');
+    await dropFiles(zone(), [new window.File(['answer'], 'unmatched.out')]);
+    assert.deepEqual(uploads, []);
+    assert.match(notices.at(-1), /입력 파일이 없습니다/);
+    await dropFiles(zone(), [new window.File(['code'], 'program.cpp')]);
+    assert.deepEqual(uploads, []);
+    assert.match(
+      view.host.querySelector('[role=alert]').textContent,
+      /지원하지 않는 파일 형식/,
+    );
+    await dropFiles(zone(), [
+      new window.File(['1 2\r\n'], 'sample.in'),
+      new window.File(['3\r\n'], 'sample.out'),
+    ]);
+    assert.deepEqual(
+      uploads.map((row) => row[1].name),
+      ['sample.in', 'sample.out'],
+    );
+    assert.equal(doc.testsets.tests.tests['2'].description, 'sample');
+    assert.equal(doc.testsets.tests.tests['2'].sample, false);
+    assert.equal(doc.testsets.tests.tests['2'].input_sha, 'new');
+    assert.equal(doc.testsets.tests.tests['2'].answer_sha, 'new');
+    assert.match(notices.at(-1), /LF로 보정/);
+  } finally {
+    await view.close();
+  }
+});
+test('Pending file and test uploads cannot follow navigation, permission loss or unmount into another draft', async () => {
+  for (const component of ['Files', 'Tests']) {
+    for (const transition of ['navigate', 'revoke', 'unmount']) {
+      uploads = [];
+      const original = workspace();
+      original.testsets.tests.groups_enabled = false;
+      original.testsets.tests.groups = {};
+      const baseline = global.structuredClone(original);
+      const destination = global.structuredClone(original);
+      let activeDocument = original;
+      const notices = [];
+      context.notify = (message) => notices.push(message);
+      // Workspace's mutate callback targets the current document even when an
+      // older upload callback is still pending.
+      context.mutate = (change) => change(activeDocument);
+      let finish;
+      uploadOverride = () =>
+        new Promise((resolve) => {
+          finish = resolve;
+        });
+      const view = await mount(
+        source(`pages/workspace/${component}.tsx`).default,
+      );
+      let closed = false;
+      try {
+        await dropFiles(
+          view.host.querySelector('[data-file-drop-zone]'),
+          component === 'Files'
+            ? [
+                new window.File(['first'], 'first.cpp'),
+                new window.File(['second'], 'second.cpp'),
+              ]
+            : [
+                new window.File(['input'], 'pair.in'),
+                new window.File(['answer'], 'pair.out'),
+              ],
+        );
+        assert.equal(uploads.length, 1);
+        if (transition === 'unmount') {
+          await view.close();
+          closed = true;
+        } else {
+          if (transition === 'navigate') activeDocument = destination;
+          context = {
+            ...context,
+            document: activeDocument,
+            editable: transition !== 'revoke',
+            data: {
+              ...context.data,
+              problem: {
+                ...context.data.problem,
+                id: transition === 'navigate' ? 'other-problem' : 'fixture',
+                role: transition === 'revoke' ? 'READ' : 'WRITE',
+              },
+            },
+          };
+          await view.render();
+        }
+        await act(async () => {
+          finish({ sha256: 'stale-upload', size: 10 });
+          await new Promise((resolve) => setImmediate(resolve));
+        });
+        assert.equal(
+          uploads.length,
+          1,
+          `${component}/${transition}: no follow-up upload`,
+        );
+        assert.deepEqual(original, baseline);
+        assert.deepEqual(destination, baseline);
+        assert.deepEqual(notices, []);
+      } finally {
+        uploadOverride = null;
+        if (!closed) await view.close();
+      }
+    }
+  }
+});
 test('Reusing a file preserves its contents, Main uniqueness and publication links', () => {
   const doc = fixture();
   doc.solutions['previous.cpp'] = {

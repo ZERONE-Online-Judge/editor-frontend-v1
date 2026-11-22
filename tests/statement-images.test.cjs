@@ -608,3 +608,46 @@ test('image picker fallback uses a compact loading status without nested links o
   assert.match(thumbnail.textContent, /이미지를 불러오고 있습니다/);
   assert.equal(thumbnail.querySelector('a,button'), null);
 });
+test('image drops at the editor caret and in the image dialog each upload once and enforce one image', async () => {
+  let calls = 0;
+  await render({
+    onUpload: async () => {
+      calls++;
+      return { id: 'new', source: 'new.png', name: 'new.png' };
+    },
+  });
+  const png = () =>
+    new File(
+      [Buffer.from([137, 80, 78, 71, 13, 10, 26, 10, 0])],
+      'picture.png',
+      { type: 'image/png' },
+    );
+  async function drop(target, files) {
+    const event = new window.Event('drop', { bubbles: true, cancelable: true });
+    Object.defineProperty(event, 'dataTransfer', {
+      value: {
+        types: ['Files'],
+        files,
+        items: files.map(() => ({ kind: 'file' })),
+      },
+    });
+    await act(async () => {
+      target.dispatchEvent(event);
+      await new Promise((resolve) => setImmediate(resolve));
+    });
+    assert.equal(event.defaultPrevented, true);
+  }
+  const textarea = document.querySelector('textarea');
+  textarea.setSelectionRange(7, 7);
+  await drop(textarea, [png()]);
+  assert.equal(calls, 1);
+  assert.ok(changes[0].indexOf('<img') < changes[0].indexOf('last'));
+  await click('▧ 이미지 추가·관리');
+  const zone = document.querySelector('dialog [data-file-drop-zone]');
+  await drop(zone, [png(), png()]);
+  assert.equal(calls, 1);
+  assert.match(zone.textContent, /파일 하나/);
+  await drop(zone, [png()]);
+  assert.equal(calls, 2);
+  assert.equal(changes.length, 2);
+});

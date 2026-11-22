@@ -3,6 +3,7 @@ import Pagination from '../../components/Pagination';
 import RecentExecutions from '../../components/RecentExecutions';
 import { usePagination } from '../../lib/pagination';
 import Select from '../../components/Select';
+import { FileDropZone } from '../../components/FileDropZone';
 import { can } from '../../lib/permissions';
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
@@ -46,6 +47,25 @@ export default function Tests() {
     run,
     notify,
   } = useWorkspace();
+  const uploadScope = useRef({
+    active: true,
+    editable,
+    problemId: data.problem.id,
+    controller: new AbortController(),
+  });
+  useLayoutEffect(() => {
+    const owner = {
+      active: true,
+      editable,
+      problemId: data.problem.id,
+      controller: new AbortController(),
+    };
+    uploadScope.current = owner;
+    return () => {
+      owner.active = false;
+      owner.controller.abort();
+    };
+  }, [data.problem.id, editable]);
   const active = useRef(true);
   const latestDocument = useRef(doc);
   useLayoutEffect(() => {
@@ -68,6 +88,7 @@ export default function Tests() {
   const [groups, setGroups] = useState(false);
   const [reordering, setReordering] = useState(false);
   const [busy, setBusy] = useState(false);
+  const importing = useRef(false);
   const [panelContext, setPanelContext] = useState('');
   const [removal, setRemoval] = useState<{
     problemId: string;
@@ -284,7 +305,12 @@ export default function Tests() {
     }
   }
   async function importFiles(files: File[]) {
-    if (!editable || busy || !files.length) return;
+    if (!editable || busy || importing.current || !files.length) return;
+    const owner = uploadScope.current;
+    const current = () =>
+      owner.active && owner.editable && uploadScope.current === owner;
+    if (!current()) return;
+    importing.current = true;
     const target = selected;
     const signature = JSON.stringify(doc.testsets[target]);
     setBusy(true);
@@ -306,10 +332,13 @@ export default function Tests() {
       let index = Math.max(0, ...rows.map((t) => t.index)) + 1;
       const prepared: Test[] = [];
       for (const [name, pair] of pairs) {
-        const inp = await upload(data.problem.id, pair.input!);
+        if (!current()) return;
+        const inp = await upload(owner.problemId, pair.input!);
+        if (!current()) return;
         const ans = pair.answer
-          ? await upload(data.problem.id, pair.answer)
+          ? await upload(owner.problemId, pair.answer)
           : null;
+        if (!current()) return;
         const test: Test = {
           index: index++,
           input_sha: inp.sha256,
@@ -323,19 +352,21 @@ export default function Tests() {
         prepared.push(test);
       }
       const normalized = await normalizeTestBlobs(
-        data.problem.id,
+        owner.problemId,
         prepared.flatMap((test) =>
           [test.input_sha, test.answer_sha].filter(
             (hash): hash is string => !!hash,
           ),
         ),
+        owner.controller.signal,
       );
-      if (!active.current) return;
+      if (!current()) return;
       if (JSON.stringify(latestDocument.current.testsets[target]) !== signature)
         throw new Error(
           '파일을 준비하는 동안 테스트 자료가 변경되었습니다. 다시 업로드하세요.',
         );
       mutate((d) => {
+        if (!current()) return;
         if (JSON.stringify(d.testsets[target]) !== signature) return;
         for (const test of prepared) {
           if (test.input_sha)
@@ -349,9 +380,10 @@ export default function Tests() {
         '테스트 파일의 텍스트 줄바꿈을 LF로 보정해 작업 사본에 추가했습니다.',
       );
     } catch (e) {
-      if (active.current) notify((e as Error).message, true);
+      if (current()) notify((e as Error).message, true);
     } finally {
-      if (active.current) setBusy(false);
+      importing.current = false;
+      if (uploadScope.current.active) setBusy(false);
     }
   }
   return (
@@ -655,23 +687,6 @@ export default function Tests() {
                   <Icon name="folder" />
                   그룹 관리{doc.info.points_enabled ? ' · 서브태스크' : ''}
                 </button>
-                <label
-                  className={`button ${!editable || busy ? 'disabled' : ''}`}
-                >
-                  <Icon name="upload" />
-                  입출력 파일
-                  <input
-                    className="sr-only"
-                    type="file"
-                    accept=".in,.out,.a"
-                    multiple
-                    disabled={!editable || busy}
-                    onChange={(e) => {
-                      void importFiles(Array.from(e.target.files || []));
-                      e.target.value = '';
-                    }}
-                  />
-                </label>
                 <button
                   className="button"
                   disabled={!editable}
@@ -682,6 +697,33 @@ export default function Tests() {
                 </button>
               </div>
             </div>
+            <FileDropZone
+              multiple
+              accept=".in,.out,.a"
+              disabled={!editable || busy}
+              onFiles={importFiles}
+              label="입출력 파일을 끌어 놓으세요"
+              hint="같은 이름의 .in 입력과 .out 또는 .a 출력을 현재 테스트 세트에 추가합니다."
+            >
+              <label
+                className={`button ${!editable || busy ? 'disabled' : ''}`}
+              >
+                <Icon name="upload" />
+                입출력 파일 선택
+                <input
+                  aria-label="입출력 파일 선택"
+                  className="sr-only"
+                  type="file"
+                  accept=".in,.out,.a"
+                  multiple
+                  disabled={!editable || busy}
+                  onChange={(e) => {
+                    void importFiles(Array.from(e.target.files || []));
+                    e.target.value = '';
+                  }}
+                />
+              </label>
+            </FileDropZone>
             {rows.length ? (
               <>
                 <div className="download-panel">
