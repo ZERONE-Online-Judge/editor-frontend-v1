@@ -2,12 +2,16 @@ import Pagination from '../../components/Pagination';
 import { useRemotePage } from '../../lib/useRemotePage';
 import { requesterName } from '../../lib/jobHistory';
 import Select from '../../components/Select';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { api, post, time } from '../../lib/api';
 import { useAuth } from '../../lib/authContext';
 import type { Job, Publication, ZojContest } from '../../lib/types';
 import { Badge, Icon, Modal, Notice } from '../../components/ui';
 import ZojPackageUpdate, { type ZojUpdateTarget } from './ZojPackageUpdate';
+import {
+  isValidZojProblemCode,
+  normalizeZojProblemCode,
+} from '../../lib/zojProblemCode';
 
 export default function ZojPublishing({
   problemId,
@@ -31,6 +35,7 @@ export default function ZojPublishing({
   const [contestId, setContestId] = useState('');
   const [divisionId, setDivisionId] = useState('');
   const [code, setCode] = useState('');
+  const composingCode = useRef(false);
   const [targetId, setTargetId] = useState('');
   const [targets, setTargets] = useState<
     { id: string; title: string; code: string; division_id: string }[]
@@ -80,9 +85,15 @@ export default function ZojPublishing({
     return () => controller.abort();
   }, [open, contestId]);
   const target = targets.find((p) => p.id === targetId);
+  const normalizedCode = normalizeZojProblemCode(code);
+  const validCode = isValidZojProblemCode(normalizedCode);
   const duplicate =
     !targetId &&
-    targets.some((p) => p.division_id === divisionId && p.code === code.trim());
+    targets.some(
+      (p) =>
+        p.division_id === divisionId &&
+        normalizeZojProblemCode(p.code) === normalizedCode,
+    );
   async function show() {
     setOpen(true);
     setBusy(true);
@@ -129,7 +140,7 @@ export default function ZojPublishing({
       !targetsReady ||
       duplicate ||
       !divisionId ||
-      !code.trim()
+      (!targetId && !validCode)
     )
       return;
     if (target) {
@@ -154,7 +165,7 @@ export default function ZojPublishing({
           job_id: job.id,
           contest_id: contestId,
           division_id: divisionId,
-          problem_code: code,
+          problem_code: normalizedCode,
         },
       );
       setPublished(result);
@@ -310,7 +321,7 @@ export default function ZojPublishing({
                     !targetsReady ||
                     duplicate ||
                     !divisionId ||
-                    !code.trim() ||
+                    (!targetId && !validCode) ||
                     !ready
                   }
                   onClick={() => void publish()}
@@ -458,10 +469,37 @@ export default function ZojPublishing({
                       value={code}
                       disabled={busy || !!targetId}
                       maxLength={16}
+                      autoCapitalize="characters"
+                      autoCorrect="off"
+                      spellCheck={false}
+                      aria-invalid={!targetId && !!code && !validCode}
                       placeholder="예: A"
-                      onChange={(e) => setCode(e.target.value)}
+                      onCompositionStart={() => {
+                        composingCode.current = true;
+                      }}
+                      onCompositionEnd={(e) => {
+                        composingCode.current = false;
+                        setCode(normalizeZojProblemCode(e.currentTarget.value));
+                      }}
+                      onChange={(e) =>
+                        setCode(
+                          composingCode.current
+                            ? e.target.value
+                            : normalizeZojProblemCode(e.target.value),
+                        )
+                      }
                     />
+                    {!targetId && (
+                      <span className="muted">
+                        영문·숫자 1~16자 · 영문은 대문자로 자동 변환
+                      </span>
+                    )}
                   </label>
+                  {!targetId && !!code && !validCode && (
+                    <Notice tone="error">
+                      문제 번호는 영문·숫자 1~16자로 입력하세요.
+                    </Notice>
+                  )}
                   <p className="muted">
                     {targetId
                       ? '기존 문제의 변경 내용을 먼저 확인하고, 이유를 입력한 뒤 적용합니다. 기존 제출·판정과 이전 패키지는 보존됩니다.'
