@@ -92,7 +92,9 @@ function ImageSource({ src, alt, properties, compact = false }: ImageProps) {
   if (!src) return null;
   const error = download.failed || state === 'error';
   const loading = !error && state !== 'ready';
-  const layout = statementImageStyle(properties);
+  const layout = compact
+    ? { maxWidth: '100%', height: 'auto' }
+    : statementImageStyle(properties);
   return (
     <>
       {(loading || error) && (
@@ -104,6 +106,8 @@ function ImageSource({ src, alt, properties, compact = false }: ImageProps) {
           aria-live="polite"
           style={{
             width: layout.width || '100%',
+            maxWidth: layout.maxWidth,
+            zoom: layout.zoom,
             marginLeft: layout.marginLeft,
             marginRight: layout.marginRight,
             ...(!compact && !error && layout.height

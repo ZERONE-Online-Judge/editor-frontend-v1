@@ -194,6 +194,8 @@ export default function Statements() {
             <Icon name="help" />
             <p>
               수식은 <code>$a+b$</code> 또는 <code>$$…$$</code>로 작성합니다.
+              이미지 추가·관리에서 왼쪽·가운데·오른쪽 정렬과 너비를 바꿀 수
+              있습니다. 자동 크기는 본문 폭에 맞춰 최대 70~100%로 표시합니다.
             </p>
           </div>
         </>

@@ -458,7 +458,7 @@ test('SVG thumbnails and statements accept descriptive alt text and do not refet
   }
 });
 
-test('statement image placeholder spans authenticated fetch, native loading and decode without changing declared layout', async () => {
+test('statement image placeholder spans authenticated fetch, native loading and decode without changing legacy declared layout', async () => {
   const previousFetch = global.fetch;
   const previousCreate = global.URL.createObjectURL;
   const previousRevoke = global.URL.revokeObjectURL;
@@ -478,7 +478,7 @@ test('statement image placeholder spans authenticated fetch, native loading and 
     alt: '느리게 도착하는 그림',
     properties: {
       'data-zoj-align': 'right',
-      'data-zoj-width': '50%',
+      'data-tex-width': '50%',
       'data-tex-height': '120px',
     },
   };
