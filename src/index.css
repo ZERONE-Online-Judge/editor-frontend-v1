@@ -4570,6 +4570,7 @@ svg {
 }
 .constraint-range ul {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 8px;
   margin: 0;
   padding: 0;
@@ -4578,6 +4579,14 @@ svg {
 .constraint-range code {
   font-size: 12px;
   line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+.constraint-formula {
+  display: block;
+  overflow-x: auto;
+  padding-block: 2px;
+  color: var(--zoj-accent);
+  font-size: 12px;
 }
 .constraint-range p {
   font-size: 12px;

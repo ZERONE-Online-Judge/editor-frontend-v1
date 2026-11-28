@@ -5,7 +5,9 @@ const path = require('node:path');
 const Module = require('node:module');
 const ts = require('typescript');
 const { JSDOM } = require('jsdom');
-const dom = new JSDOM('<body></body>', { url: 'https://editor.test/' });
+const dom = new JSDOM('<!doctype html><body></body>', {
+  url: 'https://editor.test/',
+});
 global.window = dom.window;
 global.document = dom.window.document;
 global.IS_REACT_ACT_ENVIRONMENT = true;
@@ -92,10 +94,16 @@ function fixture() {
   ];
   rows[1].statement[0].high = '200';
   rows[1].statement[0].expression = '1 ≤ M ≤ 200';
-  rows[2].statement = [evidence('A_i', '0', null, '0 ≤ A_i ≤ N + K')];
+  rows[2].statement = [
+    evidence('A_i', '0', null, '0 ≤ A_i ≤ N + K'),
+    evidence('A_i', '0', null, '0 ≤ A_i ≤ N + K', 'english · input · 3'),
+    evidence('A_i', '0', null, '0 ≤ A_i ≤ N + 2K', 'korean · input · 4'),
+  ];
   rows[3].validator = [];
   rows[4].statement = [];
-  rows[5].statement = [evidence('K', null, null, '1 ≤ K ≤ N * 2')];
+  rows[5].statement = [
+    evidence('K', '0', null, '0 ≤ K ≤ \\lfloor N/2 \\rfloor'),
+  ];
   rows[5].validator = [
     evidence('K', null, null, 'inf.readInt(1, N * 2, "K")', '11'),
   ];
@@ -231,7 +239,25 @@ test('rich comparison names every variable and side, replacing generic scope and
   assert.equal(host.querySelectorAll('.constraint-row').length, 8);
   assert.match(host.textContent, /1 ≤ N ≤ 100/);
   assert.match(host.textContent, /1 ≤ M ≤ 200/);
-  assert.match(host.textContent, /0 ≤ A_i · 상한 미확정/);
+  const partial = host.querySelector('[data-constraint-status="partial"]');
+  assert.deepEqual(
+    [...partial.querySelectorAll('.constraint-ranges .katex annotation')].map(
+      (item) => item.textContent,
+    ),
+    ['0 ≤ A_i ≤ N + K', '0 ≤ A_i ≤ N + 2K'],
+  );
+  const unresolved = host.querySelector(
+    '[data-constraint-status="unresolved"]',
+  );
+  assert.equal(
+    unresolved.querySelector('.constraint-ranges .katex annotation')
+      .textContent,
+    '0 ≤ K ≤ \\lfloor N/2 \\rfloor',
+  );
+  assert.equal(
+    unresolved.querySelector('.constraint-ranges code').textContent,
+    'inf.readInt(1, N * 2, "K")',
+  );
   assert.match(host.textContent, /자동 비교 안 됨5개/);
   assert.match(host.textContent, /수동 확인 · 지문만/);
   assert.match(host.textContent, /수동 확인 · Validator만/);

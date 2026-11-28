@@ -1,7 +1,9 @@
 import { Link } from 'react-router-dom';
+import { renderToString } from 'katex';
 import Pagination from '../../components/Pagination';
 import { Badge } from '../../components/ui';
 import { usePagination } from '../../lib/pagination';
+import 'katex/dist/katex.min.css';
 
 type ConstraintEvidence = {
   name: string;
@@ -90,6 +92,27 @@ function range(entry: ConstraintEvidence) {
     return `${entry.name} ≤ ${integer(entry.high)} · 하한 미확정`;
   return `${entry.name} · 수치 범위 미확정`;
 }
+
+function RangeFormula({ expression }: { expression: string }) {
+  let markup: string;
+  try {
+    markup = renderToString(expression, {
+      throwOnError: true,
+      strict: 'error',
+      trust: false,
+      maxExpand: 200,
+      maxSize: 20,
+    });
+  } catch {
+    return <code>{expression}</code>;
+  }
+  return (
+    <span
+      className="constraint-formula"
+      dangerouslySetInnerHTML={{ __html: markup }}
+    />
+  );
+}
 function statementLocation(location: string) {
   const labels: Record<string, string> = {
     korean: '한국어',
@@ -111,28 +134,34 @@ function statementLocation(location: string) {
 function Ranges({
   title,
   entries,
+  renderFormula = false,
 }: {
   title: string;
   entries: ConstraintEvidence[];
+  renderFormula?: boolean;
 }) {
   // Repeated translations retain every original below without repeating ranges.
-  const unique = entries.filter(
-    (entry, index) =>
-      entries.findIndex(
-        (other) =>
-          other.name === entry.name &&
-          other.low === entry.low &&
-          other.high === entry.high,
-      ) === index,
+  const displayed = new Map(
+    entries.map((entry) => {
+      const expression =
+        entry.low === null || entry.high === null
+          ? entry.expression.trim()
+          : '';
+      return [expression || range(entry), Boolean(expression)] as const;
+    }),
   );
   return (
     <div className="constraint-range">
       <h4>{title}</h4>
-      {unique.length ? (
+      {displayed.size ? (
         <ul>
-          {unique.map((entry, index) => (
-            <li key={index}>
-              <code>{range(entry)}</code>
+          {[...displayed].map(([value, fromSource]) => (
+            <li key={value}>
+              {renderFormula && fromSource ? (
+                <RangeFormula expression={value} />
+              ) : (
+                <code>{value}</code>
+              )}
             </li>
           ))}
         </ul>
@@ -247,7 +276,7 @@ export default function ConstraintComparison({
               )}
             </header>
             <div className="constraint-ranges">
-              <Ranges title="지문 범위" entries={row.statement} />
+              <Ranges title="지문 범위" entries={row.statement} renderFormula />
               <span className="constraint-arrow" aria-hidden="true">
                 ↔
               </span>
