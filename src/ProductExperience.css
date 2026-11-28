@@ -22,6 +22,7 @@
   color: #939baa;
 }
 .editor-app .app-header nav {
+  align-items: baseline;
   gap: 6px;
 }
 .editor-app .app-header nav a {
