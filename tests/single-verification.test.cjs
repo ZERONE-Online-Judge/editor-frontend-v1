@@ -1,5 +1,6 @@
 const { test, beforeEach, afterEach, after } = require('node:test');
 const assert = require('node:assert/strict');
+const { File } = require('node:buffer');
 const fs = require('node:fs');
 const path = require('node:path');
 const Module = require('node:module');
@@ -179,6 +180,30 @@ async function click(element) {
   await flush();
 }
 
+const codeFile = (name, content) => new File([content], name);
+async function chooseCodeFile(file) {
+  const picker = field('단일 검증 코드 파일 선택');
+  await act(async () => {
+    Object.defineProperty(picker, 'files', {
+      configurable: true,
+      value: [file],
+    });
+    picker.dispatchEvent(new window.Event('change', { bubbles: true }));
+  });
+  await flush();
+}
+async function dropCodeFiles(...files) {
+  const drop = new window.Event('drop', { bubbles: true, cancelable: true });
+  Object.defineProperty(drop, 'dataTransfer', {
+    value: { types: ['Files'], files, items: [] },
+  });
+  await act(async () =>
+    host.querySelector('[data-file-drop-zone]').dispatchEvent(drop),
+  );
+  await flush();
+  assert.equal(drop.defaultPrevented, true);
+}
+
 test('filename base uses exactly the six ZOJ extensions and rejects directories, dotted names and oversized names', () => {
   for (const [language, extension] of Object.entries({
     c99: '.c',
@@ -265,6 +290,53 @@ test('pasted code executes as the only temporary target with one extension and g
   assert.equal(field('검증할 코드').readOnly, true);
   await act(async () => runGate.resolve({ id: 'job' }));
   assert.equal(button('이 코드만 검증').disabled, false);
+});
+
+test('file picker infers ZOJ runtimes and fills the code, base and canonical extension', async () => {
+  await render();
+  for (const [name, language, expected] of [
+    ['Main.java', 'java8', 'Main.java'],
+    ['Main.kt', 'kotlin', 'Main.kt'],
+    ['solver.c', 'c99', 'solver.c'],
+    ['solver.CXX', 'cpp17', 'solver.cpp'],
+    ['solver.py', 'python3', 'solver.py'],
+  ]) {
+    const content = 'source for ' + name;
+    await chooseCodeFile(codeFile(name, content));
+    assert.equal(field('단일 검증 파일명').value, name.split('.')[0]);
+    assert.equal(field('단일 검증 언어').value, language);
+    assert.equal(field('검증할 코드').value, content);
+    assert.equal(
+      host.querySelector('.single-verification-filename code').textContent,
+      expected,
+    );
+  }
+  assert.equal(runs.length, 0);
+});
+
+test('a dropped Python file can use PyPy and a rejected file leaves the draft intact', async () => {
+  await render();
+  const content = 'print(42)\n';
+  await dropCodeFiles(codeFile('solver.py', content));
+  await select('단일 검증 언어', 'pypy3');
+  await dropCodeFiles(codeFile('other.py', content));
+  assert.equal(field('단일 검증 언어').value, 'pypy3');
+
+  await dropCodeFiles(codeFile('other.rs', 'fn main() {}'));
+  assert.match(host.textContent, /지원하지 않는 파일 형식/);
+  await chooseCodeFile(codeFile('fake.cpp', new Uint8Array([255, 0])));
+  assert.match(host.textContent, /UTF-8/);
+  await dropCodeFiles(codeFile('one.py', content), codeFile('two.py', content));
+  assert.match(host.textContent, /한 번에 파일 하나/);
+  assert.equal(field('단일 검증 파일명').value, 'other');
+  assert.equal(field('검증할 코드').value, content);
+  assert.equal(runs.length, 0);
+
+  await click(button('이 코드만 검증'));
+  assert.equal(runs[0][1].execution_backend, 'zoj');
+  assert.deepEqual(runs[0][1].temporary_solutions, [
+    { name: 'other.py', language: 'pypy3', tag: 'OK', content },
+  ]);
 });
 
 test('execute-only reviewers load committed source and select that source testsets and a parsed test range', async () => {

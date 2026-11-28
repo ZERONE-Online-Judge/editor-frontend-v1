@@ -4,6 +4,8 @@ import { api, ApiError, languages, tags } from '../../lib/api';
 import { can, canEdit } from '../../lib/permissions';
 import { parseTestIndices } from '../../lib/invocationOptions';
 import {
+  readSingleVerificationFile,
+  singleVerificationFileAccept,
   singleVerificationFilename,
   singleVerificationLanguages,
   singleVerificationTags,
@@ -13,6 +15,7 @@ import {
 import type { ExecutionEnvironment, ProblemDocument } from '../../lib/types';
 import { useWorkspace } from '../../lib/workspace';
 import { CodeEditor, Icon, Notice, SectionHeading } from '../../components/ui';
+import { FileDropZone } from '../../components/FileDropZone';
 import Select from '../../components/Select';
 import RecentExecutions from '../../components/RecentExecutions';
 import TestsetSelector from './TestsetSelector';
@@ -81,6 +84,10 @@ function SingleVerificationForm() {
     useState<SingleVerificationLanguage>('python3');
   const [tag, setTag] = useState<SingleVerificationTag>('OK');
   const [code, setCode] = useState('');
+  const [readingFile, setReadingFile] = useState(false);
+  const readingFileRef = useRef(false);
+  const [loadedFile, setLoadedFile] = useState('');
+  const [fileError, setFileError] = useState('');
   const [environment, setEnvironment] = useState<ExecutionEnvironment | null>(
     null,
   );
@@ -149,7 +156,7 @@ function SingleVerificationForm() {
   const environmentReady = Boolean(
     environment?.zoj_configured && !environment.error,
   );
-  const locked = busy || submitting;
+  const locked = busy || submitting || readingFile;
   const blocked =
     !allowed ||
     locked ||
@@ -159,8 +166,42 @@ function SingleVerificationForm() {
     Boolean(filenameError || scopeError) ||
     !environmentReady ||
     !singleVerificationTags.includes(tag);
+  async function loadFiles(files: File[]) {
+    if (!allowed || locked || readingFileRef.current || submittingRef.current)
+      return;
+    const [file] = files;
+    if (!file) return;
+    setLoadedFile('');
+    setFileError('');
+    if (files.length > 1) {
+      setFileError('한 번에 코드 파일 하나만 불러올 수 있습니다.');
+      return;
+    }
+    const scope = lifecycle.current;
+    readingFileRef.current = true;
+    setReadingFile(true);
+    try {
+      const source = await readSingleVerificationFile(file, language);
+      if (!scope.active) return;
+      setBase(source.base);
+      setLanguage(source.language);
+      setCode(source.code);
+      setStartError(null);
+      setLoadedFile(file.name);
+    } catch (error) {
+      if (scope.active)
+        setFileError(
+          error instanceof Error ? error.message : '파일을 읽지 못했습니다.',
+        );
+    } finally {
+      if (scope.active) {
+        readingFileRef.current = false;
+        setReadingFile(false);
+      }
+    }
+  }
   async function start() {
-    if (blocked || submittingRef.current) return;
+    if (blocked || submittingRef.current || readingFileRef.current) return;
     const scope = lifecycle.current;
     submittingRef.current = true;
     setSubmitting(true);
@@ -197,7 +238,7 @@ function SingleVerificationForm() {
     <div className="section-stack single-verification">
       <SectionHeading
         title="단일 검증"
-        description="코드를 붙여넣고 선택한 테스트에서 한 개의 풀이를 검증합니다."
+        description="코드를 직접 입력하거나 파일을 불러와 선택한 테스트에서 풀이 하나를 검증합니다."
       />
       <section
         className="card single-verification-launcher"
@@ -207,7 +248,7 @@ function SingleVerificationForm() {
           <strong>ZOJ 실제 채점기</strong>
           <p className="muted small">
             테스트 준비에는 선택한 자료의 생성기·Main 정답·검사기를 사용합니다.
-            붙여넣은 코드는 이 실행에 보관됩니다.
+            검증한 코드는 실행 기록에 보관됩니다.
           </p>
         </div>
         {!allowed && (
@@ -217,6 +258,44 @@ function SingleVerificationForm() {
           disabled={!allowed || locked}
           className="single-verification-fields"
         >
+          <FileDropZone
+            className="single-verification-upload"
+            accept={singleVerificationFileAccept}
+            disabled={!allowed || locked}
+            label="코드 파일 불러오기"
+            hint="파일을 끌어다 놓으세요. Java, Kotlin, Python/PyPy, C, C++를 지원합니다."
+            onFiles={loadFiles}
+            onReject={() => {
+              setLoadedFile('');
+              setFileError('');
+            }}
+            showSelection={false}
+          >
+            <label className="button">
+              파일 선택
+              <input
+                type="file"
+                className="sr-only"
+                aria-label="단일 검증 코드 파일 선택"
+                accept={singleVerificationFileAccept}
+                onChange={(event) => {
+                  const files = Array.from(event.currentTarget.files || []);
+                  event.currentTarget.value = '';
+                  void loadFiles(files);
+                }}
+              />
+            </label>
+            {readingFile || loadedFile ? (
+              <p role="status" className="file-drop-zone__selection">
+                {readingFile ? '코드 파일을 읽는 중…' : `${loadedFile} 불러옴`}
+              </p>
+            ) : null}
+            {fileError && (
+              <p role="alert" className="file-drop-zone__error">
+                {fileError}
+              </p>
+            )}
+          </FileDropZone>
           <div className="form-grid">
             <label>
               파일명 · 확장자 제외
