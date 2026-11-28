@@ -23,10 +23,10 @@
 }
 .editor-app .app-header nav {
   align-items: baseline;
+  height: 36px;
   gap: 6px;
 }
 .editor-app .app-header nav a {
-  height: 36px;
   padding: 8px 14px;
   border-radius: 7px;
 }
@@ -368,7 +368,6 @@
   }
   .editor-app .app-header nav {
     gap: 0;
-    height: 36px;
     padding-top: 0;
   }
   .editor-app .app-header nav a {
