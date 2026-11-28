@@ -137,9 +137,14 @@ function Layout() {
       </main>
       <footer className="app-footer">
         <span>ZOJ Editor · 검증된 문제를 만드는 공간</span>
-        <a href="https://zoj.kr" target="_blank" rel="noreferrer">
-          ZOJ로 이동
-          <Icon name="arrow" size={12} />
+        <a
+          className="zoj-footer-shortcut"
+          href="https://zoj.kr"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="ZOJ 바로가기 (새 탭)"
+        >
+          ZOJ 바로가기 <span aria-hidden="true">↗</span>
         </a>
       </footer>
       {passwordOpen && (

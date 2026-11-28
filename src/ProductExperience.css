@@ -31,6 +31,10 @@
 }
 .editor-app .app-header nav .zoj-shortcut {
   gap: 4px;
+  margin-inline-start: 8px;
+  color: #737488;
+  font-size: 12px;
+  font-weight: 550;
   white-space: nowrap;
 }
 .editor-app .app-header nav a.active {
@@ -328,6 +332,11 @@
   background: white;
   border-top-color: var(--zoj-border);
 }
+.editor-app .app-footer .zoj-footer-shortcut {
+  gap: 8px;
+  color: #737488;
+  white-space: nowrap;
+}
 @media (max-width: 1100px) {
   .editor-app .execution-layout {
     grid-template-columns: 270px minmax(0, 1fr);
@@ -364,6 +373,9 @@
   .editor-app .app-header nav a {
     padding: 8px 10px;
     font-size: 12px;
+  }
+  .editor-app .app-header nav .zoj-shortcut {
+    font-size: 11px;
   }
   .editor-app .page-container {
     padding: 28px 16px 40px;
