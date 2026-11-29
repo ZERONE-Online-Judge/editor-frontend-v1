@@ -29,10 +29,70 @@ const ServiceMasterProblems = lazy(
   () => import('./pages/ServiceMasterProblems'),
 );
 const ProblemWorkspace = lazy(() => import('./pages/Workspace'));
+function EditorHeaderLinks({
+  showManagement,
+  onNavigate,
+}: {
+  showManagement: boolean;
+  onNavigate?: () => void;
+}) {
+  return (
+    <>
+      <li>
+        <NavLink className="zoj-header__item" to="/" end onClick={onNavigate}>
+          홈
+        </NavLink>
+      </li>
+      <li>
+        <NavLink
+          className="zoj-header__item"
+          to="/problems"
+          onClick={onNavigate}
+        >
+          문제
+        </NavLink>
+      </li>
+      {showManagement && (
+        <li>
+          <NavLink
+            className="zoj-header__item"
+            to="/service-master/problems"
+            onClick={onNavigate}
+          >
+            제작 현황
+          </NavLink>
+        </li>
+      )}
+      <li>
+        <NavLink className="zoj-header__item" to="/help" onClick={onNavigate}>
+          도움말
+        </NavLink>
+      </li>
+      <li>
+        <a
+          className="zoj-header__item zoj-header__item--shortcut"
+          href="https://zoj.kr"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="ZOJ 바로가기 (새 탭)"
+          onClick={onNavigate}
+        >
+          ZOJ 바로가기 <span aria-hidden="true">↗</span>
+        </a>
+      </li>
+    </>
+  );
+}
+
 function Layout() {
   const { pathname, hash } = useLocation();
   const navigationType = useNavigationType();
   const previousPath = useRef(pathname);
+  const mobileMenu = useRef<HTMLDetailsElement>(null);
+  const menuToggle = useRef<HTMLElement>(null);
+  const closeMenu = () => {
+    if (mobileMenu.current) mobileMenu.current.open = false;
+  };
   useEffect(() => {
     if (previousPath.current !== pathname && navigationType !== 'POP' && !hash)
       window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
@@ -73,63 +133,107 @@ function Layout() {
   }
   return (
     <div className="editor-app">
-      <header className="app-header">
-        <Link className="brand" to="/" aria-label="ZOJ Editor 홈">
-          <img src="/zoj-logo.png?v=2" alt="" width="32" height="32" />
-          <strong>
-            ZOJ <span>Editor</span>
-          </strong>
-          <span className="brand-label">문제 제작 플랫폼</span>
-        </Link>
-        <nav aria-label="주 메뉴">
-          <NavLink to="/" end>
-            홈
-          </NavLink>
-          <NavLink to="/problems">문제</NavLink>
-          {user?.is_service_master === true && (
-            <NavLink to="/service-master/problems">제작 현황</NavLink>
-          )}
-          <NavLink to="/help">도움말</NavLink>
-          <a
-            className="zoj-shortcut"
-            href="https://zoj.kr"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="ZOJ 바로가기 (새 탭)"
+      <header className="app-header zoj-header">
+        <div className="zoj-header__inner">
+          <details
+            key={pathname}
+            className="zoj-header__mobile-menu"
+            ref={mobileMenu}
+            onKeyDown={(event) => {
+              if (event.key !== 'Escape' || !event.currentTarget.open) return;
+              event.preventDefault();
+              closeMenu();
+              menuToggle.current?.focus();
+            }}
           >
-            ZOJ 바로가기 <span aria-hidden="true">↗</span>
-          </a>
-        </nav>
-        <div className="account-controls">
-          {user ? (
-            <>
-              <button
-                className="account-button"
-                aria-label={`내 정보 · 설정 (${user.display_name})`}
-                title={`${user.display_name} · 내 정보 · 설정`}
-                onClick={() => {
-                  if (authMode === 'sso') {
-                    window.location.assign(securityUrl('profile'));
-                    return;
-                  }
-                  setName(user.display_name);
-                  setHandle(user.handle);
-                  setError('');
-                  setProfile(true);
-                }}
-              >
-                <span>{user.display_name.slice(0, 1).toUpperCase()}</span>
-                <strong>{user.display_name}</strong>
-              </button>
-              <Link className="icon-button" to="/logout" aria-label="로그아웃">
-                <Icon name="logout" />
-              </Link>
-            </>
-          ) : (
-            <Link className="button small" to="/login">
-              로그인
+            <summary
+              className="zoj-header__toggle"
+              aria-label="메뉴"
+              ref={menuToggle}
+            >
+              <Icon name="menu" size={20} />
+            </summary>
+            <nav className="zoj-header__mobile-nav" aria-label="주 메뉴">
+              <ul>
+                <EditorHeaderLinks
+                  showManagement={user?.is_service_master === true}
+                  onNavigate={closeMenu}
+                />
+              </ul>
+            </nav>
+          </details>
+          <div className="zoj-header__brand">
+            <a
+              className="zoj-header__home"
+              href="https://zoj.kr/"
+              aria-label="ZOJ 홈"
+            >
+              <img
+                className="zoj-header__mark"
+                src="/assets/zoj-shared/v2/zoj-mark.png"
+                alt=""
+                width="32"
+                height="32"
+              />
+              <span className="zoj-header__name">ZOJ</span>
+            </a>
+            <Link
+              className="zoj-header__product"
+              to="/"
+              aria-label="ZOJ Editor 홈"
+            >
+              EDITOR
             </Link>
-          )}
+          </div>
+          <nav className="zoj-header__nav" aria-label="주 메뉴">
+            <ul>
+              <EditorHeaderLinks
+                showManagement={user?.is_service_master === true}
+              />
+            </ul>
+          </nav>
+          <div className="zoj-header__actions">
+            {user ? (
+              <>
+                <button
+                  className="account-button zoj-header__action"
+                  aria-label={`내 정보 · 설정 (${user.display_name})`}
+                  title={`${user.display_name} · 내 정보 · 설정`}
+                  onClick={() => {
+                    if (authMode === 'sso') {
+                      window.location.assign(securityUrl('profile'));
+                      return;
+                    }
+                    setName(user.display_name);
+                    setHandle(user.handle);
+                    setError('');
+                    setProfile(true);
+                  }}
+                >
+                  <span>{user.display_name.slice(0, 1).toUpperCase()}</span>
+                  <strong className="zoj-header__action-label">
+                    {user.display_name}
+                  </strong>
+                </button>
+                <Link
+                  className="zoj-header__action"
+                  to="/logout"
+                  aria-label="로그아웃"
+                >
+                  <Icon name="logout" />
+                </Link>
+              </>
+            ) : (
+              <Link
+                className="zoj-header__action"
+                to="/login"
+                aria-label="로그인"
+              >
+                <Icon name="user" size={17} />
+                <span className="zoj-header__action-label">로그인</span>
+              </Link>
+            )}
+          </div>
         </div>
       </header>
       {user && authMode && authMode !== 'sso' && (

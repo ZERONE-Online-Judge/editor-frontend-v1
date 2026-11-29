@@ -4,47 +4,6 @@
   background: #f8f9fb;
   color: #1d2433;
 }
-.editor-app .app-header {
-  background: #fff;
-  border-bottom-color: var(--zoj-border);
-  backdrop-filter: blur(16px);
-  gap: 36px;
-}
-.editor-app .brand strong {
-  font-size: 19px;
-  font-weight: 750;
-}
-.editor-app .brand strong span {
-  color: #645b99;
-  font-weight: 550;
-}
-.editor-app .brand-label {
-  color: #939baa;
-}
-.editor-app .app-header nav {
-  align-items: center;
-  height: 36px;
-  gap: 6px;
-}
-.editor-app .app-header nav a {
-  padding: 8px 14px;
-  border-radius: 7px;
-}
-.editor-app .app-header nav .zoj-shortcut {
-  gap: 4px;
-  margin-inline-start: 8px;
-  color: #737488;
-  font-size: 12px;
-  font-weight: 550;
-  white-space: nowrap;
-}
-.editor-app .app-header nav a.active {
-  background: #f0effb;
-  color: #4f46c9;
-}
-.editor-app .app-header nav a.active::after {
-  display: none;
-}
 .editor-app .account-button > span {
   background: #f2f1f7;
   color: #746b97;
@@ -345,10 +304,6 @@
   }
 }
 @media (max-width: 900px) {
-  .editor-app .app-header {
-    gap: 18px;
-    padding-inline: 24px;
-  }
   .editor-app .page-heading {
     align-items: start;
   }
@@ -360,26 +315,6 @@
   }
 }
 @media (max-width: 600px) {
-  .editor-app .app-header {
-    padding-inline: 16px;
-    gap: 8px 14px;
-    padding-top: 12px;
-    padding-bottom: 10px;
-  }
-  .editor-app .app-header nav {
-    gap: 0;
-    padding-top: 0;
-    overflow-x: auto;
-    scrollbar-width: thin;
-  }
-  .editor-app .app-header nav a {
-    flex: 0 0 auto;
-    padding: 8px 10px;
-    font-size: 12px;
-  }
-  .editor-app .app-header nav .zoj-shortcut {
-    font-size: 11px;
-  }
   .editor-app .page-container {
     padding: 28px 16px 40px;
   }

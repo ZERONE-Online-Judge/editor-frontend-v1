@@ -55,6 +55,12 @@ export function Icon({ name, size = 18 }: { name: string; size?: number }) {
         <path d="M3 12a9 9 0 1 0 3-7M3 3v5h5M12 7v6l4 2" />
       </>
     ),
+    user: (
+      <>
+        <circle cx="12" cy="7" r="3" />
+        <path d="M4.5 21v-2a7.5 7.5 0 0 1 15 0v2" />
+      </>
+    ),
     users: (
       <>
         <circle cx="9" cy="7" r="3" />

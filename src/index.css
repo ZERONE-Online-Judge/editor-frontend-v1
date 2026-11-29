@@ -177,94 +177,22 @@ svg {
   flex-shrink: 0;
 }
 .editor-app {
-  --editor-header-height: 68px;
+  --zoj-header-font:
+    'Pretendard Variable', Pretendard, ui-sans-serif, system-ui, sans-serif;
   min-height: 100vh;
   display: flex;
   flex-direction: column;
 }
-.app-header {
-  height: var(--editor-header-height);
-  background: #ffffffeb;
-  border-bottom: 1px solid var(--zoj-border);
-  display: flex;
-  align-items: center;
-  gap: 48px;
-  padding: 0 36px;
-  position: sticky;
-  top: 0;
+.editor-app > .app-header {
   z-index: 30;
-  backdrop-filter: blur(16px);
 }
-.brand {
-  display: flex;
-  flex-shrink: 0;
-  align-items: center;
-  gap: 10px;
-  white-space: nowrap;
-}
-.brand img {
-  width: 32px;
-  height: 32px;
-  object-fit: contain;
-}
-.brand strong {
-  font-size: 20px;
-  font-weight: 800;
-  letter-spacing: -0.04em;
-}
-.brand strong span {
-  font-weight: 550;
-  color: var(--zoj-accent);
-}
-.brand-label {
-  font-size: 11px;
-  color: #94a3b8;
-  border-left: 1px solid var(--zoj-border);
-  padding-left: 12px;
-  margin-left: 2px;
-}
-.app-header nav {
-  display: flex;
-  flex-shrink: 0;
-  align-items: center;
-  height: 100%;
-  gap: 28px;
-}
-.app-header nav a {
-  height: 100%;
-  display: flex;
-  align-items: center;
-  font-size: 13px;
-  font-weight: 650;
-  color: var(--zoj-muted);
-  position: relative;
-}
-.app-header nav a.active {
-  color: var(--zoj-accent);
-}
-.app-header nav a.active:after {
-  content: '';
-  height: 3px;
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  border-radius: 3px;
-  background: var(--zoj-accent);
-}
-.account-controls {
-  min-width: 0;
-  margin-left: auto;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-.account-button {
-  display: flex;
-  min-width: 0;
-  align-items: center;
-  gap: 8px;
-  font-size: 12px;
+@media (max-width: 360px) {
+  .editor-app .app-header .zoj-header__inner {
+    gap: 6px;
+  }
+  .editor-app .app-header .zoj-header__actions {
+    gap: 0;
+  }
 }
 .account-button > span {
   flex-shrink: 0;
@@ -284,7 +212,6 @@ svg {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  font-size: 12px;
   font-weight: 600;
 }
 .app-main {
@@ -3122,12 +3049,6 @@ svg {
   transform: rotate(180deg);
 }
 @media (max-width: 1200px) {
-  .brand-label {
-    display: none;
-  }
-  .app-header {
-    gap: 32px;
-  }
   .workspace-page {
     padding-inline: 24px;
   }
@@ -3149,16 +3070,6 @@ svg {
 @media (max-width: 900px) {
   .page-container {
     padding: 32px 24px 48px;
-  }
-  .app-header {
-    padding-inline: 22px;
-    gap: 24px;
-  }
-  .brand strong {
-    font-size: 18px;
-  }
-  .app-header nav {
-    gap: 22px;
   }
   .page-heading {
     align-items: flex-start;
@@ -3221,39 +3132,8 @@ svg {
   }
 }
 @media (max-width: 600px) {
-  .editor-app {
-    --editor-header-height: 104px;
-  }
   h1 {
     font-size: 26px;
-  }
-  .app-header {
-    padding: 14px 16px 0;
-    flex-wrap: wrap;
-    gap: 0 14px;
-  }
-  .brand {
-    gap: 7px;
-  }
-  .brand img {
-    width: 28px;
-    height: 28px;
-  }
-  .account-controls {
-    gap: 5px;
-  }
-  .account-button strong {
-    display: none;
-  }
-  .app-header nav {
-    order: 3;
-    width: 100%;
-    height: 42px;
-    gap: 28px;
-    padding-top: 4px;
-  }
-  .app-header nav a {
-    font-size: 12px;
   }
   .app-footer {
     padding: 18px 16px;
@@ -5000,7 +4880,7 @@ svg {
 }
 
 .revision-update-notice {
-  --revision-notice-top: 88px;
+  --revision-notice-top: calc(var(--zoj-sticky-header-height, 69px) + 12px);
   position: fixed;
   top: var(--revision-notice-top);
   left: 50%;
@@ -5064,14 +4944,8 @@ svg {
     display: none;
   }
 }
-@media (max-width: 900px) {
-  .revision-update-notice {
-    --revision-notice-top: 80px;
-  }
-}
 @media (max-width: 600px) {
   .revision-update-notice {
-    --revision-notice-top: 116px;
     display: grid;
     grid-template-columns: 28px minmax(0, 1fr) auto;
     gap: 10px;
@@ -5363,7 +5237,7 @@ svg {
 }
 
 .judge-compatibility {
-  scroll-margin-top: 104px;
+  scroll-margin-top: calc(var(--zoj-sticky-header-height, 69px) + 32px);
   outline: none;
 }
 
@@ -5550,7 +5424,9 @@ svg {
     grid-template-columns: 64px minmax(0, 1fr);
   }
   .workspace-navigation {
-    --workspace-navigation-top: calc(var(--editor-header-height) + 16px);
+    --workspace-navigation-top: calc(
+      var(--zoj-sticky-header-height, 69px) + 16px
+    );
     position: sticky;
     top: var(--workspace-navigation-top);
     z-index: 10;
