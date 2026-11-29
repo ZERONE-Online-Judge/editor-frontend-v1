@@ -40,6 +40,15 @@ const ServiceMasterProblems = lazy(
 );
 const ProblemWorkspace = lazy(() => import('./pages/Workspace'));
 
+type HeaderAuthConfig = {
+  mode: string;
+  sso_origin?: string;
+};
+
+type AccountLogoutEvent = CustomEvent<{
+  waitUntil: (promise: Promise<void>) => void;
+}>;
+
 function EditorPage({
   title,
   children,
@@ -90,6 +99,7 @@ function Layout() {
   const previousPath = useRef(pathname);
   const mobileMenu = useRef<HTMLDetailsElement>(null);
   const menuToggle = useRef<HTMLElement>(null);
+  const headerActions = useRef<HTMLDivElement>(null);
   const closeMenu = () => {
     if (mobileMenu.current) mobileMenu.current.open = false;
   };
@@ -100,14 +110,15 @@ function Layout() {
   }, [pathname, hash, navigationType]);
   const { user, loading, setUser } = useAuth();
   const [profile, setProfile] = useState(false);
-  const [authMode, setAuthMode] = useState<string | null>(null);
+  const [authConfig, setAuthConfig] = useState<HeaderAuthConfig | null>(null);
+  const authMode = authConfig?.mode;
   const sharedAuth = authMode !== 'local';
   const legacyProfile = authMode === 'local' || authMode === 'zoj';
   useEffect(() => {
     let active = true;
-    api<{ mode: string }>('/auth/config')
+    api<HeaderAuthConfig>('/auth/config')
       .then((config) => {
-        if (active) setAuthMode(config.mode);
+        if (active) setAuthConfig(config);
       })
       .catch(() => {});
     return () => {
@@ -120,6 +131,19 @@ function Layout() {
   const [handle, setHandle] = useState(user?.handle || '');
   const [error, setError] = useState('');
   const navigate = useNavigate();
+  useEffect(() => {
+    const control = headerActions.current?.querySelector('zoj-header-account');
+    if (!control) return;
+    function requestLogout(event: Event) {
+      event.preventDefault();
+      (event as AccountLogoutEvent).detail.waitUntil(
+        Promise.resolve(navigate('/logout')),
+      );
+    }
+    control.addEventListener('zoj-account-logout', requestLogout);
+    return () =>
+      control.removeEventListener('zoj-account-logout', requestLogout);
+  }, [legacyProfile, navigate, user]);
   async function saveProfile() {
     try {
       const result = await patch<User>('/auth/profile', {
@@ -186,7 +210,11 @@ function Layout() {
               <EditorHeaderLinks />
             </ul>
           </nav>
-          <div className="zoj-header__actions" onClick={closeMenu}>
+          <div
+            className="zoj-header__actions"
+            ref={headerActions}
+            onClick={closeMenu}
+          >
             {createElement('zoj-service-links', { product: 'editor' })}
             {user && legacyProfile ? (
               <button
@@ -211,6 +239,12 @@ function Layout() {
                   : user
                     ? securityUrl('profile')
                     : '/login',
+                'profile-url':
+                  authMode === 'sso' && user
+                    ? `${authConfig?.sso_origin || 'https://sso.zoj.kr'}/api/header-session`
+                    : undefined,
+                handle: user?.handle,
+                email: user?.email,
               })
             )}
           </div>

@@ -166,9 +166,118 @@ header.zoj-header .zoj-header__action {
 }
 
 .zoj-header zoj-header-account {
+  position: relative;
   display: block;
   flex: none;
   min-width: 44px;
+}
+
+.zoj-header zoj-header-account [hidden] {
+  display: none !important;
+}
+
+header.zoj-header .zoj-header__account-trigger {
+  cursor: pointer;
+}
+
+header.zoj-header .zoj-header__account-trigger[aria-expanded='true'] {
+  background: #f0effb;
+  color: #4f46c9;
+}
+
+.zoj-header__account-menu {
+  position: absolute;
+  z-index: 3;
+  inset-block-start: calc(100% + 8px);
+  inset-inline-end: 0;
+  box-sizing: border-box;
+  width: min(280px, calc(100vw - 32px));
+  padding: 8px;
+  border: 1px solid #dfe3ec;
+  border-radius: 14px;
+  background: #fff;
+  color: #171a2d;
+  box-shadow: 0 12px 30px #1e1b4b19, 0 2px 6px #1e1b4b09;
+  transform-origin: top right;
+  animation: zoj-header-account-enter 155ms ease-out both;
+}
+
+.zoj-header__account-summary {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+  padding: 11px 10px 13px;
+}
+
+.zoj-header__account-avatar {
+  display: grid;
+  flex: 0 0 40px;
+  width: 40px;
+  height: 40px;
+  place-items: center;
+  border-radius: 50%;
+  background: #eeecfc;
+  color: #5750a1;
+  font-size: 17px;
+  font-weight: 720;
+}
+
+.zoj-header__account-avatar[data-emoji='true'] {
+  font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
+  font-size: 22px;
+  font-weight: 400;
+}
+
+.zoj-header__account-identity {
+  display: grid;
+  min-width: 0;
+  gap: 1px;
+  overflow-wrap: anywhere;
+}
+
+.zoj-header__account-identity strong { font-size: 16px; font-weight: 740; }
+.zoj-header__account-identity span { color: #56627a; font-size: 13px; }
+
+.zoj-header__account-actions {
+  display: grid;
+  gap: 2px;
+  padding-block-start: 5px;
+  border-block-start: 1px solid #ebedf4;
+}
+
+.zoj-header__account-actions :is(a, button) {
+  display: flex;
+  box-sizing: border-box;
+  align-items: center;
+  gap: 9px;
+  min-height: 44px;
+  padding: 7px 10px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: #343b50;
+  cursor: pointer;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 620;
+  text-align: start;
+  text-decoration: none;
+}
+
+.zoj-header__account-actions :is(a, button) svg { flex: none; }
+.zoj-header__account-actions a:hover { background: #f3f2fa; color: #4f46c9; }
+.zoj-header__account-actions button:hover:not(:disabled) { background: #fdf2f3; color: #a1334a; }
+.zoj-header__account-actions button:disabled { cursor: wait; }
+.zoj-header__account-actions p { margin: 3px 10px 6px; color: #a1334a; font-size: 13px; }
+
+@keyframes zoj-header-account-enter {
+  from { opacity: 0; transform: translateY(-4px) scale(.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .zoj-header__account-menu { animation: none; }
 }
 
 header.zoj-header .zoj-header__toggle {
