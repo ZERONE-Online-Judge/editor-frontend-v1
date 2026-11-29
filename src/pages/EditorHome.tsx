@@ -25,13 +25,13 @@ const packageUses = [
     icon: 'branch',
     title: 'Polygon 패키지',
     description:
-      '소스와 테스트가 담긴 Polygon ZIP을 가져와 편집하고, Editor / Polygon 형식으로 내보내 호환되는 시스템에서 다시 활용할 수 있습니다.',
+      'Polygon ZIP을 가져와 지문, 코드, 테스트를 편집하고 Editor 또는 Polygon 형식으로 내보낼 수 있습니다.',
   },
   {
     icon: 'box',
     title: 'ZOJ Contest 등록',
     description:
-      '검증을 마친 ZOJ 문제 패키지를 운영 권한이 있는 대회에 등록할 수 있습니다.',
+      '검증을 마친 문제를 문제 등록 권한이 있는 ZOJ Contest에 등록할 수 있습니다.',
   },
   {
     icon: 'upload',
@@ -41,68 +41,111 @@ const packageUses = [
   },
 ];
 
-export default function EditorHome() {
+function EditorHomeHero() {
   return (
-    <div className="editor-home">
-      <section className="editor-home-hero" aria-labelledby="editor-home-title">
-        <div className="editor-home-intro">
-          <p className="editor-home-product">ZOJ Editor</p>
-          <h1 id="editor-home-title">
-            문제 제작을 쉽게,
-            <br />
-            검증부터 활용까지.
-          </h1>
-          <p className="editor-home-description">
-            직관적인 작업 공간에서 지문을 쓰고, 테스트를 만들고, 풀이를
-            검증하세요. 팀원과 함께 검수한 문제를 패키지로 만들 수 있습니다.
+    <section className="editor-home-launch" aria-labelledby="editor-home-title">
+      <div className="editor-home-launch-aurora" aria-hidden="true" />
+      <div className="editor-home-container">
+        <div className="editor-home-launch-heading">
+          <p>ZOJ EDITOR</p>
+          <h1 id="editor-home-title">알고리즘 문제를 만드는 작업 공간</h1>
+          <p className="editor-home-launch-description">
+            지문 작성 · 테스트 생성 · 풀이 검증 · 패키지 내보내기
           </p>
-          <div className="editor-home-actions">
-            <Link className="button primary" to="/problems">
-              작업 공간 열기 <Icon name="arrow" size={16} />
+        </div>
+        <div className="editor-home-universe" aria-hidden="true">
+          <div className="editor-home-universe-halo" />
+          <div className="editor-home-orbit">
+            <i />
+          </div>
+          <div className="editor-home-orbit editor-home-orbit-two">
+            <i />
+          </div>
+          <div className="editor-home-monogram">
+            Z<span>O</span>J
+            <span className="editor-home-monogram-dot">
+              <i className="editor-home-dot-core" />
+            </span>
+          </div>
+          <div className="editor-home-satellite is-code">
+            <span>
+              <Icon name="code" />
+            </span>
+            <div>
+              <small>검증 풀이 · C++17</small>
+              <strong>int main() {'{ return 0; }'}</strong>
+            </div>
+          </div>
+          <div className="editor-home-satellite is-result">
+            <span>
+              <Icon name="check" />
+            </span>
+            <div>
+              <small>검증 결과 예시</small>
+              <strong>Accepted</strong>
+            </div>
+          </div>
+          <span className="editor-home-star is-first">
+            <Icon name="spark" size={42} />
+          </span>
+          <span className="editor-home-star is-second">
+            <Icon name="spark" size={23} />
+          </span>
+        </div>
+        <div className="editor-home-launch-bottom">
+          <div className="editor-home-launch-actions">
+            <Link className="editor-home-action is-primary" to="/problems">
+              작업 공간 열기 <Icon name="arrow" size={15} />
             </Link>
-            <Link className="button" to="/help">
-              제작 도움말
+            <Link className="editor-home-action" to="/help">
+              제작 도움말 <Icon name="arrow" size={15} />
             </Link>
           </div>
         </div>
-        <section
-          className="editor-home-workflow"
-          aria-labelledby="editor-workflow-title"
-        >
-          <h2 id="editor-workflow-title">제작 흐름</h2>
-          <ol>
-            {workflow.map(({ icon, title, description }) => (
-              <li key={icon}>
-                <span className="editor-home-workflow-icon">
-                  <Icon name={icon} size={20} />
-                </span>
-                <div>
-                  <h3>{title}</h3>
-                  <p>{description}</p>
-                </div>
-              </li>
-            ))}
-          </ol>
-        </section>
-      </section>
+      </div>
+    </section>
+  );
+}
+
+export default function EditorHome() {
+  return (
+    <div className="editor-home">
+      <EditorHomeHero />
       <section
-        className="editor-home-package-uses"
-        aria-labelledby="editor-package-uses-title"
+        className="editor-home-container editor-home-section"
+        aria-labelledby="editor-workflow-title"
       >
-        <h2 id="editor-package-uses-title">완성한 문제 활용하기</h2>
-        <ul>
-          {packageUses.map(({ icon, title, description }) => (
+        <h2 id="editor-workflow-title">제작 흐름</h2>
+        <ol className="editor-home-cards">
+          {workflow.map(({ icon, title, description }) => (
             <li key={title}>
-              <div className="editor-home-package-heading">
-                <span className="editor-home-workflow-icon">
-                  <Icon name={icon} size={20} />
-                </span>
-                <h3>{title}</h3>
-              </div>
+              <span className="editor-home-card-icon">
+                <Icon name={icon} size={17} />
+              </span>
+              <h3>{title}</h3>
               <p>{description}</p>
             </li>
           ))}
-        </ul>
+        </ol>
+      </section>
+      <section
+        className="editor-home-soft-section"
+        aria-labelledby="editor-package-uses-title"
+      >
+        <div className="editor-home-container editor-home-section">
+          <h2 id="editor-package-uses-title">완성한 문제 활용하기</h2>
+          <ul className="editor-home-cards">
+            {packageUses.map(({ icon, title, description }) => (
+              <li key={title}>
+                <span className="editor-home-card-icon">
+                  <Icon name={icon} size={17} />
+                </span>
+                <h3>{title}</h3>
+                <p>{description}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
       </section>
     </div>
   );
