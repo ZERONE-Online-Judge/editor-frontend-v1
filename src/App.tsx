@@ -112,6 +112,7 @@ function Layout() {
   const [profile, setProfile] = useState(false);
   const [authConfig, setAuthConfig] = useState<HeaderAuthConfig | null>(null);
   const authMode = authConfig?.mode;
+  const ssoOrigin = authConfig?.sso_origin || 'https://sso.zoj.kr';
   const sharedAuth = authMode !== 'local';
   const legacyProfile = authMode === 'local' || authMode === 'zoj';
   useEffect(() => {
@@ -241,7 +242,7 @@ function Layout() {
                     : '/login',
                 'profile-url':
                   authMode === 'sso' && user
-                    ? `${authConfig?.sso_origin || 'https://sso.zoj.kr'}/api/header-session`
+                    ? `${ssoOrigin}/api/header-session`
                     : undefined,
                 handle: user?.handle,
                 email: user?.email,
@@ -250,6 +251,11 @@ function Layout() {
           </div>
         </div>
       </header>
+      {authMode === 'sso' &&
+        createElement('zoj-handle-enrollment', {
+          client: 'editor',
+          'sso-origin': ssoOrigin,
+        })}
       {user && legacyProfile && (
         <PasswordSetupGuidance
           key={user.id}

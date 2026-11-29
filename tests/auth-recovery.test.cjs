@@ -402,6 +402,36 @@ test('a focus timeout preserves the known account and does not block a later ref
   }
 });
 
+test('verified enrollment supersedes a stale focus response without unmounting the workspace', async () => {
+  const clock = deadlineClock();
+  handler = async () => ({ ...user, handle: '' });
+  const view = await mount();
+  try {
+    const workspace = view.host.querySelector('[data-workspace]');
+    assert.ok(workspace);
+    let rejectOldFocus;
+    handler = () =>
+      new Promise((_, reject) => {
+        rejectOldFocus = reject;
+      });
+    await act(async () => window.dispatchEvent(new window.Event('focus')));
+    handler = async () => ({ ...user, handle: 'author.one' });
+    await act(async () =>
+      window.dispatchEvent(new window.Event('zoj:handle-enrolled')),
+    );
+    assert.equal(requests.length, 2);
+    assert.equal(controls.loading, false);
+    await act(async () => rejectOldFocus(new ApiError(401)));
+    assert.equal(controls.loading, false);
+    assert.equal(controls.user.handle, 'author.one');
+    assert.equal(view.host.querySelector('[data-workspace]'), workspace);
+    assert.equal(redirects.length, 0);
+  } finally {
+    await view.close();
+    clock.close();
+  }
+});
+
 test('unmount aborts pending account requests and cleans every timeout', async () => {
   const clock = deadlineClock();
   handler = () => new Promise(() => {});

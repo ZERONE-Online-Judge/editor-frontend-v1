@@ -1,0 +1,30 @@
+zoj-handle-enrollment .zoj-handle-enrollment {
+  position: fixed;
+  inset: 0;
+  box-sizing: border-box;
+  width: min(476px, calc(100% - 24px));
+  max-width: none;
+  max-height: calc(100dvh - 24px);
+  padding: 0;
+  margin: auto;
+  overflow: hidden;
+  border: 1px solid #e3e2ed;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 24px 80px #14132d36, 0 4px 18px #14132d18;
+}
+
+.zoj-handle-enrollment::backdrop {
+  background: #16162d66;
+}
+
+.zoj-handle-enrollment iframe {
+  display: block;
+  width: 100%;
+  height: clamp(0px, calc(100dvh - 26px), 430px);
+  border: 0;
+}
+
+html:has(.zoj-handle-enrollment[open]) {
+  overflow: hidden;
+}

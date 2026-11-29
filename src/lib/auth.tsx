@@ -63,9 +63,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     let active = true;
     let pending = false;
+    let enrollmentRefreshPending = false;
     const abort = new AbortController();
     async function refreshWhenVisible() {
       if (checkingAccount.current || document.hidden || pending) return;
+      enrollmentRefreshPending = false;
       const version = generation.current;
       pending = true;
       try {
@@ -81,9 +83,25 @@ export function AuthProvider({ children }: { children: ReactNode }) {
           setUser(null);
       } finally {
         pending = false;
+        if (active && enrollmentRefreshPending) void refreshWhenVisible();
       }
     }
+    function refreshAfterEnrollment() {
+      if (checkingAccount.current) {
+        retryAuthentication();
+        return;
+      }
+      if (pending) {
+        // A request started before enrollment may have the previous identity.
+        generation.current += 1;
+        enrollmentRefreshPending = true;
+        return;
+      }
+      void refreshWhenVisible();
+    }
     window.addEventListener('focus', refreshWhenVisible);
+    window.addEventListener('zoj:handle-enrolled', refreshAfterEnrollment);
+    window.addEventListener('zoj:handle-session-ended', refreshAfterEnrollment);
     document.addEventListener('visibilitychange', refreshWhenVisible);
     const stream =
       accountId && typeof EventSource !== 'undefined'
@@ -102,10 +120,15 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       active = false;
       abort.abort();
       window.removeEventListener('focus', refreshWhenVisible);
+      window.removeEventListener('zoj:handle-enrolled', refreshAfterEnrollment);
+      window.removeEventListener(
+        'zoj:handle-session-ended',
+        refreshAfterEnrollment,
+      );
       document.removeEventListener('visibilitychange', refreshWhenVisible);
       stream?.close();
     };
-  }, [accountId, setUser]);
+  }, [accountId, retryAuthentication, setUser]);
   const logout = useCallback(async () => {
     await post('/auth/logout');
     setUser(null);
