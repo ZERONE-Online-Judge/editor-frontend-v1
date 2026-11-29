@@ -1,0 +1,10 @@
+@media (max-width: 360px) {
+  header.zoj-header:has(zoj-admin-shortcut:not([hidden])) .zoj-header__inner {
+    width: calc(100% - 16px);
+    gap: 5px;
+  }
+
+  header.zoj-header:has(zoj-admin-shortcut:not([hidden])) .zoj-header__actions {
+    gap: 0;
+  }
+}
