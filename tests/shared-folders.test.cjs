@@ -31,13 +31,13 @@ function load(name, mocks = {}) {
   m.filename = filename;
   m.paths = Module._nodeModulePaths(path.dirname(filename));
   const native = m.require.bind(m);
-  m.require = (id) =>
-    mocks[id] ||
-    (id.endsWith('/largeText')
-      ? load('lib/largeText.ts')
-      : id.endsWith('/textFormat')
-        ? load('lib/textFormat.ts')
-        : native(id));
+  m.require = (id) => {
+    if (mocks[id]) return mocks[id];
+    if (id.endsWith('/largeText')) return load('lib/largeText.ts');
+    if (id.endsWith('/textFormat')) return load('lib/textFormat.ts');
+    if (id.endsWith('/accountLabel')) return load('lib/accountLabel.ts');
+    return native(id);
+  };
   m._compile(
     ts.transpileModule(fs.readFileSync(filename, 'utf8'), {
       compilerOptions: {
@@ -538,7 +538,7 @@ test('Team folder overview shows owner, accepted members and pending invitations
   );
   assert.match(
     v.host.querySelector('.team-folder-facts').textContent,
-    /소유자 작성자/,
+    /소유자 author/,
   );
   assert.match(v.host.textContent, /초대 대기 1건/);
   assert.match(v.host.textContent, /이 하위 폴더/);
@@ -609,17 +609,17 @@ test('Overview ignores old folder responses and never displays a previous team r
         })
       : {
           ...members,
-          members: [{ ...members.members[0], display_name: '다른 소유자' }],
+          members: [{ ...members.members[0], handle: 'another_owner' }],
         };
   const v = await mount(Overview, { folder, onOpen() {} });
   await v.render({
     folder: { ...folder, id: 'next', workspace_id: 'next', name: '다른 팀' },
     onOpen() {},
   });
-  assert.match(v.host.textContent, /다른 소유자/);
+  assert.match(v.host.textContent, /another_owner/);
   await act(async () => resolve(members));
-  assert.match(v.host.textContent, /다른 소유자/);
-  assert.doesNotMatch(v.host.textContent, /작성자/);
+  assert.match(v.host.textContent, /another_owner/);
+  assert.doesNotMatch(v.host.textContent, /author|작성자/);
   await v.close();
 });
 
@@ -671,7 +671,7 @@ test('Member management opens on people and supports keyboard tabs and local nam
   );
   assert.match(
     v.host.querySelector('[aria-label="폴더 구성원 목록"]').textContent,
-    /동료/,
+    /peer/,
   );
   const tab = v.host.querySelector('[role=tab][aria-selected=true]');
   await act(async () =>

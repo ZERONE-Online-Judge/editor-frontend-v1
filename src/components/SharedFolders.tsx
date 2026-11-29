@@ -3,6 +3,7 @@ import { allPermissions } from '../lib/permissions';
 import type { Permission } from '../lib/permissions';
 import { useCallback, useEffect, useId, useState } from 'react';
 import { api, post, put, time } from '../lib/api';
+import { accountHandleLabel } from '../lib/accountLabel';
 import { useAuth } from '../lib/authContext';
 import { folderRoles } from '../lib/sharedFolders';
 import type { Folder, FolderRole } from '../lib/types';
@@ -241,11 +242,10 @@ export function SharedFolderMembers({
       : []),
   ];
   const owner = data?.members.find((member) => member.role === 'OWNER');
+  const search = query.trim().replace(/^@/, '').toLocaleLowerCase();
   const visibleMembers =
     data?.members.filter((member) =>
-      `${member.display_name} ${member.handle}`
-        .toLocaleLowerCase()
-        .includes(query.trim().replace(/^@/, '').toLocaleLowerCase()),
+      (member.handle || '').toLocaleLowerCase().includes(search),
     ) || [];
   const canChangeInvitation = (invite: PendingInvitation) =>
     admin &&
@@ -327,7 +327,7 @@ export function SharedFolderMembers({
           </div>
           {owner && (
             <span>
-              소유자 <strong>{owner.display_name || owner.handle}</strong>
+              소유자 <strong>{accountHandleLabel(owner.handle)}</strong>
             </span>
           )}
         </div>
@@ -455,7 +455,7 @@ export function SharedFolderMembers({
                     <Icon name="search" />
                     <input
                       aria-label="구성원 검색"
-                      placeholder="이름 또는 아이디로 구성원 검색"
+                      placeholder="아이디로 구성원 검색"
                       value={query}
                       onChange={(event) => setQuery(event.target.value)}
                     />
@@ -463,11 +463,8 @@ export function SharedFolderMembers({
                   {visibleMembers.map((member) => (
                     <div className="shared-member-row" key={member.user_id}>
                       <div>
-                        <strong>{member.display_name || member.handle}</strong>
-                        <small>
-                          @{member.handle}
-                          {user?.id === member.user_id ? ' · 나' : ''}
-                        </small>
+                        <strong>{accountHandleLabel(member.handle)}</strong>
+                        {user?.id === member.user_id && <small>나</small>}
                       </div>
                       <div className="actions">
                         {member.role !== 'OWNER' && (
@@ -614,7 +611,7 @@ export function SharedFolderMembers({
           title={
             confirm.user_id === user?.id
               ? '이 공유 폴더에서 나갈까요?'
-              : `${confirm.display_name}님을 내보낼까요?`
+              : `${accountHandleLabel(confirm.handle)}님을 내보낼까요?`
           }
           onClose={() => {
             if (!busy) setConfirm(null);
@@ -651,7 +648,7 @@ export function SharedFolderMembers({
           <p role="alert">
             {confirm.user_id === user?.id
               ? '이 공유 폴더에서 나갈까요?'
-              : `${confirm.display_name}님을 내보낼까요?`}
+              : `${accountHandleLabel(confirm.handle)}님을 내보낼까요?`}
           </p>
           <p>
             폴더를 통해 받은 접근과 실행 권한이 해제됩니다. 별도로 공유받은 문제
@@ -661,7 +658,7 @@ export function SharedFolderMembers({
       )}
       {editing && (
         <Modal
-          title={`${editing.kind === 'member' ? editing.member.display_name : editing.invitation.email} · ${editing.kind === 'invitation' ? '초대 권한 수정' : '기능별 권한'}`}
+          title={`${editing.kind === 'member' ? accountHandleLabel(editing.member.handle) : editing.invitation.email} · ${editing.kind === 'invitation' ? '초대 권한 수정' : '기능별 권한'}`}
           wide
           className="permission-member-editor"
           onClose={closeEditor}

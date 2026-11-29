@@ -277,8 +277,8 @@ test('read-only collaborators see both independent outcomes, original requesters
   ];
   await render();
   assert.equal(rows().length, 3);
-  assert.match(rows()[0].textContent, /검수 동료/);
-  assert.match(rows()[1].textContent, /작성자 \(나\)/);
+  assert.match(rows()[0].textContent, /colleague/);
+  assert.match(rows()[1].textContent, /writer \(나\)/);
   assert.match(rows()[0].textContent, /현재 저장본/);
   assert.match(rows()[1].textContent, /결과 반영본/);
   assert.match(rows()[2].textContent, /다른 자료/);
@@ -287,7 +287,7 @@ test('read-only collaborators see both independent outcomes, original requesters
   assert.match(outcome.textContent, /실행.*완료.*결과.*예상 일치/);
   assert.match(
     rows()[0].getAttribute('aria-label') || rows()[0].title,
-    /검수 동료/,
+    /colleague/,
   );
   assert.equal(
     host.querySelector('button:not(.pagination-buttons button)'),

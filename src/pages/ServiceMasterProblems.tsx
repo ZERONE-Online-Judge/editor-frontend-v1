@@ -11,6 +11,7 @@ import {
   SectionHeading,
 } from '../components/ui';
 import { useAuth } from '../lib/authContext';
+import { accountHandleLabel } from '../lib/accountLabel';
 import type { Page } from '../lib/pagination';
 import {
   authoringMoment,
@@ -30,14 +31,14 @@ const sortOptions = {
   recent: '최근 작업순',
   created: '최근 생성순',
   name: '문제명순',
-  owner: '생성자 이름순',
+  owner: '생성자순',
 };
 
 function Author({ user }: { user: AuthorIdentity | null }) {
   if (!user) return <span className="muted">기록 없음</span>;
   return (
     <span className="master-author">
-      <strong>{user.display_name || user.handle}</strong>
+      <strong>{accountHandleLabel(user.handle)}</strong>
       <small>{user.email}</small>
     </span>
   );
@@ -137,12 +138,7 @@ function AuthoringDetails({
                 <ul className="master-editor-list">
                   {editors.map((editor) => (
                     <li key={editor.user.id}>
-                      <div>
-                        <Author user={editor.user} />
-                        <span className="master-user-handle">
-                          @{editor.user.handle}
-                        </span>
-                      </div>
+                      <Author user={editor.user} />
                       <Badge
                         tone={editor.role === 'OWNER' ? 'accent' : 'neutral'}
                       >
@@ -266,7 +262,7 @@ export default function ServiceMasterProblems() {
               key={query}
               defaultValue={query}
               name="q"
-              placeholder="문제명, ID, 생성자 이름·이메일"
+              placeholder="문제명, 문제 ID, 생성자 아이디·이메일"
               maxLength={200}
             />
             <button type="submit" className="button primary">
@@ -357,9 +353,9 @@ export default function ServiceMasterProblems() {
                 <div className="master-problem-activity">
                   <span className="master-mobile-label">최근 작업</span>
                   <strong>
-                    {problem.last_actor?.display_name ||
-                      problem.last_actor?.handle ||
-                      '기록 없음'}
+                    {problem.last_actor
+                      ? accountHandleLabel(problem.last_actor.handle)
+                      : '기록 없음'}
                   </strong>
                   <small>{activityLabels[problem.last_activity_type]}</small>
                   <time

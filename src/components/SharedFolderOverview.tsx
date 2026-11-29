@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { api } from '../lib/api';
+import { accountHandleLabel } from '../lib/accountLabel';
 import { allPermissions } from '../lib/permissions';
 import { folderRoles } from '../lib/sharedFolders';
 import { useAuth } from '../lib/authContext';
@@ -102,7 +103,7 @@ export default function SharedFolderOverview({
             </strong>
             {owner && (
               <span>
-                소유자 <strong>{owner.display_name || owner.handle}</strong>
+                소유자 <strong>{accountHandleLabel(owner.handle)}</strong>
               </span>
             )}
             <span>
@@ -124,14 +125,14 @@ export default function SharedFolderOverview({
                 className="team-member-chip"
                 key={member.user_id}
                 onClick={() => onOpen('members')}
-                title={`${member.display_name || member.handle} · ${folderRoles[member.role]}`}
+                title={`${accountHandleLabel(member.handle)} · ${folderRoles[member.role]}`}
               >
                 <span className="team-member-avatar" aria-hidden="true">
-                  {Array.from(member.display_name || member.handle)[0]}
+                  {member.handle?.trim()[0] || '–'}
                 </span>
                 <span>
                   <strong>
-                    {member.display_name || member.handle}
+                    {accountHandleLabel(member.handle)}
                     {member.user_id === user?.id && ' (나)'}
                   </strong>
                   <small>{folderRoles[member.role]}</small>

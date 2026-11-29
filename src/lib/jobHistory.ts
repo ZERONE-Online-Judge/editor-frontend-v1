@@ -1,4 +1,5 @@
 import type { Job } from './types';
+import { accountHandleLabel } from './accountLabel';
 
 export function historyTime(value: number) {
   const date = new Date(value * 1000);
@@ -26,7 +27,7 @@ export function requesterName(
 ) {
   const actor = job.requester;
   return actor
-    ? `${actor.display_name}${actor.id === userId ? ' (나)' : ''}`
+    ? `${accountHandleLabel(actor.handle)}${actor.id === userId ? ' (나)' : ''}`
     : job.requested_by === userId && userId
       ? '나'
       : '요청자 정보 없음';

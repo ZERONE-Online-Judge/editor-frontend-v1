@@ -38,10 +38,9 @@
 .master-problem-columns,
 .master-problem-list > li {
   display: grid;
-  grid-template-columns: minmax(220px, 1.6fr) minmax(160px, 1fr) minmax(
-      180px,
-      1fr
-    ) auto;
+  grid-template-columns:
+    minmax(220px, 1.6fr) minmax(160px, 1fr) minmax(180px, 1fr)
+    auto;
   align-items: center;
   gap: 24px;
   padding: 22px 24px;
@@ -185,13 +184,6 @@
 .master-editor-list > li + li {
   border-top: 1px solid var(--zoj-border);
 }
-.master-user-handle {
-  display: block;
-  margin-top: 6px;
-  color: var(--zoj-muted);
-  font-size: 11px;
-  overflow-wrap: anywhere;
-}
 .master-saved {
   display: grid;
   gap: 5px;
@@ -208,10 +200,9 @@
 @media (max-width: 1000px) {
   .master-problem-columns,
   .master-problem-list > li {
-    grid-template-columns: minmax(170px, 1.2fr) minmax(130px, 1fr) minmax(
-        150px,
-        1fr
-      ) auto;
+    grid-template-columns:
+      minmax(170px, 1.2fr) minmax(130px, 1fr) minmax(150px, 1fr)
+      auto;
     gap: 18px;
     padding-inline: 18px;
   }

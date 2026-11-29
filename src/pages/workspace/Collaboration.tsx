@@ -9,6 +9,7 @@ import PermissionChecklist, {
 import { Link } from 'react-router-dom';
 import { useCallback, useEffect, useState } from 'react';
 import { api, post, put, patch, time } from '../../lib/api';
+import { accountHandleLabel } from '../../lib/accountLabel';
 import { useWorkspace } from '../../lib/workspace';
 import type { Access, Issue } from '../../lib/types';
 import {
@@ -134,10 +135,7 @@ function AccessPanel() {
             {paging.items.map((member) => (
               <div className="permission-member" key={member.user_id}>
                 <div>
-                  <strong>{member.display_name}</strong>
-                  {member.handle && (
-                    <span className="subtext"> @{member.handle}</span>
-                  )}
+                  <strong>{accountHandleLabel(member.handle)}</strong>
                   {member.role !== 'OWNER' && (
                     <PermissionSummary value={permissionsOf(member)} />
                   )}
@@ -191,7 +189,7 @@ function AccessPanel() {
       )}
       {editingMember && (
         <Modal
-          title={`${editingMember.display_name} · 기능별 권한`}
+          title={`${accountHandleLabel(editingMember.handle)} · 기능별 권한`}
           wide
           onClose={() => {
             if (!busy) setEditingMember(null);

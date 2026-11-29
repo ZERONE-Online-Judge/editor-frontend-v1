@@ -7,6 +7,7 @@ import { useEffect, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { api, ApiError, bytes, patch, post, put, time } from '../lib/api';
 import { useAuth } from '../lib/authContext';
+import { accountHandleLabel } from '../lib/accountLabel';
 import type { Problem, Folder } from '../lib/types';
 import { folderPath, folderDescendants } from '../lib/organization';
 import { Badge, Empty, Icon, Modal, Notice } from '../components/ui';
@@ -670,10 +671,7 @@ export default function Problems() {
                               )}
                             </td>
                             <td>
-                              <span>{p.owner_name}</span>
-                              {p.owner && (
-                                <div className="subtext">@{p.owner}</div>
-                              )}
+                              <div>{accountHandleLabel(p.owner)}</div>
                               <Badge
                                 tone={p.role === 'OWNER' ? 'accent' : 'neutral'}
                               >

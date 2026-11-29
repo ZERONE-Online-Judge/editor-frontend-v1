@@ -91,7 +91,11 @@ function problem(id = 'p') {
     editor_count: 2,
     last_activity_at: 1794200200,
     last_activity_type: 'working_copy',
-    last_actor: { ...author, display_name: '최근 작업자' },
+    last_actor: {
+      ...author,
+      display_name: '최근 작업자',
+      handle: 'recent_actor',
+    },
   };
 }
 function list(items = [problem()], page = 1) {
@@ -138,9 +142,10 @@ test('masters see owners and real last-save context with ten-item server paginat
   const request = new URL(calls[0].url, 'https://editor.test');
   assert.equal(request.pathname, '/service-master/problems');
   assert.equal(request.searchParams.get('page_size'), '10');
-  assert.match(host.textContent, /공동 출제자/);
+  assert.match(host.textContent, /author/);
   assert.match(host.textContent, /author@example.test/);
-  assert.match(host.textContent, /최근 작업자/);
+  assert.match(host.textContent, /recent_actor/);
+  assert.doesNotMatch(host.textContent, /공동 출제자|최근 작업자/);
   assert.match(host.textContent, /작업 사본 저장/);
   await click('문제 제작 현황 다음 페이지');
   assert.equal(
@@ -197,6 +202,7 @@ test('details show current editors and their saved working revisions without ope
                 ...author,
                 id: 'translator',
                 display_name: '번역 제작자',
+                handle: '',
               },
               role: 'READ',
               last_saved_at: 1794200200,
@@ -208,7 +214,8 @@ test('details show current editors and their saved working revisions without ope
       : list();
   await render();
   await click('함께 만드는 문제 p 제작자 상세');
-  assert.match(host.querySelector('dialog').textContent, /번역 제작자/);
+  assert.match(host.querySelector('dialog').textContent, /아이디 미등록/);
+  assert.doesNotMatch(host.querySelector('dialog').textContent, /번역 제작자/);
   assert.match(host.querySelector('dialog').textContent, /저장 기록 없음/);
   assert.match(host.querySelector('dialog').textContent, /작업 기준 r2/);
   assert.ok(calls.every((call) => call.url.startsWith('/service-master/')));

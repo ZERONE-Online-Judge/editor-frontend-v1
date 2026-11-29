@@ -865,18 +865,7 @@ export default function Executions({
                     <dl>
                       <div>
                         <dt>요청자</dt>
-                        <dd
-                          title={
-                            job.requester
-                              ? `@${job.requester.handle}`
-                              : undefined
-                          }
-                        >
-                          {requesterName(job, user?.id)}
-                          {job.requester && (
-                            <small>@{job.requester.handle}</small>
-                          )}
-                        </dd>
+                        <dd>{requesterName(job, user?.id)}</dd>
                       </div>
                       <div>
                         <dt>작업</dt>

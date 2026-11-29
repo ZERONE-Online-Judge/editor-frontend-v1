@@ -1881,10 +1881,7 @@ for (const status of [
       ),
       ['요청자', '작업', '자료 기준', '요청 시각'],
     );
-    assert.match(
-      detail.firstElementChild.textContent,
-      /테스트 작성자.*@author.*입력 검사/,
-    );
+    assert.match(detail.firstElementChild.textContent, /author.*입력 검사/);
     assert.ok(detail.querySelector('.validation-results'));
   });
 }
@@ -2701,12 +2698,12 @@ test('History pages retain the selected result and show original requesters', as
   assert.equal(host.querySelectorAll('.job-row').length, 10);
   assert.match(
     host.querySelector('.execution-source-summary').textContent,
-    /검수 동료.*@reviewer/,
+    /reviewer/,
   );
-  assert.match(host.querySelector('.job-requester').textContent, /검수 동료/);
+  assert.match(host.querySelector('.job-requester').textContent, /reviewer/);
   assert.match(
     host.querySelector('.job-row').getAttribute('aria-label'),
-    /검수 동료 요청/,
+    /reviewer 요청/,
   );
   const next = host.querySelector('[aria-label="작업 기록 다음 페이지"]');
   await act(async () => next.click());
