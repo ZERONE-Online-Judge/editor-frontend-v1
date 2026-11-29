@@ -186,44 +186,6 @@ svg {
 .editor-app > .app-header {
   z-index: 30;
 }
-@media (max-width: 360px) {
-  .editor-app .app-header:has(.account-button) .zoj-header__inner {
-    gap: 6px;
-  }
-  .editor-app .app-header:has(.account-button) .zoj-header__actions {
-    gap: 0;
-  }
-  .editor-app .app-header:has(.account-button) .zoj-header__toggle {
-    width: 36px;
-    height: 36px;
-    min-height: 36px;
-  }
-  .editor-app .app-header:has(.account-button) .zoj-header__action {
-    min-width: 36px;
-    min-height: 36px;
-    padding-block: 4px;
-  }
-}
-.account-button > span {
-  flex-shrink: 0;
-  height: 30px;
-  width: 30px;
-  display: grid;
-  place-items: center;
-  background: #eeebff;
-  color: #5b45b8;
-  border: 1px solid #e4dffa;
-  border-radius: 50%;
-  font-weight: 700;
-}
-.account-button strong {
-  min-width: 0;
-  max-width: 160px;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  font-weight: 600;
-}
 .app-main {
   flex: 1;
   min-width: 0;

@@ -94,10 +94,11 @@ function Layout() {
       window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
     previousPath.current = pathname;
   }, [pathname, hash, navigationType]);
-  const { user, setUser } = useAuth();
+  const { user, loading, setUser } = useAuth();
   const [profile, setProfile] = useState(false);
   const [authMode, setAuthMode] = useState<string | null>(null);
   const sharedAuth = authMode !== 'local';
+  const legacyProfile = authMode === 'local' || authMode === 'zoj';
   useEffect(() => {
     let active = true;
     api<{ mode: string }>('/auth/config')
@@ -166,7 +167,7 @@ function Layout() {
             >
               <img
                 className="zoj-header__mark"
-                src="/assets/zoj-shared/v2/zoj-mark.png"
+                src="/assets/zoj-shared/v5/zoj-mark.png"
                 alt=""
                 width="32"
                 height="32"
@@ -191,50 +192,35 @@ function Layout() {
           </nav>
           <div className="zoj-header__actions" onClick={closeMenu}>
             {createElement('zoj-service-links', { product: 'editor' })}
-            {user ? (
-              <>
-                <button
-                  className="account-button zoj-header__action"
-                  aria-label={`내 정보 · 설정 (${user.display_name})`}
-                  title={`${user.display_name} · 내 정보 · 설정`}
-                  onClick={() => {
-                    if (authMode === 'sso') {
-                      window.location.assign(securityUrl('profile'));
-                      return;
-                    }
-                    setName(user.display_name);
-                    setHandle(user.handle);
-                    setError('');
-                    setProfile(true);
-                  }}
-                >
-                  <span>{user.display_name.slice(0, 1).toUpperCase()}</span>
-                  <strong className="zoj-header__action-label">
-                    {user.display_name}
-                  </strong>
-                </button>
-                <Link
-                  className="zoj-header__action"
-                  to="/logout"
-                  aria-label="로그아웃"
-                >
-                  <Icon name="logout" />
-                </Link>
-              </>
-            ) : (
-              <Link
+            {user && legacyProfile ? (
+              <button
                 className="zoj-header__action"
-                to="/login"
-                aria-label="로그인"
+                type="button"
+                aria-label="내 정보"
+                onClick={() => {
+                  setName(user.display_name);
+                  setHandle(user.handle);
+                  setError('');
+                  setProfile(true);
+                }}
               >
                 <Icon name="user" size={17} />
-                <span className="zoj-header__action-label">로그인</span>
-              </Link>
+                <span className="zoj-header__action-label">내 정보</span>
+              </button>
+            ) : (
+              createElement('zoj-header-account', {
+                state: loading ? 'checking' : user ? 'signed-in' : 'signed-out',
+                href: loading
+                  ? undefined
+                  : user
+                    ? securityUrl('profile')
+                    : '/login',
+              })
             )}
           </div>
         </div>
       </header>
-      {user && authMode && authMode !== 'sso' && (
+      {user && legacyProfile && (
         <PasswordSetupGuidance
           key={user.id}
           onSetup={() => {
@@ -277,12 +263,19 @@ function Layout() {
           />
         </Modal>
       )}
-      {profile && (
+      {profile && user && legacyProfile && (
         <Modal
           title="내 정보 · 설정"
           onClose={() => setProfile(false)}
           footer={
             <>
+              <Link
+                className="button"
+                to="/logout"
+                onClick={() => setProfile(false)}
+              >
+                로그아웃
+              </Link>
               <button className="button" onClick={() => setProfile(false)}>
                 취소
               </button>

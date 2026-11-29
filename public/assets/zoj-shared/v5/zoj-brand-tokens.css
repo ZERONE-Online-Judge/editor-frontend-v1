@@ -1,0 +1,13 @@
+:root {
+  --zoj-brand-background: #f6f7f9;
+  --zoj-brand-surface: #ffffff;
+  --zoj-brand-ink: #171a2d;
+  --zoj-brand-muted: #56627a;
+  --zoj-brand-border: #e4e7ec;
+  --zoj-brand-accent: #4f46e5;
+  --zoj-brand-accent-hover: #4338ca;
+  --zoj-brand-accent-soft: #efedff;
+  --zoj-brand-focus: #818cf8;
+  --zoj-brand-radius: 0.875rem;
+  --zoj-brand-content-width: 1200px;
+}
