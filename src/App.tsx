@@ -8,6 +8,7 @@ import {
   lazy,
   Suspense,
 } from 'react';
+import type { PropsWithChildren } from 'react';
 import {
   createBrowserRouter,
   Link,
@@ -23,6 +24,7 @@ import {
 import { api, patch } from './lib/api';
 import { securityUrl } from './lib/sharedLogin';
 import { useAuth } from './lib/authContext';
+import { useEditorTitle } from './lib/pageTitle';
 import type { User } from './lib/types';
 import { Empty, Icon, Modal, Notice } from './components/ui';
 import Login from './pages/Login';
@@ -37,6 +39,15 @@ const ServiceMasterProblems = lazy(
   () => import('./pages/ServiceMasterProblems'),
 );
 const ProblemWorkspace = lazy(() => import('./pages/Workspace'));
+
+function EditorPage({
+  title,
+  children,
+}: PropsWithChildren<{ title?: string }>) {
+  useEditorTitle(title);
+  return children;
+}
+
 function EditorHeaderLinks({ onNavigate }: { onNavigate?: () => void }) {
   return (
     <>
@@ -339,7 +350,11 @@ function WorkspaceRoute() {
   const { problemId } = useParams();
   return (
     <Suspense
-      fallback={<div className="loading">작업 공간을 불러오고 있습니다.</div>}
+      fallback={
+        <EditorPage title="문제 작업 공간">
+          <div className="loading">작업 공간을 불러오고 있습니다.</div>
+        </EditorPage>
+      }
     >
       <ProblemWorkspace key={problemId} />
     </Suspense>
@@ -376,34 +391,89 @@ const router = createBrowserRouter([
   {
     element: <Layout />,
     errorElement: (
-      <div className="page-container">
-        <h1>화면을 불러오지 못했습니다.</h1>
-        <Link to="/problems">문제 목록으로 이동</Link>
-      </div>
+      <EditorPage title="화면을 불러오지 못했습니다">
+        <div className="page-container">
+          <h1>화면을 불러오지 못했습니다.</h1>
+          <Link to="/problems">문제 목록으로 이동</Link>
+        </div>
+      </EditorPage>
     ),
     children: [
-      { path: '/', element: <EditorHome /> },
-      { path: '/login', element: <Login /> },
-      { path: '/logout', element: <Logout /> },
-      { path: '/help', element: <EditorHelp /> },
-      { path: '/help/contact', element: <EditorContact /> },
+      {
+        path: '/',
+        element: (
+          <EditorPage>
+            <EditorHome />
+          </EditorPage>
+        ),
+      },
+      {
+        path: '/login',
+        element: (
+          <EditorPage title="로그인">
+            <Login />
+          </EditorPage>
+        ),
+      },
+      {
+        path: '/logout',
+        element: (
+          <EditorPage title="로그아웃">
+            <Logout />
+          </EditorPage>
+        ),
+      },
+      {
+        path: '/help',
+        element: (
+          <EditorPage title="도움말">
+            <EditorHelp />
+          </EditorPage>
+        ),
+      },
+      {
+        path: '/help/contact',
+        element: (
+          <EditorPage title="문의">
+            <EditorContact />
+          </EditorPage>
+        ),
+      },
       {
         element: <AuthGuard />,
         children: [
-          { path: '/problems', element: <Problems /> },
+          {
+            path: '/problems',
+            element: (
+              <EditorPage title="내 문제">
+                <Problems />
+              </EditorPage>
+            ),
+          },
           {
             path: '/service-master/problems',
             element: (
-              <Suspense
-                fallback={
-                  <div className="loading">제작 현황을 불러오고 있습니다.</div>
-                }
-              >
-                <ServiceMasterProblems />
-              </Suspense>
+              <EditorPage title="문제 제작 현황">
+                <Suspense
+                  fallback={
+                    <div className="loading">
+                      제작 현황을 불러오고 있습니다.
+                    </div>
+                  }
+                >
+                  <ServiceMasterProblems />
+                </Suspense>
+              </EditorPage>
             ),
           },
-          { path: '/problems/zoj-transfer', element: <ZojTransfer /> },
+          {
+            path: '/problems/zoj-transfer',
+            element: (
+              <EditorPage title="대회에 문제 등록 · 업데이트">
+                <ZojTransfer />
+              </EditorPage>
+            ),
+          },
           { path: '/problems/:problemId/:tab', element: <WorkspaceRoute /> },
           { path: '/problems/:problemId', element: <WorkspaceRoute /> },
           { path: '/contests', element: <Navigate to="/problems" replace /> },
@@ -412,16 +482,18 @@ const router = createBrowserRouter([
       {
         path: '*',
         element: (
-          <div className="page-container">
-            <Empty
-              title="페이지를 찾을 수 없습니다."
-              action={
-                <Link className="button primary" to="/problems">
-                  문제 목록
-                </Link>
-              }
-            />
-          </div>
+          <EditorPage title="페이지를 찾을 수 없습니다">
+            <div className="page-container">
+              <Empty
+                title="페이지를 찾을 수 없습니다."
+                action={
+                  <Link className="button primary" to="/problems">
+                    문제 목록
+                  </Link>
+                }
+              />
+            </div>
+          </EditorPage>
         ),
       },
     ],

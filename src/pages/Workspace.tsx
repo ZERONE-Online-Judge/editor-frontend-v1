@@ -35,6 +35,7 @@ import WorkspaceBreadcrumb from '../components/WorkspaceBreadcrumb';
 import { useRevisionUpdates } from '../lib/useRevisionUpdates';
 import { preparationCautions } from '../lib/readiness';
 import { executionResultPath } from '../lib/executionNavigation';
+import { useEditorTitle } from '../lib/pageTitle';
 const CommitChanges = lazy(() => import('../components/CommitChanges'));
 import Overview from './workspace/Overview';
 import Statements from './workspace/Statements';
@@ -52,6 +53,7 @@ export default function ProblemWorkspace() {
   const navigate = useNavigate();
   const [data, setData] = useState<WorkspaceData | null>(null);
   const [doc, setDoc] = useState<ProblemDocument | null>(null);
+  useEditorTitle(doc?.info.name.trim() || '문제 작업 공간');
   const activeRoute = useRef({ problemId, tab, active: true });
   useLayoutEffect(() => {
     const route = { problemId, tab, active: true };
