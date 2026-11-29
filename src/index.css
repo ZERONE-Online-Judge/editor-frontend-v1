@@ -296,6 +296,13 @@ svg {
   display: flex;
   gap: 4px;
   align-items: center;
+  color: var(--zoj-muted);
+}
+.app-footer nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 6px 18px;
 }
 .page-container {
   max-width: 1400px;

@@ -22,6 +22,7 @@ import Login from './pages/Login';
 import AuthGuard from './components/AuthGuard';
 import PasswordForm from './components/PasswordForm';
 import PasswordSetupGuidance from './components/PasswordSetupGuidance';
+import EditorHome from './pages/EditorHome';
 import Problems from './pages/Problems';
 const ServiceMasterProblems = lazy(
   () => import('./pages/ServiceMasterProblems'),
@@ -72,7 +73,7 @@ function Layout() {
   return (
     <div className="editor-app">
       <header className="app-header">
-        <Link className="brand" to="/problems">
+        <Link className="brand" to="/" aria-label="ZOJ Editor 홈">
           <img src="/zoj-logo.png?v=2" alt="" width="32" height="32" />
           <strong>
             ZOJ <span>Editor</span>
@@ -80,6 +81,9 @@ function Layout() {
           <span className="brand-label">문제 제작 플랫폼</span>
         </Link>
         <nav aria-label="주 메뉴">
+          <NavLink to="/" end>
+            홈
+          </NavLink>
           <NavLink to="/problems">문제</NavLink>
           {user?.is_service_master === true && (
             <NavLink to="/service-master/problems">제작 현황</NavLink>
@@ -142,15 +146,18 @@ function Layout() {
       </main>
       <footer className="app-footer">
         <span>ZOJ Editor · 검증된 문제를 만드는 공간</span>
-        <a
-          className="zoj-footer-shortcut"
-          href="https://zoj.kr"
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="ZOJ 바로가기 (새 탭)"
-        >
-          ZOJ 바로가기 <span aria-hidden="true">↗</span>
-        </a>
+        <nav aria-label="서비스 안내">
+          <a href="https://zoj.kr/support/privacy">개인정보처리방침</a>
+          <a
+            className="zoj-footer-shortcut"
+            href="https://zoj.kr"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="ZOJ 바로가기 (새 탭)"
+          >
+            ZOJ 바로가기 <span aria-hidden="true">↗</span>
+          </a>
+        </nav>
       </footer>
       {passwordOpen && (
         <Modal
@@ -445,7 +452,7 @@ const router = createBrowserRouter([
       </div>
     ),
     children: [
-      { path: '/', element: <Navigate to="/problems" replace /> },
+      { path: '/', element: <EditorHome /> },
       { path: '/login', element: <Login /> },
       { path: '/logout', element: <Logout /> },
       { path: '/help', element: <Help /> },

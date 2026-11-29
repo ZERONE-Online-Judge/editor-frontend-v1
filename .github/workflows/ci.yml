@@ -80,6 +80,8 @@ jobs:
       cancel-in-progress: false
     steps:
       - name: Deploy the tested frontend without restarting workers
+        env:
+          EDITOR_DEPLOY_PUBLIC_ORIGIN: ${{ vars.EDITOR_DEPLOY_PUBLIC_ORIGIN }}
         run: |
           repository=/srv/editor-source/editor_frontend_v1
           git -C "$repository" fetch origin main
