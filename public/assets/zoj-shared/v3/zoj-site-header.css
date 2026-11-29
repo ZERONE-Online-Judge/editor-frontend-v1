@@ -239,8 +239,8 @@ header.zoj-header .zoj-header__services-toggle {
 
 }
 
-@media (1040px <= width <= 1359px) {
-  .zoj-header__nav--home .zoj-header__item--shortcut {
+@media (min-width: 1040px) and (max-width: 1399px) {
+  header.zoj-header .zoj-header__nav--home .zoj-header__item--shortcut {
     display: none;
   }
 }
