@@ -176,7 +176,7 @@ export function NewSharedFolder({
       </label>
       <p className="muted">
         개인 정리용 폴더와 달리, 구성원들이 같은 폴더 구조와 문제 목록을 함께
-        사용합니다. 만든 뒤 이메일이나 @Editor 아이디로 사람을 초대하세요.
+        사용합니다. 만든 뒤 이메일이나 아이디로 사람을 초대하세요.
       </p>
       {error && <Notice tone="error">{error}</Notice>}
     </Modal>
@@ -242,10 +242,10 @@ export function SharedFolderMembers({
       : []),
   ];
   const owner = data?.members.find((member) => member.role === 'OWNER');
-  const search = query.trim().replace(/^@/, '').toLocaleLowerCase();
+  const search = query.trim().replace(/^@/, '').toLowerCase();
   const visibleMembers =
     data?.members.filter((member) =>
-      (member.handle || '').toLocaleLowerCase().includes(search),
+      (member.handle || '').toLowerCase().includes(search),
     ) || [];
   const canChangeInvitation = (invite: PendingInvitation) =>
     admin &&
@@ -415,13 +415,13 @@ export function SharedFolderMembers({
                   >
                     <fieldset disabled={busy}>
                       <label>
-                        이메일 또는 Editor 아이디
+                        이메일 또는 아이디
                         <input
                           required
                           type="text"
                           value={login}
                           maxLength={254}
-                          placeholder="name@example.com 또는 @editor-1234567890"
+                          placeholder="name@example.com 또는 @team.member"
                           autoCapitalize="none"
                           spellCheck={false}
                           onChange={(e) => setLogin(e.target.value)}
@@ -565,7 +565,7 @@ export function SharedFolderMembers({
                     <div className="shared-members-empty">
                       <Icon name="users" size={28} />
                       <strong>대기 중인 초대가 없습니다.</strong>
-                      <p>함께 작업할 사람을 이메일이나 @아이디로 초대하세요.</p>
+                      <p>함께 작업할 사람을 이메일이나 아이디로 초대하세요.</p>
                       <button
                         className="button"
                         onClick={() => setTab('invite')}

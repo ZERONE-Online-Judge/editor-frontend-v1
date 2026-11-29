@@ -112,7 +112,9 @@ function AccessPanel() {
                 value={login}
                 disabled={busy}
                 onChange={(e) => setLogin(e.target.value)}
-                placeholder="name@example.com 또는 @username"
+                placeholder="name@example.com 또는 @team.member"
+                autoCapitalize="none"
+                spellCheck={false}
               />
             </label>
             <PermissionChecklist
@@ -124,7 +126,7 @@ function AccessPanel() {
             <button
               className="button primary"
               disabled={busy || !login.trim()}
-              onClick={() => void change({ login }, selected)}
+              onClick={() => void change({ login: login.trim() }, selected)}
             >
               <Icon name="plus" />
               권한 추가
@@ -168,13 +170,7 @@ function AccessPanel() {
                         )
                       }
                       onClick={() =>
-                        void change(
-                          member.handle
-                            ? { login: member.handle }
-                            : { user_id: member.user_id },
-                          [],
-                          true,
-                        )
+                        void change({ user_id: member.user_id }, [], true)
                       }
                     >
                       직접 공유 해제
@@ -208,9 +204,7 @@ function AccessPanel() {
                 disabled={busy}
                 onClick={() =>
                   void change(
-                    editingMember.handle
-                      ? { login: editingMember.handle }
-                      : { user_id: editingMember.user_id },
+                    { user_id: editingMember.user_id },
                     memberPermissions,
                   )
                 }

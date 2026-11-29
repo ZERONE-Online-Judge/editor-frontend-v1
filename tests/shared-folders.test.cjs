@@ -639,8 +639,14 @@ test('Failed roster reads do not invent a zero count and offer a working retry',
   await v.close();
 });
 
-test('Member management opens on people and supports keyboard tabs and local name search', async () => {
-  reply = async () => members;
+test('Member management opens on people and supports keyboard tabs and dotted ID search', async () => {
+  reply = async () => ({
+    ...members,
+    members: [
+      members.members[0],
+      { ...members.members[1], handle: 'team.member' },
+    ],
+  });
   const v = await mount(components.SharedFolderMembers, {
     folder,
     onClose() {},
@@ -660,7 +666,7 @@ test('Member management opens on people and supports keyboard tabs and local nam
     Object.getOwnPropertyDescriptor(
       window.HTMLInputElement.prototype,
       'value',
-    ).set.call(search, '@peer');
+    ).set.call(search, '@TEAM.MEMBER');
     search.dispatchEvent(new window.Event('input', { bubbles: true }));
   });
   assert.equal(
@@ -671,7 +677,7 @@ test('Member management opens on people and supports keyboard tabs and local nam
   );
   assert.match(
     v.host.querySelector('[aria-label="폴더 구성원 목록"]').textContent,
-    /peer/,
+    /team\.member/,
   );
   const tab = v.host.querySelector('[role=tab][aria-selected=true]');
   await act(async () =>
@@ -688,7 +694,7 @@ test('Member management opens on people and supports keyboard tabs and local nam
   await v.close();
 });
 
-test('An Editor tag can be invited without the browser email-only constraint', async () => {
+test('Dotted and legacy IDs can both be invited', async () => {
   reply = async () => members;
   const v = await mount(components.SharedFolderMembers, {
     folder,
@@ -698,27 +704,29 @@ test('An Editor tag can be invited without the browser email-only constraint', a
     onLeft() {},
   });
   const input = v.host.querySelector('.shared-invite-form input[type=text]');
-  assert.match(input.placeholder, /@editor-/);
-  await act(async () => {
-    Object.getOwnPropertyDescriptor(
-      window.HTMLInputElement.prototype,
-      'value',
-    ).set.call(input, '  @editor-0123456789  ');
-    input.dispatchEvent(new window.Event('input', { bubbles: true }));
-  });
-  assert.equal(input.checkValidity(), true);
-  await act(async () =>
-    v.host
-      .querySelector('form')
-      .dispatchEvent(
-        new window.Event('submit', { bubbles: true, cancelable: true }),
-      ),
-  );
-  assert.deepEqual(requests.find((r) => r.method === 'POST').body, {
-    login: '@editor-0123456789',
-    permissions: [],
-  });
-  assert.equal(input.value, '');
+  assert.match(input.placeholder, /@team\.member/);
+  for (const login of ['@team.member', '@editor-0123456789']) {
+    await act(async () => {
+      Object.getOwnPropertyDescriptor(
+        window.HTMLInputElement.prototype,
+        'value',
+      ).set.call(input, '  ' + login + '  ');
+      input.dispatchEvent(new window.Event('input', { bubbles: true }));
+    });
+    assert.equal(input.checkValidity(), true);
+    await act(async () =>
+      v.host
+        .querySelector('form')
+        .dispatchEvent(
+          new window.Event('submit', { bubbles: true, cancelable: true }),
+        ),
+    );
+    assert.deepEqual(requests.filter((r) => r.method === 'POST').at(-1).body, {
+      login,
+      permissions: [],
+    });
+    assert.equal(input.value, '');
+  }
 });
 
 test('Permission summaries start compact and group every allowed capability', async () => {
