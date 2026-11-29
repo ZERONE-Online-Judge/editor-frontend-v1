@@ -187,18 +187,18 @@ svg {
   z-index: 30;
 }
 @media (max-width: 360px) {
-  .editor-app .app-header .zoj-header__inner {
+  .editor-app .app-header:has(.account-button) .zoj-header__inner {
     gap: 6px;
   }
-  .editor-app .app-header .zoj-header__actions {
+  .editor-app .app-header:has(.account-button) .zoj-header__actions {
     gap: 0;
   }
-  .editor-app .app-header .zoj-header__toggle {
+  .editor-app .app-header:has(.account-button) .zoj-header__toggle {
     width: 36px;
     height: 36px;
     min-height: 36px;
   }
-  .editor-app .app-header .zoj-header__action {
+  .editor-app .app-header:has(.account-button) .zoj-header__action {
     min-width: 36px;
     min-height: 36px;
     padding-block: 4px;
