@@ -109,9 +109,7 @@ export default function EditorHome() {
           </ul>
         </div>
       </section>
-      <div className="editor-home-container editor-home-section">
-        {createElement('zoj-public-notices')}
-      </div>
+      {createElement('zoj-public-notices')}
     </div>
   );
 }

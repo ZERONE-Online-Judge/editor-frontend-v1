@@ -113,6 +113,9 @@
 .editor-home-soft-section {
   background: var(--zoj-surface);
 }
+.editor-home > zoj-public-notices {
+  background: transparent;
+}
 .editor-home-cards {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
