@@ -12,17 +12,18 @@ import {
 import LocalLogin from './LocalLogin';
 export default function Login() {
   const { user, loading, connectionError, retryAuthentication } = useAuth();
-  const [mode, setMode] = useState<'local' | 'zoj' | null>(null);
+  const [mode, setMode] = useState<'local' | 'zoj' | 'sso' | null>(null);
   const [error, setError] = useState(false);
   const [retry, setRetry] = useState(0);
   useEffect(() => {
     if (loading || user || connectionError) return;
     let active = true;
     const abort = new AbortController();
-    authRequest<{ mode: 'local' | 'zoj' }>('/auth/config', abort.signal)
+    authRequest<{ mode: 'local' | 'zoj' | 'sso' }>('/auth/config', abort.signal)
       .then((config) => {
         if (!active) return;
-        if (config.mode === 'zoj') redirectToSharedLogin();
+        if (config.mode === 'zoj' || config.mode === 'sso')
+          redirectToSharedLogin();
         setMode(config.mode);
       })
       .catch((error) => {

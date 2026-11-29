@@ -38,10 +38,10 @@ export function folderDestinations(folders: Folder[], editing?: Folder | null) {
   );
 }
 
-export function canOrganizeProblem(problem: Problem, handle?: string) {
+export function canOrganizeProblem(problem: Problem) {
   return (
     !problem.workspace_id ||
-    problem.owner === handle ||
+    problem.role === 'OWNER' ||
     (problem.workspace_permissions
       ? problem.workspace_permissions.includes('manage_folders')
       : ['OWNER', 'ADMIN', 'EDITOR'].includes(problem.workspace_role || ''))

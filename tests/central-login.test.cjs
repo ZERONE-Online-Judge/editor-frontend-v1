@@ -117,6 +117,27 @@ test('Local mode remains available for independent development', async () => {
     await v.close();
   }
 });
+test('Independent SSO redirects through the Editor API and preserves the return path', async () => {
+  mode = 'sso';
+  error = null;
+  const v = await mount();
+  try {
+    assert.deepEqual(moves, [helpers.sharedLoginUrl()]);
+    assert.equal(v.host.querySelector('input'), null);
+    const account = new URL(
+      helpers.securityUrl('profile'),
+      window.location.origin,
+    );
+    assert.equal(account.pathname, '/api/auth/security');
+    assert.equal(account.searchParams.get('section'), 'profile');
+    assert.equal(
+      account.searchParams.get('next'),
+      '/problems/abc/files?file=main.cpp#source',
+    );
+  } finally {
+    await v.close();
+  }
+});
 test('Auth outages do not silently fall back to a legacy login', async () => {
   error = 503;
   const v = await mount();

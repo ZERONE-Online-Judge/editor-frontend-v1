@@ -50,14 +50,14 @@ function AccessPanel() {
     if (canManage) void load();
   }, [canManage, load]);
   async function change(
-    target: string,
+    target: { login: string } | { user_id: string },
     permissions: Permission[],
     remove = false,
   ) {
     setBusy(true);
     try {
       await put(`/problems/${data.problem.id}/accesses`, {
-        login: target,
+        ...target,
         permissions,
         ...(remove ? { role: 'NONE' } : {}),
       });
@@ -106,12 +106,12 @@ function AccessPanel() {
           <section className="card form-section">
             <SectionHeading title="협업자 추가" />
             <label>
-              이메일 또는 Editor 아이디
+              이메일 또는 아이디
               <input
                 value={login}
                 disabled={busy}
                 onChange={(e) => setLogin(e.target.value)}
-                placeholder="name@example.com 또는 @editor-1234567890"
+                placeholder="name@example.com 또는 @username"
               />
             </label>
             <PermissionChecklist
@@ -123,7 +123,7 @@ function AccessPanel() {
             <button
               className="button primary"
               disabled={busy || !login.trim()}
-              onClick={() => void change(login, selected)}
+              onClick={() => void change({ login }, selected)}
             >
               <Icon name="plus" />
               권한 추가
@@ -135,7 +135,9 @@ function AccessPanel() {
               <div className="permission-member" key={member.user_id}>
                 <div>
                   <strong>{member.display_name}</strong>
-                  <span className="subtext"> @{member.handle}</span>
+                  {member.handle && (
+                    <span className="subtext"> @{member.handle}</span>
+                  )}
                   {member.role !== 'OWNER' && (
                     <PermissionSummary value={permissionsOf(member)} />
                   )}
@@ -167,7 +169,15 @@ function AccessPanel() {
                           actorPermissions.includes(p),
                         )
                       }
-                      onClick={() => void change(member.handle, [], true)}
+                      onClick={() =>
+                        void change(
+                          member.handle
+                            ? { login: member.handle }
+                            : { user_id: member.user_id },
+                          [],
+                          true,
+                        )
+                      }
                     >
                       직접 공유 해제
                     </button>
@@ -199,7 +209,12 @@ function AccessPanel() {
                 className="button primary"
                 disabled={busy}
                 onClick={() =>
-                  void change(editingMember.handle, memberPermissions)
+                  void change(
+                    editingMember.handle
+                      ? { login: editingMember.handle }
+                      : { user_id: editingMember.user_id },
+                    memberPermissions,
+                  )
                 }
               >
                 권한 저장

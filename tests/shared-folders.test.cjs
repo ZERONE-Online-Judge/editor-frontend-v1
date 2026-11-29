@@ -449,26 +449,21 @@ test('Shared read and review members cannot reorganize other authors problems', 
   const row = {
     workspace_id: 'team',
     workspace_role: 'VIEWER',
-    owner: 'author',
+    role: 'READ',
+    owner: '',
   };
-  assert.equal(helpers.canOrganizeProblem(row, 'reader'), false);
+  assert.equal(helpers.canOrganizeProblem(row), false);
   assert.equal(
-    helpers.canOrganizeProblem(
-      { ...row, workspace_role: 'REVIEWER' },
-      'reviewer',
-    ),
+    helpers.canOrganizeProblem({ ...row, workspace_role: 'REVIEWER' }),
     false,
   );
   assert.equal(
-    helpers.canOrganizeProblem({ ...row, workspace_role: 'EDITOR' }, 'editor'),
+    helpers.canOrganizeProblem({ ...row, workspace_role: 'EDITOR' }),
     true,
   );
-  assert.equal(helpers.canOrganizeProblem(row, 'author'), true);
+  assert.equal(helpers.canOrganizeProblem({ ...row, role: 'OWNER' }), true);
   assert.equal(
-    helpers.canOrganizeProblem(
-      { workspace_id: null, owner: 'author' },
-      'reader',
-    ),
+    helpers.canOrganizeProblem({ ...row, workspace_id: null }),
     true,
   );
 });

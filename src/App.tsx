@@ -38,12 +38,13 @@ function Layout() {
   }, [pathname, hash, navigationType]);
   const { user, setUser } = useAuth();
   const [profile, setProfile] = useState(false);
-  const [sharedAuth, setSharedAuth] = useState(true);
+  const [authMode, setAuthMode] = useState<string | null>(null);
+  const sharedAuth = authMode !== 'local';
   useEffect(() => {
     let active = true;
     api<{ mode: string }>('/auth/config')
       .then((config) => {
-        if (active) setSharedAuth(config.mode !== 'local');
+        if (active) setAuthMode(config.mode);
       })
       .catch(() => {});
     return () => {
@@ -102,6 +103,10 @@ function Layout() {
                 aria-label={`내 정보 · 설정 (${user.display_name})`}
                 title={`${user.display_name} · 내 정보 · 설정`}
                 onClick={() => {
+                  if (authMode === 'sso') {
+                    window.location.assign(securityUrl('profile'));
+                    return;
+                  }
                   setName(user.display_name);
                   setHandle(user.handle);
                   setError('');
@@ -122,7 +127,7 @@ function Layout() {
           )}
         </div>
       </header>
-      {user && (
+      {user && authMode && authMode !== 'sso' && (
         <PasswordSetupGuidance
           key={user.id}
           onSetup={() => {

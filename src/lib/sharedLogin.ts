@@ -36,7 +36,7 @@ export function sharedLoginUrl() {
     '/api/auth/redirect?' + new URLSearchParams({ next: editorReturnPath() })
   );
 }
-export function securityUrl(section: 'passkeys' | 'password') {
+export function securityUrl(section: 'passkeys' | 'password' | 'profile') {
   return (
     '/api/auth/security?' +
     new URLSearchParams({ section, next: editorReturnPath() })

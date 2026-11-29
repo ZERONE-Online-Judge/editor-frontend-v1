@@ -122,8 +122,8 @@ export default function Problems() {
   const showHistory = !!sharedRoot && params.get('view') === 'revisions';
   const visible = rows.filter(
     (p) =>
-      (filter !== 'mine' || p.owner === user?.handle) &&
-      (filter !== 'shared' || p.owner !== user?.handle) &&
+      (filter !== 'mine' || p.role === 'OWNER') &&
+      (filter !== 'shared' || p.role !== 'OWNER') &&
       (filter === 'deleted' ||
         query.trim() ||
         location === 'all' ||
@@ -133,9 +133,7 @@ export default function Problems() {
         .includes(query.toLowerCase()),
   );
   const paging = usePagination(visible, `${location}/${filter}/${query}`);
-  const movable = paging.items.filter((p) =>
-    canOrganizeProblem(p, user?.handle),
-  );
+  const movable = paging.items.filter(canOrganizeProblem);
   const children = folders.filter((f) => f.parent_id === folderId);
   function chooseFolder(id: string) {
     setParams(id === 'all' ? {} : { folder: id });
@@ -601,9 +599,7 @@ export default function Problems() {
                           <tr
                             key={p.id}
                             draggable={
-                              !p.deleted &&
-                              !busy &&
-                              canOrganizeProblem(p, user?.handle)
+                              !p.deleted && !busy && canOrganizeProblem(p)
                             }
                             onDragStart={(e) => {
                               e.dataTransfer.setData(
@@ -619,9 +615,7 @@ export default function Problems() {
                               <td className="check-cell">
                                 <input
                                   type="checkbox"
-                                  disabled={
-                                    !canOrganizeProblem(p, user?.handle)
-                                  }
+                                  disabled={!canOrganizeProblem(p)}
                                   aria-label={`${p.name} 선택`}
                                   checked={selection.includes(p.id)}
                                   onChange={(e) =>
@@ -672,7 +666,9 @@ export default function Problems() {
                             </td>
                             <td>
                               <span>{p.owner_name}</span>
-                              <div className="subtext">@{p.owner}</div>
+                              {p.owner && (
+                                <div className="subtext">@{p.owner}</div>
+                              )}
                               <Badge
                                 tone={p.role === 'OWNER' ? 'accent' : 'neutral'}
                               >
@@ -713,9 +709,7 @@ export default function Problems() {
                                 <div className="actions">
                                   <button
                                     className="icon-button"
-                                    disabled={
-                                      !canOrganizeProblem(p, user?.handle)
-                                    }
+                                    disabled={!canOrganizeProblem(p)}
                                     aria-label={`${p.name} 폴더 이동`}
                                     onClick={() => setMoveIds([p.id])}
                                   >
