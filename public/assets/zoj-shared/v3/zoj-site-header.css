@@ -30,8 +30,7 @@ header.zoj-header .zoj-header__inner {
   display: inline-flex;
   flex: none;
   align-items: center;
-  gap: 9px;
-  min-width: 158px;
+  min-width: 312px;
   min-height: 44px;
   color: inherit;
   white-space: nowrap;
@@ -57,26 +56,35 @@ header.zoj-header .zoj-header__inner {
 }
 
 .zoj-header .zoj-header__name {
-  color: #25243e;
-  font-size: 20px;
+  color: #1d2433;
+  font-size: 19px;
   font-weight: 750;
   letter-spacing: -0.04em;
 }
 
 .zoj-header .zoj-header__product {
-  display: block;
-  padding-inline-start: 10px;
-  border-inline-start: 1px solid #dfe2ed;
-  color: #64627a;
-  font-size: 11px;
-  font-weight: 650;
-  letter-spacing: 0.07em;
-  line-height: 18px;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-inline-start: 4px;
+  color: #645b99;
+  font-size: 19px;
+  font-weight: 550;
+  letter-spacing: -0.04em;
   text-decoration: none;
 }
 
 .zoj-header .zoj-header__product:hover {
   color: #4f46c9;
+}
+
+.zoj-header .zoj-header__description {
+  margin-inline-start: 12px;
+  padding-inline-start: 12px;
+  border-inline-start: 1px solid #dfe2ed;
+  color: #939baa;
+  font-size: 11px;
+  font-weight: 400;
 }
 
 .zoj-header .zoj-header__nav {
@@ -202,9 +210,13 @@ header.zoj-header .zoj-header__services-toggle {
   outline-offset: 3px;
 }
 
-@media (max-width: 1100px) {
-  header.zoj-header .zoj-header__inner {
-    width: calc(100% - 40px);
+@media (max-width: 1279px) {
+  .zoj-header .zoj-header__brand {
+    min-width: 156px;
+  }
+
+  .zoj-header .zoj-header__description {
+    display: none;
   }
 
   header.zoj-header .zoj-header__item {
@@ -220,7 +232,20 @@ header.zoj-header .zoj-header__services-toggle {
   }
 }
 
-@media (max-width: 900px) {
+@media (max-width: 1100px) {
+  header.zoj-header .zoj-header__inner {
+    width: calc(100% - 40px);
+  }
+
+}
+
+@media (1040px <= width <= 1359px) {
+  .zoj-header__nav--home .zoj-header__item--shortcut {
+    display: none;
+  }
+}
+
+@media (max-width: 1039px) {
   html:has(.zoj-header) {
     --zoj-sticky-header-height: var(--zoj-site-header-height, 65px);
   }
@@ -278,7 +303,7 @@ header.zoj-header .zoj-header__services-toggle {
     gap: 8px;
   }
 
-  .zoj-header :is(.zoj-header__brand, .zoj-header__home) {
+  .zoj-header .zoj-header__home {
     gap: 7px;
   }
 
@@ -287,11 +312,7 @@ header.zoj-header .zoj-header__services-toggle {
     height: 28px;
   }
 
-  .zoj-header .zoj-header__name {
+  .zoj-header :is(.zoj-header__name, .zoj-header__product) {
     font-size: 18px;
-  }
-
-  .zoj-header .zoj-header__product {
-    padding-inline-start: 8px;
   }
 }

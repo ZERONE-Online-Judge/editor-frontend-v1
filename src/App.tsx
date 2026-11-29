@@ -189,8 +189,9 @@ function Layout() {
               to="/"
               aria-label="ZOJ Editor 홈"
             >
-              EDITOR
+              Editor
             </Link>
+            <span className="zoj-header__description">문제 제작 플랫폼</span>
           </div>
           <nav className="zoj-header__nav" aria-label="주 메뉴">
             <ul>
@@ -257,28 +258,7 @@ function Layout() {
       <main className="app-main">
         <Outlet />
       </main>
-      {pathname === '/' ? (
-        <SiteFooter />
-      ) : (
-        <footer className="app-footer">
-          <span>ZOJ Editor · 검증된 문제를 만드는 공간</span>
-          <div className="app-footer-links">
-            <nav aria-label="서비스 바로가기">
-              <a href="https://zoj.kr/">홈</a>
-              <a href="https://contest.zoj.kr/">대회</a>
-              <a href="https://editor.zoj.kr/" aria-current="true">
-                에디터
-              </a>
-              <a href="https://zoj.kr/services/problems/">문제</a>
-            </nav>
-            <nav aria-label="서비스 안내">
-              <a href="https://zoj.kr/services/editor/">에디터 소개</a>
-              <a href="https://zoj.kr/support/">지원 안내</a>
-              <a href="https://zoj.kr/support/privacy/">개인정보처리방침</a>
-            </nav>
-          </div>
-        </footer>
-      )}
+      <SiteFooter />
       {passwordOpen && (
         <Modal
           title="비밀번호 등록 · 변경"

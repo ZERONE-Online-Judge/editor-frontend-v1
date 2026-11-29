@@ -228,32 +228,6 @@ svg {
   flex: 1;
   min-width: 0;
 }
-.app-footer {
-  padding: 20px 36px;
-  border-top: 1px solid var(--zoj-border);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  font-size: 11px;
-  color: #94a3b8;
-  background: #fff;
-}
-.app-footer a {
-  display: flex;
-  gap: 4px;
-  align-items: center;
-  color: var(--zoj-muted);
-}
-.app-footer-links {
-  display: grid;
-  gap: 8px;
-}
-.app-footer nav {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: flex-end;
-  gap: 6px 18px;
-}
 .page-container {
   max-width: 1400px;
   margin: 0 auto;
@@ -3149,12 +3123,6 @@ svg {
   h1 {
     font-size: 26px;
   }
-  .app-footer {
-    padding: 18px 16px;
-    gap: 14px;
-    line-height: 1.8;
-    font-size: 10px;
-  }
   .page-container {
     padding: 28px 16px 40px;
   }
@@ -3453,7 +3421,7 @@ svg {
 }
 @media print {
   .app-header,
-  .app-footer,
+  zoj-site-footer,
   .problem-heading,
   .problem-sidebar,
   .workspace-menu-toggle,
