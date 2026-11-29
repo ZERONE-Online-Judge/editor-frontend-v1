@@ -1,5 +1,7 @@
+import { createElement } from 'react';
 import { Link } from 'react-router-dom';
 import { Icon } from '../components/ui';
+import EditorPreview from './editor-preview/EditorPreview';
 import './EditorHome.css';
 
 const workflow = [
@@ -47,61 +49,21 @@ function EditorHomeHero() {
       <div className="editor-home-launch-aurora" aria-hidden="true" />
       <div className="editor-home-container">
         <div className="editor-home-launch-heading">
-          <p>ZOJ EDITOR</p>
-          <h1 id="editor-home-title">알고리즘 문제를 만드는 작업 공간</h1>
+          <h1 id="editor-home-title">문제 제작부터 검증까지</h1>
           <p className="editor-home-launch-description">
-            지문 작성 · 테스트 생성 · 풀이 검증 · 패키지 내보내기
+            지문과 테스트를 준비하고 풀이를 검증하세요. 완성한 문제는 패키지로
+            내보내거나 대회에 등록할 수 있습니다.
           </p>
         </div>
-        <div className="editor-home-universe" aria-hidden="true">
-          <div className="editor-home-universe-halo" />
-          <div className="editor-home-orbit">
-            <i />
-          </div>
-          <div className="editor-home-orbit editor-home-orbit-two">
-            <i />
-          </div>
-          <div className="editor-home-monogram">
-            Z<span>O</span>J
-            <span className="editor-home-monogram-dot">
-              <i className="editor-home-dot-core" />
-            </span>
-          </div>
-          <div className="editor-home-satellite is-code">
-            <span>
-              <Icon name="code" />
-            </span>
-            <div>
-              <small>검증 풀이 · C++17</small>
-              <strong>int main() {'{ return 0; }'}</strong>
-            </div>
-          </div>
-          <div className="editor-home-satellite is-result">
-            <span>
-              <Icon name="check" />
-            </span>
-            <div>
-              <small>검증 결과 예시</small>
-              <strong>Accepted</strong>
-            </div>
-          </div>
-          <span className="editor-home-star is-first">
-            <Icon name="spark" size={42} />
-          </span>
-          <span className="editor-home-star is-second">
-            <Icon name="spark" size={23} />
-          </span>
+        <div className="editor-home-launch-actions">
+          <Link className="editor-home-action is-primary" to="/problems">
+            작업 공간 열기 <Icon name="arrow" size={15} />
+          </Link>
+          <Link className="editor-home-action" to="/help">
+            제작 도움말 <Icon name="arrow" size={15} />
+          </Link>
         </div>
-        <div className="editor-home-launch-bottom">
-          <div className="editor-home-launch-actions">
-            <Link className="editor-home-action is-primary" to="/problems">
-              작업 공간 열기 <Icon name="arrow" size={15} />
-            </Link>
-            <Link className="editor-home-action" to="/help">
-              제작 도움말 <Icon name="arrow" size={15} />
-            </Link>
-          </div>
-        </div>
+        <EditorPreview />
       </div>
     </section>
   );
@@ -147,6 +109,9 @@ export default function EditorHome() {
           </ul>
         </div>
       </section>
+      <div className="editor-home-container editor-home-section">
+        {createElement('zoj-public-notices')}
+      </div>
     </div>
   );
 }

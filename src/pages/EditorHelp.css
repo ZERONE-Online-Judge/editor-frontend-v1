@@ -1,0 +1,50 @@
+.editor-support-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.editor-support-nav a {
+  min-height: 40px;
+  padding: 9px 14px;
+  border: 1px solid var(--zoj-border);
+  border-radius: var(--zoj-radius-control);
+  background: #fff;
+  color: var(--zoj-muted);
+  font-weight: 650;
+}
+
+.editor-support-nav a:hover,
+.editor-support-nav a[aria-current='page'] {
+  border-color: #dfd9f4;
+  background: #f1eefb;
+  color: #5143af;
+}
+
+.editor-help-quick details + details {
+  border-top: 1px solid var(--zoj-border);
+}
+
+.editor-help-quick summary {
+  padding-block: 11px;
+  font-weight: 650;
+}
+
+.editor-help-quick details p {
+  margin-bottom: 11px;
+}
+
+.editor-contact-card ul {
+  margin: 12px 0 18px;
+  padding-inline-start: 1.25rem;
+  color: var(--zoj-muted);
+  line-height: 1.7;
+}
+
+.editor-contact-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+}

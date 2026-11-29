@@ -24,9 +24,9 @@
   z-index: -1;
   inset: -20%;
   background:
-    radial-gradient(ellipse at 25% 45%, #d9f8be 0, transparent 40%),
-    radial-gradient(ellipse at 76% 50%, #d8cef8 0, transparent 40%),
-    radial-gradient(ellipse at 50% 90%, #e3f2d9 0, transparent 45%);
+    radial-gradient(ellipse at 23% 39%, #d9f8be 0, transparent 42%),
+    radial-gradient(ellipse at 80% 51%, #d8cef8 0, transparent 41%),
+    radial-gradient(ellipse at 49% 95%, #e3f2d9 0, transparent 47%);
   animation: editor-home-aurora 14s ease-in-out infinite alternate;
 }
 .editor-home-launch::after {
@@ -39,350 +39,67 @@
   mask-image: linear-gradient(transparent, #0005, transparent);
   pointer-events: none;
 }
-
 .editor-home-launch-heading {
-  position: relative;
-  z-index: 2;
+  padding-top: clamp(36px, 5vw, 65px);
   text-align: center;
-  padding-top: 45px;
-}
-.editor-home .editor-home-launch-heading > p {
-  color: #777687;
-  font-size: 12px;
-  margin-bottom: 16px;
 }
 .editor-home-launch h1 {
-  text-wrap: balance;
   font-size: clamp(30px, 3.8vw, 52px);
-  line-height: 1.3;
+  line-height: 1.26;
   font-weight: 750;
   letter-spacing: -0.06em;
+  text-wrap: balance;
 }
-.editor-home-universe {
-  position: relative;
-  width: min(820px, 100%);
-  height: 300px;
-  margin: 5px auto 0;
-  display: grid;
-  place-items: center;
-  perspective: 900px;
-}
-.editor-home-universe-halo {
-  position: absolute;
-  width: 390px;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: radial-gradient(
-    circle at 33% 25%,
-    #ffffffa0,
-    #ffffff10 50%,
-    #b4a1d92a 80%
-  );
-  box-shadow:
-    inset -15px -10px 50px #bdb1cf25,
-    inset 4px 6px 30px #ffffffa0;
-  opacity: 0.7;
-}
-.editor-home-monogram {
-  position: relative;
-  display: flex;
-  align-items: baseline;
-  font:
-    900 clamp(130px, 21vw, 260px)/1 Arial,
-    sans-serif;
-  letter-spacing: -0.095em;
-  padding-right: 0.09em;
-  color: #272b40;
-  text-shadow:
-    0 10px 0 #ffffff30,
-    0 24px 45px #40405e18;
-}
-.editor-home-monogram > span:first-child {
-  background: linear-gradient(
-    135deg,
-    #65744c 10%,
-    #7d8970 35%,
-    #9481b4 65%,
-    #59546e
-  );
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-.editor-home-monogram-dot {
-  display: inline-flex;
-  align-items: flex-end;
-  justify-content: center;
-  min-width: 44px;
-  margin-left: 0.02em;
-  vertical-align: baseline;
-}
-.editor-home-dot-core {
-  display: block;
-  width: clamp(16px, 2vw, 25px);
-  height: clamp(16px, 2vw, 25px);
-  background: #7c629f;
-}
-.editor-home-orbit {
-  position: absolute;
-  width: 83%;
-  height: 155px;
-  border: 1px solid #69658042;
-  border-radius: 50%;
-  transform: rotate(-17deg);
-}
-.editor-home-orbit-two {
-  width: 67%;
-  height: 210px;
-  transform: rotate(22deg);
-  border-color: #ffffffc0;
-}
-.editor-home-orbit > i {
-  position: absolute;
-  width: 12px;
-  height: 12px;
-  border-radius: 50%;
-  background: #a193bf;
-  box-shadow: 0 0 0 5px #ffffff50;
-  offset-path: ellipse(50% 50% at 50% 50%);
-  animation: editor-home-orbit-travel 18s linear infinite;
-}
-.editor-home-orbit-two > i {
-  width: 8px;
-  height: 8px;
-  background: #8ba866;
-  animation-duration: 25s;
-  animation-direction: reverse;
-}
-.editor-home-satellite {
-  position: absolute;
-  z-index: 2;
-  display: flex;
-  align-items: center;
-  gap: 11px;
-  padding: 14px 17px;
-  border: 1px solid #ffffffc0;
-  border-radius: 16px;
-  background: #ffffffe0;
-  box-shadow: 0 12px 35px #3b355a0d;
-  animation: editor-home-satellite-float 7s ease-in-out infinite;
-}
-.editor-home-satellite > span {
-  display: grid;
-  place-items: center;
-  width: 34px;
-  height: 34px;
-  border-radius: 10px;
-  background: #efebf7;
-  color: #796299;
-  font:
-    600 16px ui-monospace,
-    monospace;
-}
-.editor-home-satellite > div {
-  display: grid;
-  gap: 5px;
-}
-.editor-home-satellite small {
-  font-size: 8px;
-  letter-spacing: 0.14em;
-  color: #828494;
-}
-.editor-home-satellite strong {
-  font-size: 12px;
-  font-weight: 600;
-}
-.editor-home-satellite.is-code {
-  left: 0;
-  top: 65px;
-  transform: rotate(-7deg);
-}
-.editor-home-satellite.is-result {
-  right: 0;
-  bottom: 45px;
-  transform: rotate(6deg);
-  animation-delay: -3s;
-}
-.editor-home-satellite.is-result > span {
-  background: #e6f2db;
-  color: #608043;
-}
-.editor-home-star {
-  position: absolute;
-  color: #8b75a6;
-  font-size: 44px;
-  animation: editor-home-star-turn 24s linear infinite;
-}
-.editor-home-star.is-first {
-  right: 100px;
-  top: 14px;
-}
-.editor-home-star.is-second {
-  left: 130px;
-  bottom: 22px;
-  color: #7b985a;
-  font-size: 25px;
-}
-.editor-home-launch-bottom {
-  position: relative;
-  text-align: center;
-  padding: 22px 0 46px;
+.editor-home-launch-description {
+  max-width: 520px;
+  margin: 15px auto 0;
+  color: #515365;
+  font-size: clamp(14px, 1.3vw, 16px);
+  line-height: 1.72;
+  text-wrap: pretty;
 }
 .editor-home-launch-actions {
   display: flex;
   align-items: center;
   justify-content: center;
   flex-wrap: wrap;
-  gap: 6px 14px;
+  gap: 6px 12px;
+  margin-top: 22px;
 }
-
 .editor-home-action {
-  align-items: center;
-  justify-content: center;
-  min-height: 44px;
-  padding: 10px 16px;
-  font-size: 13px;
-  color: #5c5c70;
-  border-radius: var(--zoj-radius-control);
   display: inline-flex;
-  gap: 12px;
-}
-
-@keyframes editor-home-aurora {
-  to {
-    transform: translate(4%, -3%) rotate(7deg);
-  }
-}
-@keyframes editor-home-orbit-travel {
-  to {
-    offset-distance: 100%;
-  }
-}
-@keyframes editor-home-satellite-float {
-  50% {
-    translate: 0 -10px;
-  }
-}
-@keyframes editor-home-star-turn {
-  to {
-    rotate: 360deg;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .editor-home-launch *,
-  .editor-home-launch *::after {
-    animation: none !important;
-    transition: none !important;
-  }
-}
-@media (max-width: 800px) {
-  .editor-home-universe {
-    height: 280px;
-  }
-  .editor-home-satellite.is-code {
-    left: -5px;
-    top: 30px;
-  }
-  .editor-home-satellite.is-result {
-    right: -5px;
-    bottom: 15px;
-  }
-  .editor-home-star.is-first {
-    right: 50px;
-  }
-  .editor-home-universe-halo {
-    width: 300px;
-  }
-}
-@media (max-width: 480px) {
-  .editor-home-launch-heading {
-    padding-top: 34px;
-  }
-  .editor-home .editor-home-launch-heading > p {
-    font-size: 10px;
-  }
-  .editor-home-universe {
-    height: 265px;
-    margin-top: 10px;
-  }
-  .editor-home-monogram {
-    font-size: 40vw;
-  }
-  .editor-home-universe-halo {
-    width: 240px;
-  }
-  .editor-home-orbit {
-    width: 105%;
-    height: 100px;
-  }
-  .editor-home-orbit-two {
-    width: 88%;
-    height: 155px;
-  }
-  .editor-home-satellite {
-    padding: 9px 11px;
-    gap: 8px;
-    border-radius: 12px;
-  }
-  .editor-home-satellite strong {
-    font-size: 10px;
-  }
-  .editor-home-satellite small {
-    font-size: 8px;
-  }
-  .editor-home-satellite > span {
-    width: 27px;
-    height: 27px;
-    font-size: 13px;
-  }
-  .editor-home-satellite.is-code {
-    top: 6px;
-    left: 0;
-  }
-  .editor-home-satellite.is-result {
-    bottom: 5px;
-    right: 0;
-  }
-  .editor-home-star.is-first {
-    right: 30px;
-    top: 15px;
-  }
-  .editor-home-star.is-first svg {
-    width: 28px;
-    height: 28px;
-  }
-  .editor-home-star.is-second {
-    left: 45px;
-    bottom: 35px;
-  }
-  .editor-home-launch-bottom {
-    padding: 24px 0 36px;
-  }
-
-  .editor-home-action {
-    gap: 6px;
-  }
-}
-
-.editor-home .editor-home-launch-heading > .editor-home-launch-description {
-  margin: 16px 0 24px;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 9px 15px;
+  border-radius: var(--zoj-radius-control);
   font-size: 14px;
-  letter-spacing: 0;
+  font-weight: 620;
+  color: #4f466b;
 }
-
 .editor-home-action.is-primary {
-  color: #202335;
-  background: #ffffffb5;
-  border: 1px solid #ffffffdc;
-  font-weight: 650;
+  background: #5547b5;
+  color: #fff;
 }
 .editor-home-action.is-primary:hover {
-  background: #fff;
+  background: #463aa5;
 }
 .editor-home-action:not(.is-primary):hover {
   text-decoration: underline;
   text-underline-offset: 4px;
 }
+@keyframes editor-home-aurora {
+  to {
+    transform: translate(4%, -3%) rotate(7deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .editor-home-launch-aurora {
+    animation: none;
+  }
+}
+
 .editor-home-section {
   padding-block: 48px;
 }
