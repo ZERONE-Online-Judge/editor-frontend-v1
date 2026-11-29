@@ -21,6 +21,7 @@ import { Empty, Icon, Modal, Notice, SectionHeading } from './components/ui';
 import Login from './pages/Login';
 import AuthGuard from './components/AuthGuard';
 import PasswordForm from './components/PasswordForm';
+import SiteFooter from './components/SiteFooter';
 import PasswordSetupGuidance from './components/PasswordSetupGuidance';
 import EditorHome from './pages/EditorHome';
 import Problems from './pages/Problems';
@@ -144,23 +145,27 @@ function Layout() {
       <main className="app-main">
         <Outlet />
       </main>
-      <footer className="app-footer">
-        <span>ZOJ Editor · 검증된 문제를 만드는 공간</span>
-        <nav aria-label="서비스 안내">
-          <a href="https://zoj.kr/services/editor/">Editor 소개</a>
-          <a href="https://zoj.kr/support/">지원 안내</a>
-          <a href="https://zoj.kr/support/privacy/">개인정보처리방침</a>
-          <a
-            className="zoj-footer-shortcut"
-            href="https://zoj.kr"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="ZOJ 바로가기 (새 탭)"
-          >
-            ZOJ 바로가기 <span aria-hidden="true">↗</span>
-          </a>
-        </nav>
-      </footer>
+      {pathname === '/' ? (
+        <SiteFooter />
+      ) : (
+        <footer className="app-footer">
+          <span>ZOJ Editor · 검증된 문제를 만드는 공간</span>
+          <nav aria-label="서비스 안내">
+            <a href="https://zoj.kr/services/editor/">Editor 소개</a>
+            <a href="https://zoj.kr/support/">지원 안내</a>
+            <a href="https://zoj.kr/support/privacy/">개인정보처리방침</a>
+            <a
+              className="zoj-footer-shortcut"
+              href="https://zoj.kr"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="ZOJ 바로가기 (새 탭)"
+            >
+              ZOJ 바로가기 <span aria-hidden="true">↗</span>
+            </a>
+          </nav>
+        </footer>
+      )}
       {passwordOpen && (
         <Modal
           title="비밀번호 등록 · 변경"
