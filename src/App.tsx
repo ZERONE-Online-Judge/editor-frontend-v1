@@ -37,20 +37,9 @@ const ServiceMasterProblems = lazy(
   () => import('./pages/ServiceMasterProblems'),
 );
 const ProblemWorkspace = lazy(() => import('./pages/Workspace'));
-function EditorHeaderLinks({
-  showManagement,
-  onNavigate,
-}: {
-  showManagement: boolean;
-  onNavigate?: () => void;
-}) {
+function EditorHeaderLinks({ onNavigate }: { onNavigate?: () => void }) {
   return (
     <>
-      <li>
-        <NavLink className="zoj-header__item" to="/" end onClick={onNavigate}>
-          홈
-        </NavLink>
-      </li>
       <li>
         <NavLink
           className="zoj-header__item"
@@ -60,20 +49,24 @@ function EditorHeaderLinks({
           문제
         </NavLink>
       </li>
-      {showManagement && (
-        <li>
-          <NavLink
-            className="zoj-header__item"
-            to="/service-master/problems"
-            onClick={onNavigate}
-          >
-            제작 현황
-          </NavLink>
-        </li>
-      )}
       <li>
-        <NavLink className="zoj-header__item" to="/help" onClick={onNavigate}>
+        <NavLink
+          className="zoj-header__item"
+          to="/help"
+          end
+          onClick={onNavigate}
+        >
           도움말
+        </NavLink>
+      </li>
+      <li>
+        <NavLink
+          className="zoj-header__item"
+          to="/help/contact"
+          end
+          onClick={onNavigate}
+        >
+          문의
         </NavLink>
       </li>
     </>
@@ -152,18 +145,16 @@ function Layout() {
             </summary>
             <nav className="zoj-header__mobile-nav" aria-label="주 메뉴">
               <ul>
-                <EditorHeaderLinks
-                  showManagement={user?.is_service_master === true}
-                  onNavigate={closeMenu}
-                />
+                <EditorHeaderLinks onNavigate={closeMenu} />
               </ul>
             </nav>
           </details>
           <div className="zoj-header__brand">
-            <a
+            <Link
               className="zoj-header__home"
-              href="https://zoj.kr/"
-              aria-label="ZOJ 홈"
+              to="/"
+              aria-label="ZOJ Editor 홈"
+              onClick={closeMenu}
             >
               <img
                 className="zoj-header__mark"
@@ -172,22 +163,16 @@ function Layout() {
                 width="32"
                 height="32"
               />
-              <span className="zoj-header__name">ZOJ</span>
-            </a>
-            <Link
-              className="zoj-header__product"
-              to="/"
-              aria-label="ZOJ Editor 홈"
-            >
-              Editor
+              <span className="zoj-header__wordmark">
+                <span className="zoj-header__name">ZOJ</span>
+                <span className="zoj-header__product">Editor</span>
+              </span>
             </Link>
             <span className="zoj-header__description">문제 제작</span>
           </div>
           <nav className="zoj-header__nav" aria-label="주 메뉴">
             <ul>
-              <EditorHeaderLinks
-                showManagement={user?.is_service_master === true}
-              />
+              <EditorHeaderLinks />
             </ul>
           </nav>
           <div className="zoj-header__actions" onClick={closeMenu}>

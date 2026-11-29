@@ -47,6 +47,11 @@ header.zoj-header .zoj-header__inner {
   text-decoration: none;
 }
 
+.zoj-header .zoj-header__wordmark {
+  display: inline-flex;
+  align-items: center;
+}
+
 .zoj-header .zoj-header__mark {
   display: block;
   flex: none;

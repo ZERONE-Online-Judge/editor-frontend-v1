@@ -241,6 +241,11 @@ export default function Problems() {
           <p>문제 제작부터 검증, 대회 등록까지 한곳에서 관리하세요.</p>
         </div>
         <div className="actions">
+          {user?.is_service_master === true && (
+            <Link className="button" to="/service-master/problems">
+              제작 현황
+            </Link>
+          )}
           <Link className="button" to="/problems/zoj-transfer">
             대회 등록 · 업데이트
           </Link>
