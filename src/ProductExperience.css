@@ -7,6 +7,9 @@
 .editor-app .app-main {
   background: #f8f9fb;
 }
+.editor-app .zoj-header .zoj-header__brand {
+  min-width: 0;
+}
 .editor-app .page-container {
   padding-top: 44px;
 }
