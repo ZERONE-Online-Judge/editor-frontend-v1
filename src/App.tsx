@@ -1,6 +1,13 @@
 import ZojTransfer from './pages/ZojTransfer';
 import './ProductExperience.css';
-import { useEffect, useRef, useState, lazy, Suspense } from 'react';
+import {
+  createElement,
+  useEffect,
+  useRef,
+  useState,
+  lazy,
+  Suspense,
+} from 'react';
 import {
   createBrowserRouter,
   Link,
@@ -192,7 +199,8 @@ function Layout() {
               />
             </ul>
           </nav>
-          <div className="zoj-header__actions">
+          <div className="zoj-header__actions" onClick={closeMenu}>
+            {createElement('zoj-service-links', { product: 'editor' })}
             {user ? (
               <>
                 <button
@@ -254,20 +262,21 @@ function Layout() {
       ) : (
         <footer className="app-footer">
           <span>ZOJ Editor · 검증된 문제를 만드는 공간</span>
-          <nav aria-label="서비스 안내">
-            <a href="https://zoj.kr/services/editor/">Editor 소개</a>
-            <a href="https://zoj.kr/support/">지원 안내</a>
-            <a href="https://zoj.kr/support/privacy/">개인정보처리방침</a>
-            <a
-              className="zoj-footer-shortcut"
-              href="https://zoj.kr"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="ZOJ 바로가기 (새 탭)"
-            >
-              ZOJ 바로가기 <span aria-hidden="true">↗</span>
-            </a>
-          </nav>
+          <div className="app-footer-links">
+            <nav aria-label="서비스 바로가기">
+              <a href="https://zoj.kr/">홈</a>
+              <a href="https://contest.zoj.kr/">대회</a>
+              <a href="https://editor.zoj.kr/" aria-current="true">
+                에디터
+              </a>
+              <a href="https://zoj.kr/services/problems/">문제</a>
+            </nav>
+            <nav aria-label="서비스 안내">
+              <a href="https://zoj.kr/services/editor/">에디터 소개</a>
+              <a href="https://zoj.kr/support/">지원 안내</a>
+              <a href="https://zoj.kr/support/privacy/">개인정보처리방침</a>
+            </nav>
+          </div>
         </footer>
       )}
       {passwordOpen && (

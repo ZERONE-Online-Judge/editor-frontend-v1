@@ -292,11 +292,6 @@
   background: white;
   border-top-color: var(--zoj-border);
 }
-.editor-app .app-footer .zoj-footer-shortcut {
-  gap: 8px;
-  color: #737488;
-  white-space: nowrap;
-}
 @media (max-width: 1100px) {
   .editor-app .execution-layout {
     grid-template-columns: 270px minmax(0, 1fr);
