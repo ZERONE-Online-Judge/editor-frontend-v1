@@ -217,6 +217,11 @@ function Layout() {
             onClick={closeMenu}
           >
             {createElement('zoj-service-links', { product: 'editor' })}
+            {authMode === 'sso' && user && createElement('zoj-admin-shortcut', {
+              hidden: true,
+              'account-email': user.email,
+              'session-url': new URL('/api/header-session', ssoOrigin).href,
+            })}
             {user && legacyProfile ? (
               <button
                 className="zoj-header__action"
