@@ -151,7 +151,7 @@ export default function ZojPublishing({
         result: {
           problem_id: target.id,
           title: target.title,
-          url: `https://zoj.kr/operator/contests/${contestId}/problems`,
+          url: `https://contest.zoj.kr/operator/contests/${contestId}/problems`,
         },
       });
       return;

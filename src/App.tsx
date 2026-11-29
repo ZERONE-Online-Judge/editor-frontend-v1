@@ -147,7 +147,9 @@ function Layout() {
       <footer className="app-footer">
         <span>ZOJ Editor · 검증된 문제를 만드는 공간</span>
         <nav aria-label="서비스 안내">
-          <a href="https://zoj.kr/support/privacy">개인정보처리방침</a>
+          <a href="https://zoj.kr/services/editor/">Editor 소개</a>
+          <a href="https://zoj.kr/support/">지원 안내</a>
+          <a href="https://zoj.kr/support/privacy/">개인정보처리방침</a>
           <a
             className="zoj-footer-shortcut"
             href="https://zoj.kr"
