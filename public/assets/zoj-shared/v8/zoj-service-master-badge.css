@@ -1,0 +1,16 @@
+:host {
+  display: inline-flex;
+  vertical-align: -.13em;
+  margin-inline-start: .3em;
+}
+
+:host([hidden]) {
+  display: none;
+}
+
+svg {
+  width: 1em;
+  height: 1em;
+  min-width: .8rem;
+  min-height: .8rem;
+}

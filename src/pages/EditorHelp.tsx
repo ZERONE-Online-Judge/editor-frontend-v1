@@ -1,6 +1,6 @@
-import { useEffect, useRef } from 'react';
+import { createElement, useEffect, useRef } from 'react';
 import { Link, NavLink, useSearchParams } from 'react-router-dom';
-import { Icon, SectionHeading } from '../components/ui';
+import { Icon } from '../components/ui';
 import { editorGuideChapters, searchEditorGuide } from '../data/editorGuide';
 import './EditorHelp.css';
 
@@ -314,40 +314,5 @@ export function EditorHelp() {
 }
 
 export function EditorContact() {
-  return (
-    <div className="page-container help-page">
-      <div className="page-heading">
-        <div>
-          <h1>에디터 문의</h1>
-          <p>문제 제작, 검증, 패키지와 협업 중 생긴 문제를 알려 주세요.</p>
-        </div>
-      </div>
-      <EditorSupportNav />
-      <section className="card editor-contact-card">
-        <SectionHeading title="문의에 함께 적어 주세요" />
-        <ul>
-          <li>문제 이름이나 주소와 문제가 발생한 메뉴</li>
-          <li>실행 기록 번호 또는 검증 결과 메시지</li>
-          <li>패키지 문제라면 사용한 형식과 실행한 작업</li>
-        </ul>
-        <div className="editor-contact-actions">
-          <a
-            className="button primary"
-            href="https://zoj.kr/support/contact/?service=editor"
-          >
-            에디터 문의 남기기 <Icon name="arrow" size={16} />
-          </a>
-          <a
-            className="button"
-            href={`mailto:zoj.service@gmail.com?subject=${encodeURIComponent('[에디터] ')}`}
-          >
-            이메일로 문의
-          </a>
-          <Link className="text-link" to="/help">
-            제작 가이드 보기
-          </Link>
-        </div>
-      </section>
-    </div>
-  );
+  return createElement('zoj-contact-form');
 }
