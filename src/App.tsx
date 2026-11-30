@@ -34,6 +34,7 @@ import SiteFooter from './components/SiteFooter';
 import PasswordSetupGuidance from './components/PasswordSetupGuidance';
 import EditorHome from './pages/EditorHome';
 import { EditorContact, EditorHelp } from './pages/EditorHelp';
+import EditorJudgeGuide from './pages/EditorJudgeGuide';
 import Problems from './pages/Problems';
 const ServiceMasterProblems = lazy(
   () => import('./pages/ServiceMasterProblems'),
@@ -77,6 +78,16 @@ function EditorHeaderLinks({ onNavigate }: { onNavigate?: () => void }) {
           onClick={onNavigate}
         >
           도움말
+        </NavLink>
+      </li>
+      <li>
+        <NavLink
+          className="zoj-header__item"
+          to="/judge-status"
+          end
+          onClick={onNavigate}
+        >
+          채점 안내
         </NavLink>
       </li>
       <li>
@@ -473,6 +484,14 @@ const router = createBrowserRouter([
         element: (
           <EditorPage title="도움말">
             <EditorHelp />
+          </EditorPage>
+        ),
+      },
+      {
+        path: '/judge-status',
+        element: (
+          <EditorPage title="채점 안내">
+            <EditorJudgeGuide />
           </EditorPage>
         ),
       },

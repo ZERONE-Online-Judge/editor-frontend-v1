@@ -392,6 +392,15 @@ export default function Executions({
         제한을 사용하며 생성기·Validator 등 제작 작업도 ZOJ 에이전트가
         처리합니다.
       </p>
+      <Link
+        className="text-link"
+        to="/judge-status"
+        target="_blank"
+        rel="noreferrer"
+        aria-label="채점 안내 (새 탭)"
+      >
+        채점 안내 <Icon name="arrow" size={14} />
+      </Link>
       {environment && !zojConfigured && (
         <Notice tone={packages ? 'info' : 'error'}>
           {packages

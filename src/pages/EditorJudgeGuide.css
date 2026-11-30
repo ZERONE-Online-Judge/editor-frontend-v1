@@ -1,0 +1,347 @@
+.editor-judge-guide {
+  min-width: 0;
+  line-height: 1.65;
+}
+
+.editor-judge-guide section[id] {
+  scroll-margin-block-start: 90px;
+}
+
+.editor-judge-status {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(230px, 34%);
+  overflow: hidden;
+  border: 1px solid #dedcf0;
+  border-radius: var(--zoj-radius-card);
+  background: #fbfbff;
+}
+
+.editor-judge-status-copy,
+.editor-judge-metric {
+  min-width: 0;
+  padding: clamp(20px, 3vw, 35px);
+}
+
+.editor-judge-status h2 {
+  margin: 0 0 9px;
+  font-size: clamp(1.5rem, 3vw, 2.1rem);
+  letter-spacing: -0.04em;
+  line-height: 1.3;
+}
+
+.editor-judge-status-copy > p {
+  max-width: 44rem;
+  margin: 0;
+  color: var(--zoj-muted);
+}
+
+.editor-judge-status-copy > p + p {
+  margin-top: 6px;
+}
+
+.editor-judge-status-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin-top: 19px;
+  color: var(--zoj-muted);
+  font-size: 12px;
+}
+
+.editor-judge-metric {
+  display: grid;
+  align-content: center;
+  gap: 10px;
+  border-inline-start: 1px solid #e4e0f4;
+  background: #f0eefb;
+}
+
+.editor-judge-indicator {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #51466d;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.editor-judge-indicator[data-tone='connected'] {
+  color: #156550;
+}
+
+.editor-judge-indicator[data-tone='disconnected'] {
+  color: #8b4727;
+}
+
+.editor-judge-indicator i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.editor-judge-count {
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+  margin: 4px 0 0;
+  color: #252044;
+  font-weight: 700;
+}
+
+.editor-judge-count strong {
+  font-size: clamp(2.65rem, 6vw, 4rem);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.04em;
+  line-height: 1.08;
+}
+
+.editor-judge-count-label {
+  color: #57506d;
+  font-size: 14px;
+}
+
+.editor-judge-measured {
+  color: #655e7a;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.editor-judge-contents {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px 18px;
+  margin-top: 20px;
+  padding: 8px 0 13px;
+  border-bottom: 1px solid var(--zoj-border);
+}
+
+.editor-judge-contents a,
+.editor-judge-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--zoj-accent-hover);
+  font-size: 14px;
+  font-weight: 650;
+}
+
+.editor-judge-contents a:hover,
+.editor-judge-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.editor-judge-section {
+  margin-top: clamp(28px, 4.5vw, 46px);
+}
+
+.editor-judge-section-heading {
+  margin: 0 0 14px;
+}
+
+.editor-judge-section-heading h2 {
+  margin: 0;
+  font-size: clamp(1.25rem, 2.5vw, 1.62rem);
+  letter-spacing: -0.03em;
+}
+
+.editor-judge-section-heading p {
+  margin: 5px 0 0;
+  color: var(--zoj-muted);
+  font-size: 14px;
+}
+
+.editor-judge-runtime,
+.editor-judge-workflows article,
+.editor-judge-verdicts,
+.editor-judge-failures {
+  min-width: 0;
+  border: 1px solid var(--zoj-border);
+  border-radius: var(--zoj-radius-card);
+  background: var(--zoj-surface-raised);
+}
+
+.editor-judge-runtime {
+  overflow: hidden;
+}
+
+.editor-judge-runtime table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  text-align: start;
+}
+
+.editor-judge-runtime :is(th, td) {
+  padding: 12px 18px;
+  border-bottom: 1px solid var(--zoj-border);
+  text-align: start;
+  vertical-align: top;
+}
+
+.editor-judge-runtime thead th {
+  background: var(--zoj-surface);
+  color: var(--zoj-muted);
+}
+
+.editor-judge-runtime tbody th {
+  font-weight: 700;
+}
+
+.editor-judge-runtime td small {
+  display: block;
+  margin-top: 1px;
+  color: var(--zoj-muted);
+}
+
+.editor-judge-runtime-note {
+  padding: 16px 18px 19px;
+  background: #fafaff;
+  font-size: 14px;
+}
+
+.editor-judge-runtime-note p {
+  margin: 5px 0 0;
+  color: var(--zoj-muted);
+}
+
+.editor-judge-workflows,
+.editor-judge-results {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  align-items: start;
+}
+
+.editor-judge-workflows {
+  align-items: stretch;
+}
+
+.editor-judge-workflows article,
+.editor-judge-verdicts,
+.editor-judge-failures {
+  padding: var(--zoj-card-padding);
+}
+
+.editor-judge-guide h3 {
+  margin: 0;
+  font-size: 16px;
+  letter-spacing: -0.02em;
+}
+
+.editor-judge-workflows article > p,
+.editor-judge-workflows ul {
+  margin: 7px 0 0;
+  color: var(--zoj-muted);
+  font-size: 14px;
+}
+
+.editor-judge-workflows ul {
+  padding-inline-start: 1.2rem;
+  list-style: disc;
+}
+
+.editor-judge-workflows .editor-judge-link,
+.editor-judge-failures .editor-judge-link {
+  margin-top: 13px;
+}
+
+.editor-judge-verdicts dl {
+  margin: 9px 0 0;
+}
+
+.editor-judge-verdicts dl > div {
+  padding-block: 9px;
+  border-top: 1px solid var(--zoj-border);
+  font-size: 14px;
+}
+
+.editor-judge-verdicts dl > div:last-child {
+  padding-bottom: 0;
+}
+
+.editor-judge-verdicts dt {
+  font-weight: 650;
+}
+
+.editor-judge-verdicts code {
+  display: inline-block;
+  margin-inline-end: 4px;
+  padding-inline: 6px;
+  border-radius: 4px;
+  background: #f0eefb;
+  color: #4b4581;
+  font-size: 12px;
+}
+
+.editor-judge-verdicts dd,
+.editor-judge-failures details p {
+  margin: 3px 0 0;
+  color: var(--zoj-muted);
+  font-size: 14px;
+}
+
+.editor-judge-failures details {
+  margin-top: 8px;
+  border-top: 1px solid var(--zoj-border);
+}
+
+.editor-judge-failures summary {
+  padding: 9px 0 1px;
+  cursor: pointer;
+  font-weight: 650;
+  font-size: 14px;
+}
+
+@media (max-width: 740px) {
+  .editor-judge-status,
+  .editor-judge-workflows,
+  .editor-judge-results {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .editor-judge-metric {
+    border-inline-start: 0;
+    border-block-start: 1px solid #e4e0f4;
+  }
+
+  .editor-judge-runtime thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .editor-judge-runtime :is(table, tbody) {
+    display: block;
+  }
+
+  .editor-judge-runtime tbody tr {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4px 12px;
+    padding: 12px 15px;
+    border-bottom: 1px solid var(--zoj-border);
+  }
+
+  .editor-judge-runtime tbody :is(th, td) {
+    padding: 0;
+    border-bottom: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .editor-judge-runtime tbody :is(th, td:first-of-type) {
+    grid-column: 1 / -1;
+  }
+
+  .editor-judge-runtime td[data-limit]::before {
+    display: block;
+    content: attr(data-limit);
+    color: var(--zoj-muted);
+    font-size: 12px;
+  }
+}

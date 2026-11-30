@@ -1,5 +1,6 @@
 import { createElement, useEffect, useRef } from 'react';
-import { Link, NavLink, useSearchParams } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
+import EditorSupportTabs from '../components/EditorSupportTabs';
 import { Icon } from '../components/ui';
 import { editorGuideChapters, searchEditorGuide } from '../data/editorGuide';
 import './EditorHelp.css';
@@ -12,17 +13,6 @@ const guideTopics = [
   '권한 추가',
   '패키지 준비',
 ];
-
-function EditorSupportNav() {
-  return (
-    <nav className="editor-support-nav" aria-label="에디터 지원">
-      <NavLink to="/help" end>
-        제작 가이드
-      </NavLink>
-      <NavLink to="/help/contact">에디터 문의</NavLink>
-    </nav>
-  );
-}
 
 function chapterLink(section: string, article?: string) {
   const params = new URLSearchParams({ section });
@@ -88,7 +78,7 @@ export function EditorHelp() {
           <p>문제 제작 순서와 작업 메뉴별 사용법을 확인하세요.</p>
         </div>
       </div>
-      <EditorSupportNav />
+      <EditorSupportTabs />
       <header className="editor-guide-hero">
         <h2>
           문제 제작 <em>가이드북</em>
