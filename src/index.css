@@ -2708,27 +2708,27 @@ svg {
   padding-top: 14px;
 }
 .package-download {
-  display: flex;
-  gap: 16px;
   align-items: center;
-  background: #f5f7ff;
-  padding: 24px;
-  border: 1px solid #dfe4fb;
-  border-radius: 12px;
+  gap: 12px 20px;
+}
+.package-download-file {
+  display: flex;
+  flex: 1;
+  gap: 12px;
+  align-items: center;
+  min-width: min(100%, 200px);
+}
+.package-download-file > svg {
+  flex: none;
   color: #716ab0;
 }
-.package-download > div {
-  flex: 1;
+.package-download-file > div {
+  min-width: 0;
 }
-.package-download strong {
+.package-download-file strong {
   font-size: 13px;
   font-family: monospace;
-}
-.package-download p {
-  font-size: 11px;
-  line-height: 1.8;
-  margin-top: 5px;
-  color: #9198ad;
+  overflow-wrap: anywhere;
 }
 .render-row {
   display: flex;
@@ -3289,14 +3289,10 @@ svg {
     font-size: 11px;
   }
   .package-download {
-    flex-wrap: wrap;
-    padding: 18px;
+    align-items: stretch;
   }
-  .package-download strong {
-    font-size: 11px;
-  }
-  .package-download .button {
-    width: 100%;
+  .package-download .actions > .button {
+    flex: 1 0 auto;
   }
   .issue-row {
     padding: 16px;
@@ -3638,6 +3634,10 @@ svg {
   padding: 24px;
   border-color: #c7d2fe;
   background: linear-gradient(120deg, #fff, #f8f9ff);
+}
+.zoj-publish-card.package-result-card {
+  min-width: 0;
+  margin: 0;
 }
 .zoj-publish-card .section-heading {
   margin-bottom: 12px;

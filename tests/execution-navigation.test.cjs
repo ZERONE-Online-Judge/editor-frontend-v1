@@ -736,9 +736,20 @@ test('package reuse is the default and a reused result opens its existing ZIP wi
   );
   assert.match(host.textContent, /기존 패키지를 재사용했습니다/);
   assert.doesNotMatch(host.textContent, /요청을 접수했습니다/);
-  assert.match(host.querySelector('.package-download').textContent, /검증된/);
+  const archive = host.querySelector('.package-download');
+  assert.match(archive.textContent, /검증된/);
   assert.equal(
-    host.querySelector('.package-download a').getAttribute('href'),
+    host.querySelector('.execution-detail').firstElementChild,
+    archive.closest('.package-result-card'),
+  );
+  const actions = archive.querySelector('[aria-label="패키지 작업"]');
+  assert.match(
+    actions.querySelector('button').textContent,
+    /대회 등록 · 업데이트/,
+  );
+  assert.equal(actions.querySelector('button').disabled, false);
+  assert.equal(
+    actions.querySelector('a[download]').getAttribute('href'),
     '/api/problems/p/packages/existing-package',
   );
 });

@@ -3,7 +3,7 @@ import { useRemotePage } from '../../lib/useRemotePage';
 import { requesterName } from '../../lib/jobHistory';
 import Select from '../../components/Select';
 import { useEffect, useRef, useState } from 'react';
-import { api, post, time } from '../../lib/api';
+import { api, bytes, post, time } from '../../lib/api';
 import { useAuth } from '../../lib/authContext';
 import type { Job, Publication, ZojContest } from '../../lib/types';
 import { Badge, Icon, Modal, Notice } from '../../components/ui';
@@ -18,6 +18,7 @@ export default function ZojPublishing({
   editable,
   job,
   stale,
+  showDownload = false,
   initialContestId = '',
   initialDivisionId = '',
 }: {
@@ -25,6 +26,7 @@ export default function ZojPublishing({
   editable: boolean;
   job: Job | null;
   stale: boolean;
+  showDownload?: boolean;
   initialContestId?: string;
   initialDivisionId?: string;
 }) {
@@ -58,6 +60,8 @@ export default function ZojPublishing({
   const [updateTarget, setUpdateTarget] = useState<ZojUpdateTarget | null>(
     null,
   );
+  const downloadJob = showDownload && job?.status === 'completed' ? job : null;
+  const archive = downloadJob?.result.package;
   const ready =
     job?.status === 'completed' &&
     job.result.package?.format === 'zoj' &&
@@ -178,23 +182,54 @@ export default function ZojPublishing({
     }
   }
   return (
-    <section className="card zoj-publish-card">
-      <div className="section-heading">
-        <div>
-          <span className="eyebrow">READY FOR ZOJ</span>
-          <h2>대회에 문제 등록 · 업데이트</h2>
-          <p>
-            같은 이메일의 ZOJ 운영자 계정으로 등록할 수 있는 대회를 선택하세요.
-          </p>
+    <section
+      className={`card zoj-publish-card${showDownload ? ' package-result-card' : ''}`}
+    >
+      <div
+        className={`section-heading${archive ? ' package-download' : ''}`}
+      >
+        {archive && downloadJob ? (
+          <div className="package-download-file">
+            <Icon name="box" size={24} />
+            <div>
+              <h3>패키지 결과물</h3>
+              <strong>{archive.filename}</strong>
+              <p>
+                {bytes(archive.size)} · {archive.verified ? '검증된' : '미검증'}{' '}
+                리비전 r{downloadJob.revision}
+              </p>
+            </div>
+          </div>
+        ) : (
+          <div>
+            <span className="eyebrow">READY FOR ZOJ</span>
+            <h2>대회에 문제 등록 · 업데이트</h2>
+            <p>
+              같은 이메일의 ZOJ 운영자 계정으로 등록할 수 있는 대회를
+              선택하세요.
+            </p>
+          </div>
+        )}
+        <div className="actions" role="group" aria-label="패키지 작업">
+          <button
+            className="button primary"
+            disabled={!editable || !ready}
+            onClick={() => void show()}
+          >
+            <Icon name="upload" />
+            대회 등록 · 업데이트
+          </button>
+          {archive && downloadJob && (
+            <a
+              className="button"
+              href={`/api/problems/${problemId}/packages/${downloadJob.id}`}
+              download
+            >
+              <Icon name="download" />
+              ZIP 다운로드
+            </a>
+          )}
         </div>
-        <button
-          className="button primary"
-          disabled={!editable || !ready}
-          onClick={() => void show()}
-        >
-          <Icon name="upload" />
-          대회 등록 · 업데이트
-        </button>
       </div>
       {!editable ? (
         <p className="muted">
@@ -209,9 +244,11 @@ export default function ZojPublishing({
       ) : (
         <div className="zoj-publish-ready">
           <Badge tone="success">검증 완료 · 전송 준비</Badge>
-          <span>
-            리비전 r{job?.revision} · {job?.result.package?.filename}
-          </span>
+          {!archive && (
+            <span>
+              리비전 r{job?.revision} · {job?.result.package?.filename}
+            </span>
+          )}
           {history.length > 0 && (
             <span>
               기존 대회 문제는 아래 전송 기록의 ‘새 패키지로 업데이트’에서

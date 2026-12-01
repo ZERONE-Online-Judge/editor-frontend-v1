@@ -341,6 +341,17 @@ export default function Executions({
   }
   const sourceRelation = job ? jobRelation(job, data.document_hash) : null;
   const stale = sourceRelation === 'other';
+  const hasPackageArchive =
+    job?.status === 'completed' && Boolean(job.result.package);
+  const packagePublishing = job?.kind === 'package' && (
+    <ZojPublishing
+      problemId={data.problem.id}
+      editable={can(data.problem, 'publish')}
+      job={job}
+      stale={stale || dirty}
+      showDownload={hasPackageArchive}
+    />
+  );
   const checkOnly = job ? isCheckOnly(job) : false;
   const validationFeedback =
     job && (isComponentCheck(job) || isInputCheck(job));
@@ -825,27 +836,7 @@ export default function Executions({
             <section className="card execution-detail">
               {job ? (
                 <>
-                  {job.result.package && job.status === 'completed' && (
-                    <div className="package-download">
-                      <Icon name="box" size={34} />
-                      <div>
-                        <strong>{job.result.package.filename}</strong>
-                        <p>
-                          {bytes(job.result.package.size)} ·{' '}
-                          {job.result.package.verified ? '검증된' : '미검증'}{' '}
-                          리비전 r{job.revision}
-                        </p>
-                      </div>
-                      <a
-                        className="button primary"
-                        href={`/api/problems/${data.problem.id}/packages/${job.id}`}
-                        download
-                      >
-                        <Icon name="download" />
-                        ZIP 다운로드
-                      </a>
-                    </div>
-                  )}
+                  {hasPackageArchive && packagePublishing}
                   <section
                     className={`execution-source-summary ${sourceRelation === 'other' ? 'different' : 'matching'}`}
                     aria-label="실행 자료와 요청자"
@@ -1385,14 +1376,7 @@ export default function Executions({
                       )}
                     />
                   )}
-                  {job.kind === 'package' && (
-                    <ZojPublishing
-                      problemId={data.problem.id}
-                      editable={can(data.problem, 'publish')}
-                      job={job}
-                      stale={stale || dirty}
-                    />
-                  )}
+                  {!hasPackageArchive && packagePublishing}
                   {job.result.statements &&
                     Object.entries(job.result.statements).map(
                       ([language, result]) => (
