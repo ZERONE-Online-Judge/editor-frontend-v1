@@ -1,0 +1,159 @@
+zoj-contest-reminder {
+  --zoj-reminder-accent: #5141a6;
+  --zoj-reminder-accent-soft: #efecfc;
+  position: absolute;
+  z-index: 0;
+  inset-block-start: calc(100% + 10px);
+  inset-inline-end: clamp(12px, 2.5vw, 32px);
+  display: block;
+  inline-size: min(320px, calc(100% - 24px));
+  color: var(--zoj-ink, #171a2d);
+  pointer-events: none;
+}
+
+zoj-contest-reminder[hidden] {
+  display: none;
+}
+
+zoj-contest-reminder[data-phase='live'] {
+  --zoj-reminder-accent: #0c634b;
+  --zoj-reminder-accent-soft: #e3f6ee;
+}
+
+zoj-contest-reminder .zoj-contest-reminder__card {
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0;
+  border: 1px solid var(--zoj-border, #e0dced);
+  border-radius: 15px;
+  background: var(--zoj-surface-raised, #fff);
+  box-shadow: 0 10px 24px #2b254324, 0 2px 6px #211a3a0a;
+  pointer-events: auto;
+  animation: zoj-contest-reminder-arrive 200ms ease-out both;
+}
+
+zoj-contest-reminder .zoj-contest-reminder__link {
+  display: grid;
+  grid-template-columns: 35px minmax(0, 1fr);
+  align-items: start;
+  gap: 10px;
+  box-sizing: border-box;
+  padding: 13px 44px 13px 13px;
+  border-radius: 14px;
+  color: inherit;
+  text-decoration: none;
+  line-height: 1.4;
+}
+
+zoj-contest-reminder .zoj-contest-reminder__icon {
+  display: grid;
+  place-items: center;
+  width: 35px;
+  height: 35px;
+  margin-top: 2px;
+  border-radius: 9px;
+  color: var(--zoj-reminder-accent);
+  background: var(--zoj-reminder-accent-soft);
+}
+
+zoj-contest-reminder [data-icon] {
+  display: none;
+}
+
+zoj-contest-reminder[data-phase='upcoming'] [data-icon='upcoming'],
+zoj-contest-reminder[data-phase='live'] [data-icon='live'] {
+  display: block;
+}
+
+zoj-contest-reminder .zoj-contest-reminder__content {
+  display: grid;
+  min-width: 0;
+  gap: 3px;
+}
+
+zoj-contest-reminder .zoj-contest-reminder__label {
+  color: var(--zoj-reminder-accent);
+  font-size: 11px;
+  font-weight: 720;
+}
+
+zoj-contest-reminder .zoj-contest-reminder__title {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow-wrap: anywhere;
+  word-break: keep-all;
+  font-size: 15px;
+  font-weight: 750;
+  letter-spacing: -.02em;
+}
+
+zoj-contest-reminder .zoj-contest-reminder__detail {
+  color: var(--zoj-muted, #525e73);
+  font-size: 12px;
+  font-weight: 540;
+  word-break: keep-all;
+}
+
+zoj-contest-reminder .zoj-contest-reminder__action {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  gap: 6px;
+  margin-top: 6px;
+  color: var(--zoj-reminder-accent);
+  font-size: 12px;
+  font-weight: 710;
+}
+
+zoj-contest-reminder .zoj-contest-reminder__link:hover .zoj-contest-reminder__action {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+zoj-contest-reminder .zoj-contest-reminder__close {
+  position: absolute;
+  inset: 2px 2px auto auto;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--zoj-muted, #5c6478);
+  cursor: pointer;
+}
+
+zoj-contest-reminder .zoj-contest-reminder__close:hover {
+  background: var(--zoj-surface-hover, #f0eff5);
+  color: var(--zoj-ink, #171a2d);
+}
+
+zoj-contest-reminder :is(.zoj-contest-reminder__close, .zoj-contest-reminder__link):focus-visible {
+  outline: 2px solid var(--zoj-focus, #8176e9);
+  outline-offset: -3px;
+}
+
+zoj-contest-reminder .zoj-contest-reminder__announcement {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@keyframes zoj-contest-reminder-arrive {
+  from { opacity: 0; transform: translateY(-5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  zoj-contest-reminder .zoj-contest-reminder__card {
+    animation: none;
+  }
+}

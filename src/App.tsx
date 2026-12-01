@@ -266,6 +266,7 @@ function Layout() {
             )}
           </div>
         </div>
+        {createElement('zoj-contest-reminder')}
       </header>
       {authMode === 'sso' &&
         createElement('zoj-handle-enrollment', {
