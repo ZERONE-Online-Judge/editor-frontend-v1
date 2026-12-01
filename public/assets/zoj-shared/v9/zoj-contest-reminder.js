@@ -100,7 +100,7 @@ class ContestReminder extends HTMLElement {
     }
     this.#viewerState = this.#readViewerState();
     if (this.parentElement) {
-      this.#observer = new MutationObserver(this.#syncViewerState);
+      this.#observer = new window.MutationObserver(this.#syncViewerState);
       this.#observer.observe(this.parentElement, { subtree: true, childList: true, attributes: true, attributeFilter: ['state'] });
     }
     document.addEventListener('visibilitychange', this.#refresh);
