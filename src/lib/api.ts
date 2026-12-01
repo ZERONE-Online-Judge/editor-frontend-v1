@@ -30,7 +30,14 @@ export async function api<T>(
       .catch(() => ({ error: { message: '서버에 연결하지 못했습니다.' } }));
     if ((data.error || data).code === 'central_login_required')
       window.dispatchEvent(new Event('zoj-central-login-required'));
-    throw new ApiError(response.status, data.error || data);
+    const error = data.error || data;
+    if (error.code === 'account_suspended') {
+      const reason = error.details?.reason || error.reason;
+      window.dispatchEvent(
+        new CustomEvent('zoj:account-suspended', { detail: { reason } }),
+      );
+    }
+    throw new ApiError(response.status, error);
   }
   return response.json();
 }

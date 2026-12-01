@@ -98,6 +98,48 @@ test('Conflict details are retained for explicit resolution', async () => {
   }
 });
 
+test('Suspension responses preserve the reason and notify the shared account UI', async () => {
+  const previousFetch = global.fetch;
+  const previousWindow = global.window;
+  const previousCustomEvent = global.CustomEvent;
+  const { JSDOM } = require('jsdom');
+  const dom = new JSDOM('<body></body>');
+  global.window = dom.window;
+  global.CustomEvent = dom.window.CustomEvent;
+  const reason = '운영 정책 위반';
+  let observed;
+  window.addEventListener('zoj:account-suspended', (event) => {
+    observed = event.detail;
+  });
+  global.fetch = async () => ({
+    ok: false,
+    status: 401,
+    json: async () => ({
+      error: {
+        code: 'account_suspended',
+        message: '계정이 정지되었습니다.',
+        details: { reason },
+      },
+    }),
+  });
+  try {
+    await assert.rejects(
+      api('/auth/me'),
+      (error) =>
+        error instanceof ApiError &&
+        error.status === 401 &&
+        error.code === 'account_suspended' &&
+        error.details.details.reason === reason,
+    );
+    assert.deepEqual(observed, { reason });
+  } finally {
+    global.fetch = previousFetch;
+    global.window = previousWindow;
+    global.CustomEvent = previousCustomEvent;
+    dom.window.close();
+  }
+});
+
 test('Header inspection reads full bounded source without visual line clipping', async () => {
   const previous = global.fetch;
   const text =

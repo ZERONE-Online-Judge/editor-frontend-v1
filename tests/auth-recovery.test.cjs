@@ -11,6 +11,7 @@ const dom = new JSDOM('<body></body>', {
 });
 global.window = dom.window;
 global.document = dom.window.document;
+global.CustomEvent = dom.window.CustomEvent;
 global.IS_REACT_ACT_ENVIRONMENT = true;
 const React = require('react');
 const { act } = React;
@@ -497,6 +498,62 @@ test('focus cannot overtake an unfinished initial account check', async () => {
     assert.equal(controls.connectionError, null);
     assert.equal(redirects.length, 1);
   } finally {
+    await view.close();
+    clock.close();
+  }
+});
+
+test('an authoritative session end clears the account before an old request can restore it', async () => {
+  const clock = deadlineClock();
+  handler = async () => user;
+  const view = await mount();
+  try {
+    let resolveFocus;
+    handler = () =>
+      new Promise((resolve) => {
+        resolveFocus = resolve;
+      });
+    await act(async () => window.dispatchEvent(new window.Event('focus')));
+    await act(async () =>
+      window.dispatchEvent(new window.Event('zoj:handle-session-ended')),
+    );
+    assert.equal(controls.user, null);
+    assert.equal(controls.connectionError, null);
+    await act(async () => resolveFocus(user));
+    assert.equal(controls.user, null);
+    assert.equal(streams[0].closed, true);
+  } finally {
+    await view.close();
+    clock.close();
+  }
+});
+
+test('a suspended session stream forwards the reason and clears the account', async () => {
+  const clock = deadlineClock();
+  handler = async () => user;
+  const view = await mount();
+  let reason;
+  const observe = (event) => {
+    reason = event.detail.reason;
+  };
+  window.addEventListener('zoj:account-suspended', observe);
+  try {
+    handler = async () => {
+      throw new ApiError(401);
+    };
+    await act(async () =>
+      streams[0].listeners.session_revoked({
+        data: JSON.stringify({
+          code: 'account_suspended',
+          reason: '운영 정책 위반',
+        }),
+      }),
+    );
+    assert.equal(reason, '운영 정책 위반');
+    assert.equal(controls.user, null);
+    assert.equal(controls.connectionError, null);
+  } finally {
+    window.removeEventListener('zoj:account-suspended', observe);
     await view.close();
     clock.close();
   }

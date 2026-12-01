@@ -99,17 +99,32 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       }
       void refreshWhenVisible();
     }
+    function endSession() {
+      if (active) setUser(null);
+    }
     window.addEventListener('focus', refreshWhenVisible);
     window.addEventListener('zoj:handle-enrolled', refreshAfterEnrollment);
-    window.addEventListener('zoj:handle-session-ended', refreshAfterEnrollment);
+    window.addEventListener('zoj:handle-session-ended', endSession);
+    window.addEventListener('zoj:account-suspended', endSession);
     document.addEventListener('visibilitychange', refreshWhenVisible);
     const stream =
       accountId && typeof EventSource !== 'undefined'
         ? new EventSource('/api/auth/session-events')
         : null;
-    stream?.addEventListener('session_revoked', () => {
+    stream?.addEventListener('session_revoked', (event) => {
       if (active) {
         setUser(null);
+        try {
+          const data = JSON.parse((event as MessageEvent<string>).data);
+          if (data.code === 'account_suspended')
+            window.dispatchEvent(
+              new CustomEvent('zoj:account-suspended', {
+                detail: { reason: data.reason },
+              }),
+            );
+        } catch {
+          // Ordinary revoked-session events may have no data.
+        }
         void refreshWhenVisible();
       }
     });
@@ -121,10 +136,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       abort.abort();
       window.removeEventListener('focus', refreshWhenVisible);
       window.removeEventListener('zoj:handle-enrolled', refreshAfterEnrollment);
-      window.removeEventListener(
-        'zoj:handle-session-ended',
-        refreshAfterEnrollment,
-      );
+      window.removeEventListener('zoj:handle-session-ended', endSession);
+      window.removeEventListener('zoj:account-suspended', endSession);
       document.removeEventListener('visibilitychange', refreshWhenVisible);
       stream?.close();
     };
