@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import EditorSupportTabs from '../components/EditorSupportTabs';
+import EditorSupportPage, {
+  EditorSupportArtwork,
+} from '../components/EditorSupportPage';
 import { Icon } from '../components/ui';
 import {
   editorJudgeRuntimes,
@@ -188,16 +190,20 @@ function EditorJudgeStatusCard() {
 
 export default function EditorJudgeGuide() {
   return (
-    <div className="page-container editor-judge-guide">
-      <div className="page-heading">
-        <div>
-          <h1>채점 안내</h1>
-          <p>
-            에디터의 지원 언어, 실행 제한과 검증 결과를 확인하는 방법입니다.
-          </p>
-        </div>
-      </div>
-      <EditorSupportTabs />
+    <EditorSupportPage
+      className="editor-judge-guide"
+      title="채점 안내"
+      description="에디터의 지원 언어, 실행 제한과 검증 결과를 확인하는 방법입니다."
+      contentId="editor-judge-content"
+      action="채점 정보 살펴보기"
+      illustration={
+        <EditorSupportArtwork
+          icon="tests"
+          title="실행부터 결과 확인까지"
+          topics={['실행 환경', '시간과 메모리', '판정과 결과']}
+        />
+      }
+    >
       <EditorJudgeStatusCard />
       <nav className="editor-judge-contents" aria-label="채점 안내 목차">
         {titles.map(([id, label]) => (
@@ -325,6 +331,6 @@ export default function EditorJudgeGuide() {
           </div>
         </div>
       </section>
-    </div>
+    </EditorSupportPage>
   );
 }

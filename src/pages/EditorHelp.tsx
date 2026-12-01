@@ -1,6 +1,8 @@
 import { createElement, useEffect, useRef } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
-import EditorSupportTabs from '../components/EditorSupportTabs';
+import EditorSupportPage, {
+  EditorSupportArtwork,
+} from '../components/EditorSupportPage';
 import { Icon } from '../components/ui';
 import { editorGuideChapters, searchEditorGuide } from '../data/editorGuide';
 import './EditorHelp.css';
@@ -71,25 +73,27 @@ export function EditorHelp() {
   }
 
   return (
-    <div className="page-container editor-guide">
-      <div className="page-heading">
-        <div>
-          <h1>에디터 도움말</h1>
-          <p>문제 제작 순서와 작업 메뉴별 사용법을 확인하세요.</p>
+    <EditorSupportPage
+      className="editor-guide"
+      title="에디터 도움말"
+      description="문제 제작 순서와 작업 메뉴별 사용법을 확인하세요."
+      contentId="editor-help-content"
+      action="제작 가이드 살펴보기"
+      illustration={
+        <div className="editor-guide-hero">
+          <h2>
+            문제 제작 <em>가이드북</em>
+          </h2>
+          <p>
+            새 문제 만들기부터 테스트 제작, 협업 검수와 대회 등록까지
+            안내합니다.
+          </p>
+          <Link className="editor-guide-link" to="/problems">
+            내 문제 열기 <Icon name="arrow" size={16} />
+          </Link>
         </div>
-      </div>
-      <EditorSupportTabs />
-      <header className="editor-guide-hero">
-        <h2>
-          문제 제작 <em>가이드북</em>
-        </h2>
-        <p>
-          새 문제 만들기부터 테스트 제작, 협업 검수와 대회 등록까지 안내합니다.
-        </p>
-        <Link className="editor-guide-link" to="/problems">
-          내 문제 열기 <Icon name="arrow" size={16} />
-        </Link>
-      </header>
+      }
+    >
       <div className="editor-guide-finder">
         <div className="editor-guide-search" role="search">
           <Icon name="search" size={19} />
@@ -299,10 +303,29 @@ export function EditorHelp() {
           에디터 문의 <Icon name="arrow" size={14} />
         </Link>
       </footer>
-    </div>
+    </EditorSupportPage>
   );
 }
 
 export function EditorContact() {
-  return createElement('zoj-contact-form');
+  return (
+    <EditorSupportPage
+      title="에디터 문의"
+      description="문제 제작과 검증 중 궁금한 점을 남겨 주세요. 입력한 이메일로 답변을 보내드립니다."
+      contentId="editor-contact-content"
+      action="문의 남기기"
+      illustration={
+        <EditorSupportArtwork
+          icon="help"
+          title="문제 제작을 함께 해결해요"
+          topics={['문제 제작', '검증과 실행', '협업과 패키지']}
+        />
+      }
+    >
+      {createElement('zoj-contact-form', {
+        'heading-hidden': '',
+        style: { '--zoj-contact-padding': '0' },
+      })}
+    </EditorSupportPage>
+  );
 }
