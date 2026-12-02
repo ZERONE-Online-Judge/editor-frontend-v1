@@ -3,7 +3,20 @@ import { Badge, Icon, Modal, Notice } from '../../components/ui';
 import { api, ApiError, post, time } from '../../lib/api';
 import type { Job } from '../../lib/types';
 
-type RequestStatus = 'pending' | 'approved' | 'rejected';
+type RequestStatus = 'pending' | 'approved' | 'rejected' | 'changes_requested';
+type PublicationTarget = {
+  id: string;
+  title: string;
+  revision: number;
+  source_kind: 'editor' | 'contest';
+  editor_project_id?: string | null;
+};
+type PublicationIntent = {
+  mode: 'new' | 'update';
+  jobId: string;
+  sourceRevision: number;
+  target?: PublicationTarget;
+};
 
 type Publication = {
   id: string;
@@ -13,24 +26,30 @@ type Publication = {
   created_at: string;
   review_note?: string | null;
   problem_id?: string | null;
+  request_kind?: 'new' | 'update';
+  target_problem_id?: string | null;
+  base_revision?: number | null;
 };
 
 type PublicationHistory = {
   configured: boolean;
   public_origin?: string;
   requests: Publication[];
+  targets?: PublicationTarget[];
 };
 
 const statusLabels = {
   pending: '검토 대기',
   approved: '공개 승인',
   rejected: '반려',
+  changes_requested: '수정 요청',
 } as const;
 
 const statusTones = {
   pending: 'warning',
   approved: 'success',
   rejected: 'danger',
+  changes_requested: 'warning',
 } as const;
 
 export default function ProblemsPublishing({
@@ -46,7 +65,9 @@ export default function ProblemsPublishing({
   const [history, setHistory] = useState<PublicationHistory>();
   const [historyError, setHistoryError] = useState('');
   const [refresh, setRefresh] = useState(0);
-  const [open, setOpen] = useState(false);
+  const [intent, setIntent] = useState<PublicationIntent>();
+  const [chosenMode, chooseMode] = useState<'new' | 'update'>();
+  const [chosenTarget, chooseTarget] = useState<string>();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<ApiError | Error>();
   const ready =
@@ -70,12 +91,40 @@ export default function ProblemsPublishing({
     return () => controller.abort();
   }, [endpoint, refresh]);
 
+  const targets = history?.targets ?? [];
+  const linked = targets.filter(
+    (target) => target.editor_project_id === problemId,
+  );
+  const linkedTarget = linked.length === 1 ? linked[0] : undefined;
+  const mode = chosenMode ?? (linkedTarget ? 'update' : 'new');
+  const targetId = chosenTarget ?? linkedTarget?.id ?? '';
+  const target = targets.find((item) => item.id === targetId);
+  const currentTarget =
+    intent?.target && targets.find((item) => item.id === intent.target!.id);
+  const targetChanged =
+    intent?.mode === 'update' &&
+    (!currentTarget || currentTarget.revision !== intent.target?.revision);
+  const intentReady =
+    ready &&
+    !!intent &&
+    intent.jobId === job.id &&
+    intent.sourceRevision === job.revision &&
+    !targetChanged;
+
   async function requestPublication() {
-    if (!ready || !history?.configured || busy) return;
+    if (!intentReady || !history?.configured || busy || !intent) return;
     setBusy(true);
     setError(undefined);
     try {
-      const result = await post<Publication>(endpoint, { job_id: job.id });
+      const result = await post<Publication>(endpoint, {
+        job_id: intent.jobId,
+        ...(intent.mode === 'update' && intent.target
+          ? {
+              target_problem_id: intent.target.id,
+              expected_revision: intent.target.revision,
+            }
+          : {}),
+      });
       setHistory(
         (current) =>
           current && {
@@ -87,7 +136,7 @@ export default function ProblemsPublishing({
           },
       );
       setRefresh((value) => value + 1);
-      setOpen(false);
+      setIntent(undefined);
     } catch (error) {
       setError(error as Error);
     } finally {
@@ -103,21 +152,77 @@ export default function ProblemsPublishing({
       <div className="section-heading">
         <div>
           <h2>문제집 공개 요청</h2>
-          <p>검증 패키지를 보내면 검토 후 승인된 문제가 문제집에 올라갑니다.</p>
+          <p>
+            검증 패키지로 새 문제를 공개하거나 기존 공개 문제의 수정을
+            요청합니다.
+          </p>
         </div>
         <button
           type="button"
           className="button primary"
-          disabled={!ready || !history?.configured}
+          disabled={
+            !ready || !history?.configured || (mode === 'update' && !target)
+          }
           onClick={() => {
             setError(undefined);
-            setOpen(true);
+            setIntent({
+              mode,
+              jobId: job.id,
+              sourceRevision: job.revision,
+              ...(mode === 'update' && target ? { target: { ...target } } : {}),
+            });
           }}
         >
           <Icon name="upload" />
-          공개 검토 요청
+          {mode === 'update' ? '수정 검토 요청' : '공개 검토 요청'}
         </button>
       </div>
+      <div className="form-grid">
+        <label className="checkbox">
+          <input
+            type="radio"
+            name={`publication-mode-${problemId}`}
+            checked={mode === 'new'}
+            disabled={busy}
+            onChange={() => chooseMode('new')}
+          />
+          새 문제 공개
+        </label>
+        <label className="checkbox">
+          <input
+            type="radio"
+            name={`publication-mode-${problemId}`}
+            checked={mode === 'update'}
+            disabled={busy || !targets.length}
+            onChange={() => chooseMode('update')}
+          />
+          기존 공개 문제 수정
+        </label>
+      </div>
+      {mode === 'update' && (
+        <label>
+          수정할 공개 문제
+          <select
+            aria-label="수정할 공개 문제"
+            value={targetId}
+            disabled={busy}
+            onChange={(event) => chooseTarget(event.target.value)}
+          >
+            <option value="">공개 문제를 선택하세요</option>
+            {targets.map((row) => (
+              <option key={row.id} value={row.id}>
+                #{row.id} {row.title} · r{row.revision}
+                {row.source_kind === 'contest' ? ' · 대회에서 가져온 문제' : ''}
+              </option>
+            ))}
+          </select>
+        </label>
+      )}
+      {mode === 'update' && (
+        <p className="muted">
+          수정본이 승인될 때까지 현재 공개된 문제와 문제 번호는 유지됩니다.
+        </p>
+      )}
       {ready ? (
         <div className="zoj-publish-ready">
           <Badge tone="success">검증 완료</Badge>
@@ -151,7 +256,10 @@ export default function ProblemsPublishing({
             <div>
               <strong>{row.title}</strong>
               <small>
-                리비전 r{row.source_revision} ·{' '}
+                {row.request_kind === 'update'
+                  ? `공개 문제 #${row.target_problem_id} 수정 · 기준 r${row.base_revision} · `
+                  : '새 문제 공개 · '}
+                에디터 리비전 r{row.source_revision} ·{' '}
                 {time(Date.parse(row.created_at) / 1000)}
               </small>
               {row.review_note && <p>{row.review_note}</p>}
@@ -160,46 +268,84 @@ export default function ProblemsPublishing({
               <Badge tone={statusTones[row.status]}>
                 {statusLabels[row.status]}
               </Badge>
-              {origin && row.problem_id && row.status === 'approved' && (
+              {origin && (row.target_problem_id || row.problem_id) && (
                 <a
                   className="button small"
-                  href={`${origin}/problems/${encodeURIComponent(row.problem_id)}`}
+                  href={`${origin}/problems/${encodeURIComponent(row.target_problem_id || row.problem_id!)}`}
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  공개 문제 보기
+                  {row.request_kind === 'update' && row.status !== 'approved'
+                    ? '현재 공개 문제 보기'
+                    : '공개 문제 보기'}
                 </a>
               )}
             </div>
           </div>
         ))}
       </div>
-      {open && (
+      {intent && (
         <Modal
-          title="문제집 공개 검토 요청"
-          onClose={() => !busy && setOpen(false)}
+          title={
+            intent.mode === 'update'
+              ? '공개 문제 수정 검토 요청'
+              : '문제집 공개 검토 요청'
+          }
+          onClose={() => !busy && setIntent(undefined)}
           footer={
             <>
               <button
                 type="button"
                 className="button"
                 disabled={busy}
-                onClick={() => setOpen(false)}
+                onClick={() => setIntent(undefined)}
               >
                 닫기
               </button>
               <button
                 type="button"
                 className="button primary"
-                disabled={busy || !ready}
+                disabled={busy || !intentReady}
                 onClick={() => void requestPublication()}
               >
-                {busy ? '패키지 전송 중…' : '검토 요청 보내기'}
+                {busy
+                  ? '패키지 전송 중…'
+                  : intent.mode === 'update'
+                    ? '수정본 검토 요청'
+                    : '검토 요청 보내기'}
               </button>
             </>
           }
         >
-          <p>리비전 r{job.revision}의 검증 패키지를 검토용으로 보냅니다.</p>
+          <p>
+            에디터 리비전 r{intent.sourceRevision}의 검증 패키지를 검토용으로
+            보냅니다.
+          </p>
+          {intent.mode === 'update' && intent.target && (
+            <>
+              <p>
+                <strong>
+                  #{intent.target.id} {intent.target.title}
+                </strong>{' '}
+                · 공개 리비전 r{intent.target.revision}
+              </p>
+              <Notice tone="info">
+                승인 전까지 현재 공개 문제는 그대로 유지됩니다. 승인 후에도 공개
+                문제 번호와 기존 제출 이력은 유지됩니다.
+              </Notice>
+            </>
+          )}
+          {targetChanged && (
+            <Notice tone="error">
+              공개 문제의 리비전이 변경되었습니다. 닫은 뒤 최신 상태를 확인하고
+              다시 요청해 주세요.
+            </Notice>
+          )}
+          {!ready && (
+            <Notice tone="info">
+              현재 커밋을 검증한 패키지를 선택해야 합니다.
+            </Notice>
+          )}
           {error && <Notice tone="error">{error.message}</Notice>}
           {origin &&
             error instanceof ApiError &&
