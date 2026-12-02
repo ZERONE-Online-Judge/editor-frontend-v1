@@ -12,8 +12,13 @@ export function safeAvatarUrl(value, ssoOrigin = window.location.origin) {
     if (!trusted || !['http:', 'https:'].includes(url.protocol) || url.username || url.password
       || url.search || url.hash || !match) return null;
     const accountId = decodeURIComponent(match[1]);
-    if (!accountId || [...accountId].length > 128 || accountId === '.' || accountId === '..'
-      || /[/\\\u0000-\u001f\u007f]/.test(accountId)) return null;
+    const characters = [...accountId];
+    const unsafeCharacter = characters.some((character) => {
+      const code = character.codePointAt(0);
+      return character === '/' || character === '\\' || code < 32 || code === 127;
+    });
+    if (!accountId || characters.length > 128 || accountId === '.' || accountId === '..'
+      || unsafeCharacter) return null;
     return url.href;
   } catch {
     return null;
