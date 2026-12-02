@@ -34,6 +34,7 @@ import { useWorkspace } from '../../lib/workspace';
 import { BlobDownload } from '../../components/Downloads';
 import type { CaseResult, Job } from '../../lib/types';
 import ZojPublishing from './ZojPublishing';
+import ProblemsPublishing from './ProblemsPublishing';
 import InvocationComments from './InvocationComments';
 import StressControls from './StressControls';
 import StressCounterexamples from './StressCounterexamples';
@@ -837,6 +838,17 @@ export default function Executions({
               {job ? (
                 <>
                   {hasPackageArchive && packagePublishing}
+                  {job.kind === 'package' &&
+                    job.status === 'completed' &&
+                    job.result.package?.format === 'zoj' &&
+                    can(data.problem, 'publish') && (
+                      <ProblemsPublishing
+                        key={data.problem.id}
+                        problemId={data.problem.id}
+                        job={job}
+                        stale={stale || dirty}
+                      />
+                    )}
                   <section
                     className={`execution-source-summary ${sourceRelation === 'other' ? 'different' : 'matching'}`}
                     aria-label="실행 자료와 요청자"

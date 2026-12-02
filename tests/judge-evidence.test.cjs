@@ -81,6 +81,7 @@ loaded.require = (id) => {
     id === './CaseResultGrid' ||
     id === './StressTestResults' ||
     id === './ZojPublishing' ||
+    id === './ProblemsPublishing' ||
     id === 'react-router-dom'
   )
     return {};

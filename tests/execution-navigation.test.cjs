@@ -36,6 +36,7 @@ let state,
   historyGate,
   environmentGate;
 let headerRevisionDocument;
+let problemPublications;
 let revisionRequests,
   historyReads,
   workspaceReads,
@@ -165,6 +166,8 @@ async function get(url, options = {}) {
     };
   }
   if (url.includes('/zoj-publications')) return [];
+  if (url === '/problems/p/zoj-problems-publications')
+    return problemPublications;
   if (url === '/zoj/contests')
     return { configured: true, email: 'author@example.com', contests: [] };
   if (url.includes('/revision-status?'))
@@ -287,6 +290,17 @@ async function post(url, body) {
     };
   }
   requests.push({ url, body });
+  if (url === '/problems/p/zoj-problems-publications') {
+    const record = {
+      id: 'proposal',
+      title: '검증한 문제',
+      status: 'pending',
+      created_at: '2026-11-30T05:00:00Z',
+      source_revision: 1,
+    };
+    problemPublications.requests.push(record);
+    return record;
+  }
   if (url === '/problems/p/update') {
     if (updateFailure) throw updateFailure;
     state = {
@@ -376,6 +390,7 @@ async function putWorking(url, body) {
 let root, host;
 beforeEach(() => {
   headerRevisionDocument = null;
+  problemPublications = { configured: false, requests: [] };
   unitBlobs = new Map();
   unitBlobFailure = null;
   unitUploads = [];
@@ -803,6 +818,37 @@ test('execution results include verification history while launch controls remai
   assert.equal(host.querySelector('.execution-history'), null);
   assert.equal(host.querySelector('.execution-detail'), null);
   assert.deepEqual(requests, []);
+});
+
+test('verified ZOJ package opens the publication review request from its result', async () => {
+  problemPublications.configured = true;
+  const packageJob = job('verified-zoj', 'package', '문제집 공개 검증');
+  packageJob.result.package = {
+    format: 'zoj',
+    verified: true,
+    filename: 'problem.zip',
+    size: 100,
+  };
+  jobs = [packageJob];
+  await mount('invocations?job=verified-zoj');
+  const publication = host.querySelector('[aria-label="문제집 공개 요청"]');
+  assert.ok(publication);
+  assert.ok(
+    publication.previousElementSibling.classList.contains(
+      'package-result-card',
+    ),
+  );
+  await click('공개 검토 요청');
+  assert.match(host.querySelector('dialog[open]').textContent, /리비전 r1/);
+  await click('검토 요청 보내기');
+  assert.deepEqual(requests, [
+    {
+      url: '/problems/p/zoj-problems-publications',
+      body: { job_id: 'verified-zoj' },
+    },
+  ]);
+  assert.match(publication.textContent, /검토 대기/);
+  assert.equal(host.querySelector('dialog[open]'), null);
 });
 
 for (const [tab, category] of [
