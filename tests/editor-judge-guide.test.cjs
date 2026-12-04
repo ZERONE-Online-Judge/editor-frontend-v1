@@ -97,7 +97,7 @@ test('judging guide shares native reference UI and retains Editor tools and live
     assert.equal(host.querySelectorAll('.editor-judge-contents a').length, 7);
     assert.equal(
       host.querySelectorAll('.judge-language-table tbody tr').length,
-      6,
+      22,
     );
     assert.equal(
       host.querySelectorAll('.editor-judge-workflows article').length,
@@ -125,7 +125,7 @@ test('judging guide shares native reference UI and retains Editor tools and live
     assert.equal(calls.length, 2);
     assert.match(host.textContent, /14\.2\.0/);
     assert.match(host.textContent, /21\.0\.12\.1/);
-    assert.match(host.textContent, /C17·C\+\+20·Java 17/);
+    assert.match(host.textContent, /현재 지원 환경으로 자동 이관/);
     assert.match(host.textContent, /기본 256 MiB → 544 MiB/);
     assert.equal(host.querySelectorAll('.judge-time-profile').length, 6);
     assert.equal(host.querySelectorAll('.judge-time-calculator').length, 1);
@@ -150,10 +150,10 @@ test('judging guide shares native reference UI and retains Editor tools and live
     assert.equal(profile.getAttribute('aria-pressed'), 'true');
     const timeLanguage = host.querySelector('#time-language');
     await act(async () => {
-      timeLanguage.value = 'python311';
+      timeLanguage.value = 'historical:python311';
       timeLanguage.dispatchEvent(new window.Event('change', { bubbles: true }));
     });
-    assert.equal(timeLanguage.value, 'python311');
+    assert.equal(timeLanguage.value, 'historical:python311');
     const emptyMemory = host.querySelector('.judge-memory-options button');
     const previousMemory = host.querySelector(
       '#judge-memory .judge-speed-reference',

@@ -388,11 +388,11 @@ export const editorGuideChapters: readonly GuideChapter[] = [
         summary:
           '등록한 풀이를 건드리지 않고 코드 한 개를 확인한 뒤 결과에서 보관을 결정합니다.',
         keywords:
-          '단일검증 붙여넣기 java kotlin python pypy .cpp .c .kt .py 파일 드래그 Main.java Main.kt 파일명',
+          '단일검증 붙여넣기 java kotlin python pypy javascript typescript csharp go rust .cpp .cc .c .kt .py .js .ts .cs .go .rs 파일 드래그 Main.java Main.kt 파일명',
         actions: [
           action(
             '코드 파일 불러오기 · 파일명 · 언어',
-            '파일을 끌어 놓거나 코드를 붙여넣습니다. 불러온 파일의 이름·확장자를 확인하고 지원되는 채점 언어를 선택합니다. .py는 Python 또는 PyPy를 고릅니다.',
+            '파일을 끌어 놓거나 코드를 붙여넣습니다. 불러온 파일의 이름·확장자를 확인하고 지원되는 채점 언어를 선택합니다. .py는 Python 또는 PyPy, .java는 Java 8 호환·17·21·25, .cpp는 C++ 표준을 선택합니다. JavaScript·TypeScript·C#·Go·Rust도 지원합니다.',
           ),
           action(
             'Java · Kotlin 확인',

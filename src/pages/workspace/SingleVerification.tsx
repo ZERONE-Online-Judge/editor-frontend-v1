@@ -81,7 +81,7 @@ function SingleVerificationForm() {
   const [forcePrepare, setForcePrepare] = useState(false);
   const [base, setBase] = useState('review');
   const [language, setLanguage] =
-    useState<SingleVerificationLanguage>('python3');
+    useState<SingleVerificationLanguage>('python311');
   const [tag, setTag] = useState<SingleVerificationTag>('OK');
   const [code, setCode] = useState('');
   const [readingFile, setReadingFile] = useState(false);
@@ -263,7 +263,7 @@ function SingleVerificationForm() {
             accept={singleVerificationFileAccept}
             disabled={!allowed || locked}
             label="코드 파일 불러오기"
-            hint="파일을 끌어다 놓으세요. Java, Kotlin, Python/PyPy, C, C++를 지원합니다."
+            hint="파일을 끌어다 놓으세요. 지원 언어 목록에서 실행할 언어와 버전을 선택합니다."
             onFiles={loadFiles}
             onReject={() => {
               setLoadedFile('');

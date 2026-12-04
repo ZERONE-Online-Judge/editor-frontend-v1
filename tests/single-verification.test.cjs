@@ -49,6 +49,8 @@ function source(relative) {
   loaded.paths = Module._nodeModulePaths(path.dirname(filename));
   const native = loaded.require.bind(loaded);
   loaded.require = (name) => {
+    if (name.endsWith('/judgeCatalog.ts'))
+      return require('../src/shared/judgeCatalog.ts');
     if (name.endsWith('.css')) return {};
     if (name.endsWith('/workspace')) return { useWorkspace: () => workspace };
     if (name.endsWith('/RecentExecutions'))
@@ -204,15 +206,11 @@ async function dropCodeFiles(...files) {
   assert.equal(drop.defaultPrevented, true);
 }
 
-test('filename base uses exactly the six ZOJ extensions and rejects directories, dotted names and oversized names', () => {
-  for (const [language, extension] of Object.entries({
-    c99: '.c',
-    cpp17: '.cpp',
-    python3: '.py',
-    pypy3: '.py',
-    java8: '.java',
-    kotlin: '.kt',
-  }))
+test('filename base uses all canonical ZOJ extensions and rejects directories, dotted names and oversized names', () => {
+  for (const {
+    id: language,
+    sourceExtension: extension,
+  } of require('../src/shared/judgeCatalog.ts').ACTIVE_LANGUAGES)
     assert.equal(
       singleVerificationFilename(' Main.cpp ', language),
       'Main' + extension,
@@ -228,14 +226,14 @@ test('filename base uses exactly the six ZOJ extensions and rejects directories,
     '한글',
     'a'.repeat(100),
   ])
-    assert.throws(() => singleVerificationFilename(base, 'python3'));
+    assert.throws(() => singleVerificationFilename(base, 'python311'));
 });
 
-test('single page offers six common judge languages and only executable expectations, with a single-category history', async () => {
+test('single page offers all current judge languages and only executable expectations, with a single-category history', async () => {
   await render();
   assert.deepEqual(
     [...field('단일 검증 언어').options].map((o) => o.value),
-    ['c99', 'cpp17', 'python3', 'pypy3', 'java8', 'kotlin'],
+    [...require('../src/shared/judgeCatalog.ts').ACTIVE_LANGUAGE_IDS],
   );
   const tags = [...field('단일 검증 기대 판정').options].map((o) => o.value);
   assert.equal(tags.includes('MA'), false);
@@ -257,7 +255,7 @@ test('pasted code executes as the only temporary target with one extension and g
   await select('단일 검증 언어', 'cpp17');
   await select('단일 검증 기대 판정', 'WA');
   await input('검증할 코드', 'int main() { return 1; }');
-  assert.ok(host.textContent.includes('review.cpp'));
+  assert.ok(host.textContent.includes('review.cc'));
   runGate = deferred();
   await act(async () => {
     button('이 코드만 검증').click();
@@ -275,10 +273,10 @@ test('pasted code executes as the only temporary target with one extension and g
       test_indices: [],
       verify: true,
       force_prepare: false,
-      solutions: ['review.cpp'],
+      solutions: ['review.cc'],
       temporary_solutions: [
         {
-          name: 'review.cpp',
+          name: 'review.cc',
           language: 'cpp17',
           tag: 'WA',
           content: 'int main() { return 1; }',
@@ -295,11 +293,11 @@ test('pasted code executes as the only temporary target with one extension and g
 test('file picker infers ZOJ runtimes and fills the code, base and canonical extension', async () => {
   await render();
   for (const [name, language, expected] of [
-    ['Main.java', 'java8', 'Main.java'],
+    ['Main.java', 'java21', 'Main.java'],
     ['Main.kt', 'kotlin', 'Main.kt'],
-    ['solver.c', 'c99', 'solver.c'],
-    ['solver.CXX', 'cpp17', 'solver.cpp'],
-    ['solver.py', 'python3', 'solver.py'],
+    ['solver.c', 'c11', 'solver.c'],
+    ['solver.CXX', 'cpp17', 'solver.cc'],
+    ['solver.py', 'python311', 'solver.py'],
   ]) {
     const content = 'source for ' + name;
     await chooseCodeFile(codeFile(name, content));
@@ -322,7 +320,7 @@ test('a dropped Python file can use PyPy and a rejected file leaves the draft in
   await dropCodeFiles(codeFile('other.py', content));
   assert.equal(field('단일 검증 언어').value, 'pypy3');
 
-  await dropCodeFiles(codeFile('other.rs', 'fn main() {}'));
+  await dropCodeFiles(codeFile('other.rb', 'puts 42'));
   assert.match(host.textContent, /지원하지 않는 파일 형식/);
   await chooseCodeFile(codeFile('fake.cpp', new Uint8Array([255, 0])));
   assert.match(host.textContent, /UTF-8/);

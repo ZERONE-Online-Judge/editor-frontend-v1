@@ -231,10 +231,12 @@ export default function EditorJudgeGuide() {
         <div className="editor-judge-section-heading">
           <h2 id="editor-judge-workflows-title">작업별 채점기 사용법</h2>
           <p>
-            제작 도구의 생성기·Validator·Checker·기준 풀이에서는 C17·C++20·Java
-            17도 사용할 수 있습니다. 위의 실제 문제 검증용 제출 언어와
-            구분하세요. 문제 기본 제한은 250~15,000 ms와 4~1,024 MiB이며, 언어별
-            제한은 문제 개요에서 설정합니다.
+            제작 도구와 실제 문제 검증은 위의 지원 언어를 사용합니다. 기존
+            자료는 현재 지원 환경으로 자동 이관되며 소스는 보존됩니다. Python
+            별칭은 Python 3.11로 연결되고 C17·Java 17은 각각 독립된 지원 언어로
+            유지됩니다. 언어가 같아도 실행 환경이 바뀌면 다시 검증하세요. 문제
+            기본 제한은 250~15,000 ms와 4~1,024 MiB이며, 언어별 제한은 문제
+            개요에서 설정합니다.
           </p>
           <p>
             실제 문제 검증의 CPU 시간은 Isolate가 측정합니다. 제작 도구의
