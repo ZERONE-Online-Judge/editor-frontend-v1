@@ -74,7 +74,7 @@ const { default: Guide } = load(
   },
 );
 
-test('judging guide retains the original sections and live status refresh', async () => {
+test('judging guide shares native reference UI and retains Editor tools and live status', async () => {
   const host = document.createElement('div');
   document.body.append(host);
   const root = createRoot(host);
@@ -86,13 +86,19 @@ test('judging guide retains the original sections and live status refresh', asyn
       [...host.querySelectorAll('section[id]')].map((node) => node.id),
       [
         'editor-judge-status',
-        'editor-judge-limits',
+        'judge-languages',
+        'judge-performance',
+        'judge-memory',
+        'judge-verdicts',
         'editor-judge-workflows',
         'editor-judge-results',
       ],
     );
-    assert.equal(host.querySelectorAll('.editor-judge-contents a').length, 4);
-    assert.equal(host.querySelectorAll('tbody tr').length, 6);
+    assert.equal(host.querySelectorAll('.editor-judge-contents a').length, 7);
+    assert.equal(
+      host.querySelectorAll('.judge-language-table tbody tr').length,
+      6,
+    );
     assert.equal(
       host.querySelectorAll('.editor-judge-workflows article').length,
       5,
@@ -120,7 +126,54 @@ test('judging guide retains the original sections and live status refresh', asyn
     assert.match(host.textContent, /14\.2\.0/);
     assert.match(host.textContent, /21\.0\.12\.1/);
     assert.match(host.textContent, /C17·C\+\+20·Java 17/);
-    assert.match(host.textContent, /5,000 ms와 544 MiB/);
+    assert.match(host.textContent, /기본 256 MiB → 544 MiB/);
+    assert.equal(host.querySelectorAll('.judge-time-profile').length, 6);
+    assert.equal(host.querySelectorAll('.judge-time-calculator').length, 1);
+    assert.equal(
+      host.querySelectorAll('[data-zoj-judge-section="hardware"]').length,
+      1,
+    );
+    assert.match(
+      host.querySelector('.judge-hardware-specs').textContent,
+      /EPYC 7452/,
+    );
+    assert.match(
+      host.querySelector('.judge-hardware-specs').textContent,
+      /2\.0GHz/,
+    );
+    assert.match(
+      host.querySelector('.judge-hardware-specs').textContent,
+      /8GiB/,
+    );
+    const profile = host.querySelectorAll('.judge-time-profile')[1];
+    await act(async () => profile.click());
+    assert.equal(profile.getAttribute('aria-pressed'), 'true');
+    const timeLanguage = host.querySelector('#time-language');
+    await act(async () => {
+      timeLanguage.value = 'python311';
+      timeLanguage.dispatchEvent(new window.Event('change', { bubbles: true }));
+    });
+    assert.equal(timeLanguage.value, 'python311');
+    const emptyMemory = host.querySelector('.judge-memory-options button');
+    const previousMemory = host.querySelector(
+      '#judge-memory .judge-speed-reference',
+    ).textContent;
+    await act(async () => emptyMemory.click());
+    assert.equal(emptyMemory.getAttribute('aria-pressed'), 'true');
+    assert.notEqual(
+      host.querySelector('#judge-memory .judge-speed-reference').textContent,
+      previousMemory,
+    );
+    assert.equal(calls.length, 2, 'reference controls must not start grading');
+    for (const link of host.querySelectorAll('.editor-judge-contents a')) {
+      assert.ok(host.querySelector(link.getAttribute('href')));
+    }
+    const ids = [...host.querySelectorAll('[id]')].map((node) => node.id);
+    assert.equal(
+      new Set(ids).size,
+      ids.length,
+      'all anchors must remain unique',
+    );
     assert.equal(host.querySelector('zoj-judge-reference'), null);
   } finally {
     await act(async () => root.unmount());
@@ -128,13 +181,16 @@ test('judging guide retains the original sections and live status refresh', asyn
   }
 });
 
-test('the original guide does not load the replacement shared guide UI', () => {
+test('the guide uses the vendored package without a second UI or live benchmark', () => {
   const index = fs.readFileSync(path.join(project, 'index.html'), 'utf8');
   assert.doesNotMatch(index, /zoj-judge-reference\.js/);
   const page = fs.readFileSync(
     path.join(project, 'src/pages/EditorJudgeGuide.tsx'),
     'utf8',
   );
+  assert.match(page, /@zoj\/judge-guide-ui/);
+  assert.match(page, /@zoj\/judge-guide-ui\/styles\.css/);
+  assert.doesNotMatch(page, /editorJudgeRuntimes|editorJudgeVerdicts/);
   assert.doesNotMatch(
     page,
     /zoj-judge-reference|2,000건|burst-2000|loaded-probe|memoryContention/,

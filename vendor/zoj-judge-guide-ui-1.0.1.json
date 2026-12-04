@@ -1,0 +1,10 @@
+{
+  "name": "@zoj/judge-guide-ui",
+  "version": "1.0.1",
+  "repository": "https://github.com/ZERONE-Online-Judge/core-services-v1",
+  "revision": "2ca8e2fd68cdf0fab3ce3c68c8214ce30356deea",
+  "sourceDirectory": "packages/judge-guide-ui",
+  "artifact": "zoj-judge-guide-ui-1.0.1.tgz",
+  "sha256": "e5e94a2e91c17afd9af458c13972f730d192ff678381999fca488e8cd0d77267",
+  "integrity": "sha512-p38TpwRaFj8/6eXKLP2VltAnnHsAkAycooP3D2pf/pAEtgwyUEtLwl/YHCerDRAVCfGclWFUkxyuYXEdgzgGDg=="
+}

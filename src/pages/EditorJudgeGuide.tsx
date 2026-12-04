@@ -1,13 +1,18 @@
 import { useEffect, useState } from 'react';
+import {
+  JudgeLanguageReference,
+  JudgeTimeReference,
+  JudgeMemoryReference,
+  JudgeVerdictReference,
+} from '@zoj/judge-guide-ui';
+import '@zoj/judge-guide-ui/styles.css';
 import { Link } from 'react-router-dom';
 import EditorSupportPage, {
   EditorSupportArtwork,
 } from '../components/EditorSupportPage';
 import { Icon } from '../components/ui';
 import {
-  editorJudgeRuntimes,
   editorJudgeTroubleshooting,
-  editorJudgeVerdicts,
   editorJudgeWorkflows,
 } from '../data/editorJudgeGuide';
 import { api } from '../lib/api';
@@ -31,9 +36,12 @@ const dateFormat = new Intl.DateTimeFormat('ko-KR', {
 });
 const titles = [
   ['editor-judge-status', '서버 상태'],
-  ['editor-judge-limits', '언어와 실행 제한'],
+  ['judge-languages', '언어와 실행 제한'],
+  ['judge-performance', '실행 시간'],
+  ['judge-memory', '메모리'],
+  ['judge-verdicts', '판정 안내'],
   ['editor-judge-workflows', '작업별 사용법'],
-  ['editor-judge-results', '판정과 실패 원인'],
+  ['editor-judge-results', '작업 실패 원인'],
 ];
 
 function isJudgeStatus(data: JudgeStatus | undefined): data is JudgeStatus {
@@ -144,11 +152,6 @@ function EditorJudgeStatusCard() {
           에디터의 검증과 실행은 ZOJ 공용 채점기를 사용합니다. 서버 수는 에디터
           작업을 받을 수 있도록 설정된 연결 에이전트를 기준으로 집계합니다.
         </p>
-        <p>
-          AMD EPYC 7452 × 2의 채점 CPU를 2.0 GHz로 고정하고 부스트를 끕니다.
-          에이전트 VM 12대는 각각 4 vCPU·8 GiB이며, VM당 제출 1개와 테스트 최대
-          2개를 실행합니다. 작업은 대기열을 거쳐 배정됩니다.
-        </p>
         <div className="editor-judge-status-actions">
           <button
             className="button small"
@@ -215,58 +218,10 @@ export default function EditorJudgeGuide() {
         ))}
       </nav>
 
-      <section
-        id="editor-judge-limits"
-        className="editor-judge-section"
-        aria-labelledby="editor-judge-limits-title"
-      >
-        <div className="editor-judge-section-heading">
-          <h2 id="editor-judge-limits-title">지원 언어와 실행 제한</h2>
-          <p>
-            실제 문제 검증에 사용하는 6개 언어와 기본 자동 보정입니다. 제작
-            도구에서는 C17·C++20·Java 17도 사용할 수 있습니다.
-          </p>
-        </div>
-        <div className="editor-judge-runtime">
-          <table aria-label="에디터 지원 언어와 제한 보정">
-            <thead>
-              <tr>
-                <th scope="col">언어</th>
-                <th scope="col">실행 환경</th>
-                <th scope="col">시간 제한</th>
-                <th scope="col">메모리 제한</th>
-              </tr>
-            </thead>
-            <tbody>
-              {editorJudgeRuntimes.map((runtime) => (
-                <tr key={runtime.key}>
-                  <th scope="row">{runtime.label}</th>
-                  <td>
-                    {runtime.toolchain}
-                    {'sourceHint' in runtime && runtime.sourceHint && (
-                      <small>{runtime.sourceHint}</small>
-                    )}
-                  </td>
-                  <td data-limit="시간 제한">{runtime.timeRule}</td>
-                  <td data-limit="메모리 제한">{runtime.memoryRule}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-          <div className="editor-judge-runtime-note">
-            <strong>문제의 실행 제한을 바꾸려면</strong>
-            <p>
-              문제 기본값은 250~15,000 ms와 4~1,024 MiB입니다. 실제 검증은 최소
-              100 ms·16 MiB를 적용합니다. 언어별로 기본값이나 직접 입력한 제한을
-              적용하려면 자동 보정을 해제하세요.
-            </p>
-            <p>
-              문제의 기본 제한이 1,000 ms와 256 MiB이면 Python 3.11은 자동
-              보정으로 5,000 ms와 544 MiB를 사용합니다.
-            </p>
-          </div>
-        </div>
-      </section>
+      <JudgeLanguageReference />
+      <JudgeTimeReference />
+      <JudgeMemoryReference />
+      <JudgeVerdictReference />
 
       <section
         id="editor-judge-workflows"
@@ -275,6 +230,17 @@ export default function EditorJudgeGuide() {
       >
         <div className="editor-judge-section-heading">
           <h2 id="editor-judge-workflows-title">작업별 채점기 사용법</h2>
+          <p>
+            제작 도구의 생성기·Validator·Checker·기준 풀이에서는 C17·C++20·Java
+            17도 사용할 수 있습니다. 위의 실제 문제 검증용 제출 언어와
+            구분하세요. 문제 기본 제한은 250~15,000 ms와 4~1,024 MiB이며, 언어별
+            제한은 문제 개요에서 설정합니다.
+          </p>
+          <p>
+            실제 문제 검증의 CPU 시간은 Isolate가 측정합니다. 제작 도구의
+            CPU·경과 시간과 컴파일·준비·대기를 포함하는 작업 경과 시간은 각각
+            구분해 확인하세요.
+          </p>
         </div>
         <div className="editor-judge-workflows">
           {editorJudgeWorkflows.map((workflow) => (
@@ -304,37 +270,22 @@ export default function EditorJudgeGuide() {
         aria-labelledby="editor-judge-results-title"
       >
         <div className="editor-judge-section-heading">
-          <h2 id="editor-judge-results-title">판정과 실패 원인</h2>
+          <h2 id="editor-judge-results-title">에디터 작업이 실패했을 때</h2>
           <p>
             작업 내역과 테스트별 결과에서 검증 실패의 원인을 찾을 수 있습니다.
           </p>
         </div>
-        <div className="editor-judge-results">
-          <div className="editor-judge-verdicts">
-            <h3>자주 보는 판정</h3>
-            <dl>
-              {editorJudgeVerdicts.map((verdict) => (
-                <div key={verdict.code}>
-                  <dt>
-                    <code>{verdict.code}</code> {verdict.label}
-                  </dt>
-                  <dd>{verdict.meaning}</dd>
-                </div>
-              ))}
-            </dl>
-          </div>
-          <div className="editor-judge-failures">
-            <h3>어디부터 확인할까요?</h3>
-            {editorJudgeTroubleshooting.map((item) => (
-              <details key={item.title}>
-                <summary>{item.title}</summary>
-                <p>{item.description}</p>
-              </details>
-            ))}
-            <Link className="editor-judge-link" to="/help/contact">
-              에디터 문의 <Icon name="arrow" size={15} />
-            </Link>
-          </div>
+        <div className="editor-judge-failures">
+          <h3>어디부터 확인할까요?</h3>
+          {editorJudgeTroubleshooting.map((item) => (
+            <details key={item.title}>
+              <summary>{item.title}</summary>
+              <p>{item.description}</p>
+            </details>
+          ))}
+          <Link className="editor-judge-link" to="/help/contact">
+            에디터 문의 <Icon name="arrow" size={15} />
+          </Link>
         </div>
       </section>
     </EditorSupportPage>

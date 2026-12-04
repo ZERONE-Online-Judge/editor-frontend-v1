@@ -1,12 +1,3 @@
-type JudgeRuntime = {
-  key: string;
-  label: string;
-  toolchain: string;
-  timeRule: string;
-  memoryRule: string;
-  sourceHint?: string;
-};
-
 type JudgeWorkflow = {
   id: string;
   title: string;
@@ -14,56 +5,6 @@ type JudgeWorkflow = {
   steps?: readonly string[];
   guideAnchor?: string;
 };
-
-// Runtime standards and automatic limits match the Editor and Core agent policy.
-export const editorJudgeRuntimes: readonly JudgeRuntime[] = [
-  {
-    key: 'cpp17',
-    label: 'C++17',
-    toolchain: 'GNU g++ 14.2.0 · -std=c++17 · -O2',
-    timeRule: '문제 기본 시간',
-    memoryRule: '문제 기본 메모리',
-    sourceHint: '표준 헤더는 <string>처럼 정확한 대소문자로 작성하세요.',
-  },
-  {
-    key: 'c99',
-    label: 'C99',
-    toolchain: 'GNU gcc 14.2.0 · -std=c99 · -O2',
-    timeRule: '문제 기본 시간',
-    memoryRule: '문제 기본 메모리',
-  },
-  {
-    key: 'python311',
-    label: 'Python 3.11',
-    toolchain: 'CPython 3.11.17',
-    timeRule: '기본 × 3 + 2,000 ms',
-    memoryRule: '기본 × 2 + 32 MiB',
-  },
-  {
-    key: 'pypy3',
-    label: 'PyPy 3.11',
-    toolchain: 'PyPy 8.0.1 · Python 3.11.17 호환',
-    timeRule: '기본 × 3 + 2,000 ms',
-    memoryRule: '기본 × 2 + 128 MiB',
-  },
-  {
-    key: 'java8',
-    label: 'Java 8',
-    toolchain: 'javac --release 8 · Temurin 21.0.12.1',
-    timeRule: '기본 × 2 + 1,000 ms',
-    memoryRule: '기본 × 2 + 16 MiB',
-    sourceHint:
-      'Main 클래스에 public static void main(String[] args)를 작성하세요.',
-  },
-  {
-    key: 'kotlin',
-    label: 'Kotlin',
-    toolchain: 'Kotlin/JVM 1.9.24',
-    timeRule: '기본 × 2 + 1,000 ms',
-    memoryRule: '기본 × 2 + 16 MiB',
-    sourceHint: '최상위에 fun main()을 작성하세요.',
-  },
-];
 
 export const editorJudgeWorkflows: readonly JudgeWorkflow[] = [
   {
@@ -126,52 +67,6 @@ export const editorJudgeWorkflows: readonly JudgeWorkflow[] = [
     guideAnchor: '/help?section=publish&article=packages',
   },
 ];
-
-export const editorJudgeVerdicts = [
-  {
-    code: 'AC',
-    label: '정답',
-    meaning: '출력이 Checker의 정답 기준을 통과했습니다.',
-  },
-  {
-    code: 'WA',
-    label: '오답',
-    meaning: '실제 출력이 정답 기준을 통과하지 못했습니다.',
-  },
-  {
-    code: 'TLE',
-    label: '시간 초과',
-    meaning: '풀이 실행 중 적용된 시간 제한을 넘었습니다.',
-  },
-  {
-    code: 'MLE',
-    label: '메모리 초과',
-    meaning: '풀이 실행 중 적용된 메모리 제한을 넘었습니다.',
-  },
-  {
-    code: 'RE',
-    label: '런타임 오류',
-    meaning: '풀이가 실행 중 오류로 종료되었습니다.',
-  },
-  {
-    code: 'OLE',
-    label: '출력 초과',
-    meaning:
-      '적용된 출력 제한을 초과했습니다. 실제 문제 검증의 표준출력과 표준오류 상한은 각각 128 MiB입니다.',
-  },
-  {
-    code: 'CE',
-    label: '컴파일 오류',
-    meaning:
-      '코드를 실행할 형태로 준비하지 못했습니다. 컴파일 로그에서 원인을 확인하세요.',
-  },
-  {
-    code: 'JUDGE_ERROR',
-    label: '채점 오류',
-    meaning:
-      '채점 작업이 정상적으로 판정을 반환하지 못했습니다. 실행 기록을 확인하세요.',
-  },
-] as const;
 
 export const editorJudgeTroubleshooting = [
   {
