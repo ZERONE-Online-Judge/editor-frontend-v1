@@ -20,7 +20,7 @@ export const editorJudgeRuntimes: readonly JudgeRuntime[] = [
   {
     key: 'cpp17',
     label: 'C++17',
-    toolchain: 'GNU g++ · -std=c++17 · -O2',
+    toolchain: 'GNU g++ 14.2.0 · -std=c++17 · -O2',
     timeRule: '문제 기본 시간',
     memoryRule: '문제 기본 메모리',
     sourceHint: '표준 헤더는 <string>처럼 정확한 대소문자로 작성하세요.',
@@ -28,7 +28,7 @@ export const editorJudgeRuntimes: readonly JudgeRuntime[] = [
   {
     key: 'c99',
     label: 'C99',
-    toolchain: 'GNU gcc · -std=c99 · -O2',
+    toolchain: 'GNU gcc 14.2.0 · -std=c99 · -O2',
     timeRule: '문제 기본 시간',
     memoryRule: '문제 기본 메모리',
   },
@@ -49,7 +49,7 @@ export const editorJudgeRuntimes: readonly JudgeRuntime[] = [
   {
     key: 'java8',
     label: 'Java 8',
-    toolchain: 'javac --release 8 · Temurin 21',
+    toolchain: 'javac --release 8 · Temurin 21.0.12.1',
     timeRule: '기본 × 2 + 1,000 ms',
     memoryRule: '기본 × 2 + 16 MiB',
     sourceHint:
@@ -106,7 +106,7 @@ export const editorJudgeWorkflows: readonly JudgeWorkflow[] = [
     id: 'results',
     title: '실행 결과와 자원 사용량 확인',
     description:
-      '작업 기록에서 실행한 리비전, 테스트별 판정, CPU 시간과 메모리를 확인합니다.',
+      '작업 기록에서 실행한 리비전, 테스트별 판정, CPU 시간과 메모리를 확인합니다. 실제 문제 검증의 시간은 Isolate CPU 시간이며, 제작 도구의 CPU·경과 시간과 구분합니다.',
     steps: [
       '테스트 번호를 눌러 입력, 기대 출력, 실제 출력과 판정 메시지를 비교합니다.',
       '실패한 작업은 컴파일 로그와 에이전트 실행 기록에서 중단 지점을 확인합니다.',
@@ -156,7 +156,8 @@ export const editorJudgeVerdicts = [
   {
     code: 'OLE',
     label: '출력 초과',
-    meaning: '풀이가 허용 출력을 초과했습니다.',
+    meaning:
+      '적용된 출력 제한을 초과했습니다. 실제 문제 검증의 표준출력과 표준오류 상한은 각각 128 MiB입니다.',
   },
   {
     code: 'CE',
