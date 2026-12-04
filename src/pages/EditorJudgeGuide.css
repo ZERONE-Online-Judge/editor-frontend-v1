@@ -345,3 +345,5 @@
     font-size: 12px;
   }
 }
+
+.editor-judge-results--help { grid-template-columns: minmax(0, 1fr); }

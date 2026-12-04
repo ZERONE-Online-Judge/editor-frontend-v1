@@ -1,13 +1,11 @@
-import { useEffect, useState } from 'react';
+import { createElement, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import EditorSupportPage, {
   EditorSupportArtwork,
 } from '../components/EditorSupportPage';
 import { Icon } from '../components/ui';
 import {
-  editorJudgeRuntimes,
   editorJudgeTroubleshooting,
-  editorJudgeVerdicts,
   editorJudgeWorkflows,
 } from '../data/editorJudgeGuide';
 import { api } from '../lib/api';
@@ -29,13 +27,6 @@ const dateFormat = new Intl.DateTimeFormat('ko-KR', {
   dateStyle: 'medium',
   timeStyle: 'medium',
 });
-const titles = [
-  ['editor-judge-status', '서버 상태'],
-  ['editor-judge-limits', '언어와 실행 제한'],
-  ['editor-judge-workflows', '작업별 사용법'],
-  ['editor-judge-results', '판정과 실패 원인'],
-];
-
 function isJudgeStatus(data: JudgeStatus | undefined): data is JudgeStatus {
   return (
     data != null &&
@@ -205,61 +196,14 @@ export default function EditorJudgeGuide() {
       }
     >
       <EditorJudgeStatusCard />
-      <nav className="editor-judge-contents" aria-label="채점 안내 목차">
-        {titles.map(([id, label]) => (
-          <a key={id} href={`#${id}`}>
-            {label}
-          </a>
-        ))}
-      </nav>
-
-      <section
-        id="editor-judge-limits"
-        className="editor-judge-section"
-        aria-labelledby="editor-judge-limits-title"
-      >
-        <div className="editor-judge-section-heading">
-          <h2 id="editor-judge-limits-title">지원 언어와 실행 제한</h2>
-          <p>ZOJ 채점 환경에서 실행하는 풀이의 언어와 기본 자동 보정입니다.</p>
-        </div>
-        <div className="editor-judge-runtime">
-          <table aria-label="에디터 지원 언어와 제한 보정">
-            <thead>
-              <tr>
-                <th scope="col">언어</th>
-                <th scope="col">실행 환경</th>
-                <th scope="col">시간 제한</th>
-                <th scope="col">메모리 제한</th>
-              </tr>
-            </thead>
-            <tbody>
-              {editorJudgeRuntimes.map((runtime) => (
-                <tr key={runtime.key}>
-                  <th scope="row">{runtime.label}</th>
-                  <td>
-                    {runtime.toolchain}
-                    {'sourceHint' in runtime && runtime.sourceHint && (
-                      <small>{runtime.sourceHint}</small>
-                    )}
-                  </td>
-                  <td data-limit="시간 제한">{runtime.timeRule}</td>
-                  <td data-limit="메모리 제한">{runtime.memoryRule}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-          <div className="editor-judge-runtime-note">
-            <strong>문제의 실행 제한을 바꾸려면</strong>
-            <p>
-              기본 시간은 ms, 메모리는 MiB로 설정합니다. 언어별로 기본값이나
-              직접 입력한 제한을 적용하려면 자동 보정을 해제하세요.
-            </p>
-            <p>
-              문제의 기본 제한이 1,000 ms와 256 MiB이면 Python 3.11은 자동
-              보정으로 5,000 ms와 544 MiB를 사용합니다.
-            </p>
-          </div>
-        </div>
+      <section id="editor-judge-limits" className="editor-judge-section">
+        {createElement('zoj-judge-reference', { product: 'editor' })}
+        <p className="editor-judge-runtime-note">
+          위 실측과 최종 판정 표는 공용 native 제출 채점(Isolate) 기준입니다. 에디터 제작 검증의 별도 실행 경로는 자체 런처의 CPU 시간과 경과 시간을 수집하며, 값이 없으면 경과 시간을 CPU 시간으로 대신하지 않습니다. 패키지·Checker 실행의 단계별 원시 판정에서 PE는 출력 형식 거부를 뜻하고, 공용 제출 채점의 Checker 거부는 WA로 정리합니다.
+        </p>
+        <p className="editor-judge-runtime-note">
+          제작 파일에서 선택하는 C++20·C17·Java 17 등 도구용 언어와 공용 제출 채점의 지원 언어는 구분합니다. 내보낼 때는 대상 서비스에서 사용하는 언어와 패키지 호환 설정을 확인하세요.
+        </p>
       </section>
 
       <section
@@ -303,20 +247,7 @@ export default function EditorJudgeGuide() {
             작업 내역과 테스트별 결과에서 검증 실패의 원인을 찾을 수 있습니다.
           </p>
         </div>
-        <div className="editor-judge-results">
-          <div className="editor-judge-verdicts">
-            <h3>자주 보는 판정</h3>
-            <dl>
-              {editorJudgeVerdicts.map((verdict) => (
-                <div key={verdict.code}>
-                  <dt>
-                    <code>{verdict.code}</code> {verdict.label}
-                  </dt>
-                  <dd>{verdict.meaning}</dd>
-                </div>
-              ))}
-            </dl>
-          </div>
+        <div className="editor-judge-results editor-judge-results--help">
           <div className="editor-judge-failures">
             <h3>어디부터 확인할까요?</h3>
             {editorJudgeTroubleshooting.map((item) => (
