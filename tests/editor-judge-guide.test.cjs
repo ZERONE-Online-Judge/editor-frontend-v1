@@ -145,6 +145,7 @@ test('judging guide shares native reference UI and retains Editor tools and live
       host.querySelector('.judge-hardware-specs').textContent,
       /8GiB/,
     );
+    assert.match(host.querySelector('.judge-hardware-specs').textContent, /14GiB/);
     const profile = host.querySelectorAll('.judge-time-profile')[1];
     await act(async () => profile.click());
     assert.equal(profile.getAttribute('aria-pressed'), 'true');
