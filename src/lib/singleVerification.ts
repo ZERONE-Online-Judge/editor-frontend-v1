@@ -1,13 +1,11 @@
-export const singleVerificationLanguages = [
-  'c99',
-  'cpp17',
-  'python3',
-  'pypy3',
-  'java8',
-  'kotlin',
-] as const;
-export type SingleVerificationLanguage =
-  (typeof singleVerificationLanguages)[number];
+import {
+  ACTIVE_LANGUAGES,
+  ACTIVE_LANGUAGE_IDS,
+  inferSourceLanguage,
+  type ActiveLanguage,
+} from '../shared/judgeCatalog.ts';
+export const singleVerificationLanguages = ACTIVE_LANGUAGE_IDS;
+export type SingleVerificationLanguage = ActiveLanguage;
 export const singleVerificationTags = [
   'OK',
   'RJ',
@@ -19,17 +17,12 @@ export const singleVerificationTags = [
   'RE',
 ] as const;
 export type SingleVerificationTag = (typeof singleVerificationTags)[number];
-const extensions: Record<SingleVerificationLanguage, string> = {
-  c99: '.c',
-  cpp17: '.cpp',
-  python3: '.py',
-  pypy3: '.py',
-  java8: '.java',
-  kotlin: '.kt',
-};
+const extensions = Object.fromEntries(
+  ACTIVE_LANGUAGES.map((profile) => [profile.id, profile.sourceExtension]),
+) as Record<SingleVerificationLanguage, string>;
 
 export const singleVerificationFileAccept = [
-  ...new Set([...Object.values(extensions), '.cc', '.cxx']),
+  ...new Set([...Object.values(extensions), '.cpp', '.cc', '.cxx', '.c++']),
 ].join(',');
 
 export async function readSingleVerificationFile(
@@ -37,21 +30,11 @@ export async function readSingleVerificationFile(
   preferredLanguage: SingleVerificationLanguage,
 ) {
   const dot = file.name.lastIndexOf('.');
-  const suffix = dot < 0 ? '' : file.name.slice(dot).toLowerCase();
-  const extension = suffix === '.cc' || suffix === '.cxx' ? '.cpp' : suffix;
-  const language =
-    extension === extensions[preferredLanguage]
-      ? preferredLanguage
-      : singleVerificationLanguages.find(
-          (key) => extensions[key] === extension,
-        );
-  if (!language)
-    throw new Error(
-      'Java, Kotlin, Python/PyPy, C, C++ 소스 파일을 선택하세요.',
-    );
+  const language = inferSourceLanguage(file.name, preferredLanguage);
+  if (!language) throw new Error('지원되는 언어의 소스 파일을 선택하세요.');
 
   const base = file.name.slice(0, dot).trim();
-  filenameWithExtension(base, extension);
+  filenameWithExtension(base, extensions[language]);
   if (file.size > 1024 * 1024)
     throw new Error('단일 검증 코드는 파일당 1MiB까지 불러올 수 있습니다.');
   const bytes = await file.arrayBuffer();
@@ -72,7 +55,9 @@ export function singleVerificationFilename(
 ) {
   if (!extensions[language])
     throw new Error('ZOJ 채점기에서 지원하는 언어를 선택하세요.');
-  const stem = base.trim().replace(/\.(?:c|cc|cpp|cxx|py|java|kt)$/i, '');
+  const stem = base
+    .trim()
+    .replace(/\.(?:c|cc|cpp|cxx|c\+\+|py|java|kt|js|ts|cs|go|rs)$/i, '');
   return filenameWithExtension(stem, extensions[language]);
 }
 

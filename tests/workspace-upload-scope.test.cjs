@@ -46,6 +46,7 @@ function source(relative) {
   loaded.paths = Module._nodeModulePaths(path.dirname(file));
   const native = loaded.require.bind(loaded);
   loaded.require = (id) => {
+    if (id.endsWith('/judgeCatalog.ts')) return require('../src/shared/judgeCatalog.ts');
     if (id.endsWith('.css')) return {};
     if (id === 'react-router-dom')
       return { ...Router, useBlocker: () => ({ state: 'unblocked' }) };

@@ -43,14 +43,14 @@ export default function LanguageLimits({
             ZOJ로 문제를 가져갈 때도 유지됩니다.
           </p>
           <p>
-            보정 언어의 시간을 수정하려면 ‘자동 보정 끄기’를 체크하세요. 시간
-            칸을 비우면 문제 기본 시간을 사용합니다. 체크를 해제하면 직접 지정한
-            시간을 지우고 자동 보정 시간을 사용합니다.
+            시간 자동 보정이 있는 언어의 시간을 수정하려면 ‘자동 보정 끄기’를
+            체크하세요. 시간 칸을 비우면 문제 기본 시간을 사용합니다. 체크를
+            해제하면 직접 지정한 시간을 지우고 자동 보정 시간을 사용합니다.
           </p>
         </div>
       </div>
       <fieldset disabled={disabled || !onChange}>
-        {limitLanguages.map(({ key, label, corrected }) => {
+        {limitLanguages.map(({ key, label, corrected, timeCorrected }) => {
           const limits = values[key] ?? {};
           const effective = effectiveLimits(doc, key);
           return (
@@ -66,7 +66,7 @@ export default function LanguageLimits({
                       onChange={(e) =>
                         update(key, {
                           disable_auto_adjustment: e.target.checked,
-                          ...(!e.target.checked
+                          ...(!e.target.checked && timeCorrected
                             ? { time_limit_ms: undefined }
                             : {}),
                         })
@@ -84,7 +84,7 @@ export default function LanguageLimits({
                   min={100}
                   max={10000}
                   step={1}
-                  disabled={corrected && !limits.disable_auto_adjustment}
+                  disabled={timeCorrected && !limits.disable_auto_adjustment}
                   value={limits.time_limit_ms ?? ''}
                   placeholder={String(effective.time_limit_ms)}
                   onChange={(e) =>
@@ -99,7 +99,7 @@ export default function LanguageLimits({
                 <small>
                   {limits.time_limit_ms !== undefined
                     ? '직접 지정'
-                    : corrected && !limits.disable_auto_adjustment
+                    : timeCorrected && !limits.disable_auto_adjustment
                       ? '자동 보정'
                       : '기본 제한'}{' '}
                   · {effective.time_limit_ms.toLocaleString()}ms
@@ -127,7 +127,7 @@ export default function LanguageLimits({
                 <small>
                   {limits.memory_limit_mb !== undefined
                     ? '직접 지정'
-                    : corrected && !limits.disable_auto_adjustment
+                    : timeCorrected && !limits.disable_auto_adjustment
                       ? '자동 보정'
                       : '기본 제한'}{' '}
                   · {effective.memory_limit_mb.toLocaleString()}MiB

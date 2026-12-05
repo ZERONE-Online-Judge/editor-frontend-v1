@@ -1,3 +1,4 @@
+import { ACTIVE_LANGUAGES } from '../../shared/judgeCatalog.ts';
 import { languages } from '../../lib/api';
 import type { ResourcePolicy, Language } from '../../lib/types';
 
@@ -21,7 +22,9 @@ export default function ResourceOptions({
             change(
               e.target.checked
                 ? {
-                    languages: ['cpp17', 'cpp20'],
+                    languages: ACTIVE_LANGUAGES.filter(
+                      (profile) => profile.monacoLanguage === 'cpp',
+                    ).map((profile) => profile.id),
                     targets: ['SOLUTION'],
                     stages: ['COMPILE'],
                   }

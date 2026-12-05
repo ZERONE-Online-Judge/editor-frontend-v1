@@ -38,6 +38,8 @@ function source(relative) {
   loaded.paths = Module._nodeModulePaths(path.dirname(file));
   const native = loaded.require.bind(loaded);
   loaded.require = (id) => {
+    if (id.endsWith('/judgeCatalog.ts'))
+      return require('../src/shared/judgeCatalog.ts');
     if (id.endsWith('.css')) return {};
     if (id.endsWith('/RecentExecutions'))
       return { __esModule: true, default: () => null };
@@ -995,9 +997,9 @@ test('Language time controls require manual mode, apply base time when blank, an
   }
   const { host, close } = await mount(Form);
   const input = (label) => host.querySelector(`[aria-label="${label}"]`);
-  const time = input('PyPy 3.11 시간 제한 (ms)');
-  const memory = input('PyPy 3.11 메모리 제한 (MiB)');
-  const manual = input('PyPy 3.11 자동 보정 끄기');
+  const time = input('PyPy 3 시간 제한 (ms)');
+  const memory = input('PyPy 3 메모리 제한 (MiB)');
+  const manual = input('PyPy 3 자동 보정 끄기');
   async function enter(element, value) {
     await act(async () => {
       Object.getOwnPropertyDescriptor(
@@ -1008,7 +1010,7 @@ test('Language time controls require manual mode, apply base time when blank, an
     });
   }
   try {
-    assert.equal(host.querySelectorAll('input[type=checkbox]').length, 4);
+    assert.equal(host.querySelectorAll('input[type=checkbox]').length, 15);
     assert.equal(changes, 0, 'loading legacy overrides must not rewrite them');
     assert.deepEqual(saved, original);
     assert.equal(manual.checked, false);
@@ -1023,7 +1025,7 @@ test('Language time controls require manual mode, apply base time when blank, an
       time_limit_ms: 700,
       memory_limit_mb: 384,
     });
-    for (const label of ['Python 3.11', 'Java 8', 'Kotlin'])
+    for (const label of ['CPython 3.11', 'Java 8 (OpenJDK)', 'Kotlin/JVM'])
       assert.equal(input(`${label} 시간 제한 (ms)`).disabled, true);
     for (const label of ['C++17', 'C99'])
       assert.equal(input(`${label} 시간 제한 (ms)`).disabled, false);
@@ -1391,4 +1393,44 @@ test('workspace exposes the saved order, applies moves without renumbering, and 
   assert.equal(rows.length, 1);
   assert.match(rows[0].label, /테스트 실행 순서/);
   await view.close();
+});
+
+test('memory-only Rust correction keeps an explicit time while its memory auto mode changes', async () => {
+  const Card = source('components/LanguageResourceLimits.tsx').default;
+  const { effectiveLimits } = source('lib/languageLimits.ts');
+  let saved;
+  function Form() {
+    const [doc, setDoc] = React.useState({
+      info: { time_limit_ms: 1000, memory_limit_mb: 128 },
+      language_resource_limits: { rust2024: { time_limit_ms: 750 } },
+    });
+    saved = doc;
+    return React.createElement(Card, {
+      document: doc,
+      onChange: (limits) =>
+        setDoc({ ...doc, language_resource_limits: limits }),
+    });
+  }
+  const { host, close } = await mount(Form);
+  try {
+    const time = host.querySelector('[aria-label="Rust 2024 시간 제한 (ms)"]');
+    const manual = host.querySelector(
+      '[aria-label="Rust 2024 자동 보정 끄기"]',
+    );
+    assert.equal(time.disabled, false);
+    assert.equal(time.value, '750');
+    await act(async () => manual.click());
+    assert.deepEqual(effectiveLimits(saved, 'rust2024'), {
+      time_limit_ms: 750,
+      memory_limit_mb: 128,
+    });
+    await act(async () => manual.click());
+    assert.equal(time.value, '750');
+    assert.deepEqual(effectiveLimits(saved, 'rust2024'), {
+      time_limit_ms: 750,
+      memory_limit_mb: 144,
+    });
+  } finally {
+    await close();
+  }
 });

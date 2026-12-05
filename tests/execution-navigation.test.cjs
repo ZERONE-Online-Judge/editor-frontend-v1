@@ -60,6 +60,8 @@ function source(relative) {
   loaded.paths = Module._nodeModulePaths(path.dirname(file));
   const native = loaded.require.bind(loaded);
   loaded.require = (id) => {
+    if (id.endsWith('/judgeCatalog.ts'))
+      return require('../src/shared/judgeCatalog.ts');
     if (id.endsWith('.css')) return {};
     if (id === 'react-router-dom')
       return { ...Router, useBlocker: () => ({ state: 'unblocked' }) };
@@ -3824,11 +3826,11 @@ test('Checker compatibility links open the actual source settings without changi
   assert.equal(language.value, 'cpp20');
   assert.match(
     language.querySelector('option[value="cpp17"]').textContent,
-    /ZOJ 채점기/,
+    /C\+\+17/,
   );
   assert.match(
-    language.querySelector('option[value="python3"]').textContent,
-    /Python 3.11 · ZOJ 채점기/,
+    language.querySelector('option[value="python311"]').textContent,
+    /CPython 3.11/,
   );
   assert.equal(requests.length, 1);
   assert.equal(state.document.files[name].language, 'cpp20');

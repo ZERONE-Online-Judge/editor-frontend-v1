@@ -33,15 +33,7 @@ export type Statement = {
   show_in_review: boolean;
 };
 export type Language =
-  | 'cpp17'
-  | 'cpp20'
-  | 'c17'
-  | 'c99'
-  | 'python3'
-  | 'pypy3'
-  | 'kotlin'
-  | 'java17'
-  | 'java8'
+  | import('../shared/judgeCatalog.ts').ActiveLanguage
   | 'text';
 export type SourceFile = {
   resource_policy?: ResourcePolicy | null;
@@ -62,7 +54,17 @@ export type ResourcePolicy = {
 };
 export type SourceRole = 'validator' | 'checker' | 'generator' | 'interactor';
 export type SolutionTag =
-  'MA' | 'OK' | 'RJ' | 'TL' | 'TO' | 'TM' | 'WA' | 'PE' | 'ML' | 'NR' | 'RE';
+  | 'MA'
+  | 'OK'
+  | 'RJ'
+  | 'TL'
+  | 'TO'
+  | 'TM'
+  | 'WA'
+  | 'PE'
+  | 'ML'
+  | 'NR'
+  | 'RE';
 export type Solution = SourceFile & {
   tag: SolutionTag;
   extra_tags: Record<string, string>;
@@ -113,7 +115,7 @@ export type LanguageResourceLimit = {
 };
 export type LanguageResourceLimits = Partial<
   Record<
-    'cpp17' | 'python3' | 'java8' | 'c99' | 'pypy3' | 'kotlin',
+    import('../shared/judgeCatalog.ts').ActiveLanguage,
     LanguageResourceLimit
   >
 >;

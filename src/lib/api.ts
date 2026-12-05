@@ -1,3 +1,8 @@
+import {
+  ACTIVE_LANGUAGES,
+  inferSourceLanguage,
+} from '../shared/judgeCatalog.ts';
+import type { Language } from './types';
 import { responsePreview } from './largeText';
 import type { SourceFile } from './types';
 export class ApiError extends Error {
@@ -92,18 +97,11 @@ export async function blobPreview(
   return responsePreview(response, limit, clipLines);
 }
 
-export const languages = {
-  cpp17: 'C++17 · ZOJ 채점기',
-  cpp20: 'C++20',
-  c17: 'C17',
-  c99: 'C99 · ZOJ 채점기',
-  python3: 'Python 3.11 · ZOJ 채점기',
-  pypy3: 'PyPy 3.11 · ZOJ 채점기',
-  kotlin: 'Kotlin 1.9.24 · ZOJ 채점기',
-  java17: 'Java 17',
-  java8: 'Java 8 · ZOJ 채점기',
-  text: '텍스트',
-};
+export const languages = Object.fromEntries([
+  ...ACTIVE_LANGUAGES.map((profile) => [profile.id, profile.label]),
+  ['text', '텍스트'],
+]) as Record<Language, string>;
+
 export const tags = {
   MA: 'Main · 기준 정답',
   OK: '정답',
@@ -149,14 +147,5 @@ export function bytes(value: number) {
       : `${value} B`;
 }
 export function inferLanguage(name: string): SourceFile['language'] {
-  if (name.endsWith('.kt')) return 'kotlin';
-  return name.endsWith('.py')
-    ? 'python3'
-    : name.endsWith('.java')
-      ? 'java17'
-      : name.endsWith('.c')
-        ? 'c17'
-        : /\.(cpp|cc|cxx)$/.test(name)
-          ? 'cpp17'
-          : 'text';
+  return inferSourceLanguage(name) ?? 'text';
 }

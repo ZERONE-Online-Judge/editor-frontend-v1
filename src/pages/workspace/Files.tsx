@@ -1,3 +1,4 @@
+import { languageProfile } from '../../shared/judgeCatalog.ts';
 import Pagination from '../../components/Pagination';
 import { usePagination } from '../../lib/pagination';
 import Select from '../../components/Select';
@@ -929,15 +930,7 @@ export function FileEditor({
         )}
         {!solutions &&
           (asset?.compile_with_solution ||
-            [
-              'cpp17',
-              'cpp20',
-              'c17',
-              'c99',
-              'java17',
-              'java8',
-              'kotlin',
-            ].includes(language) ||
+            Boolean(languageProfile(language)?.supportsMultiSource) ||
             (kind === 'resource' && /\.(a|o)$/i.test(name))) && (
             <label className="checkbox">
               <input
@@ -948,7 +941,7 @@ export function FileEditor({
               풀이와 함께 컴파일 (grader)
             </label>
           )}
-        {(language === 'java17' || language === 'java8') && (
+        {languageProfile(language)?.monacoLanguage === 'java' && (
           <label>
             Java 진입 클래스
             <input
@@ -956,11 +949,9 @@ export function FileEditor({
               onChange={(e) => setEntryClass(e.target.value)}
               placeholder="자동 감지 · 필요하면 package.Main"
             />
-            {language === 'java8' && (
-              <small>
-                ZOJ 채점기에서는 package 없이 public class Main을 사용합니다.
-              </small>
-            )}
+            <small>
+              ZOJ 제출 채점에서는 package 없이 public class Main을 사용합니다.
+            </small>
           </label>
         )}
       </fieldset>
