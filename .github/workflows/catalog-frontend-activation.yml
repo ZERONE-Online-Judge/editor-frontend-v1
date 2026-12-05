@@ -1,0 +1,90 @@
+name: Reviewed Editor frontend activation (ops only)
+on:
+  push:
+    branches: [ops/catalog-activate-frontend-20261205]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  activate:
+    if: github.ref == 'refs/heads/ops/catalog-activate-frontend-20261205'
+    runs-on: [self-hosted, zoj-editor, editor-frontend]
+    environment: production
+    timeout-minutes: 90
+    concurrency:
+      group: editor-frontend-production
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          path: ops
+      - name: Verify exact frontend Main and the tested feature tree
+        id: guard
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          umask 077
+          ops_dir="$RUNNER_TEMP/zoj-editor-frontend-activation-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          mkdir -m 700 -- "$ops_dir"
+          python3 ops/deploy/ops/catalog_activation.py --component frontend \
+            --plan ops/deploy/ops/catalog-frontend-activation-plan.json \
+            --output "$ops_dir/guard.json"
+      - name: Reconcile only the exact503 route recovery marker
+        shell: bash
+        run: |
+          ops_dir="$RUNNER_TEMP/zoj-editor-frontend-activation-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          python3 ops/deploy/ops/catalog_acceptance.py --reconcile-route-hold \
+            --frontend-sha c33b14a99ad68f6bf60d9610b02a0339ffdbde59 \
+            --output "$ops_dir/route-reconcile.json"
+      - name: Deploy the tested frontend without restarting workers
+        env:
+          EDITOR_DEPLOY_PUBLIC_ORIGIN: http://10.10.10.118:8090
+        shell: bash
+        run: |
+          repository=/srv/editor-source/editor_frontend_v1
+          git -C "$repository" fetch origin main
+          test "$(git -C "$repository" rev-parse origin/main)" = '${{ steps.guard.outputs.target_main_sha }}'
+          test "$(git -C "$repository" rev-parse '${{ steps.guard.outputs.target_main_sha }}^{tree}')" = '${{ steps.guard.outputs.expected_tree }}'
+          git -C "$repository" show '${{ steps.guard.outputs.target_main_sha }}':deploy/deploy-main.sh > "$RUNNER_TEMP/editor-frontend-deploy.sh"
+          bash "$RUNNER_TEMP/editor-frontend-deploy.sh" '${{ steps.guard.outputs.target_main_sha }}'
+      - name: Verify immutable history and current release read-only
+        shell: bash
+        run: |
+          ops_dir="$RUNNER_TEMP/zoj-editor-frontend-activation-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          python3 ops/deploy/ops/catalog_acceptance.py --frontend-sha '${{ steps.guard.outputs.target_main_sha }}' \
+            --output "$ops_dir/acceptance.json"
+      - name: Encrypt the owned activation receipt
+        if: always()
+        shell: bash
+        run: |
+          umask 077
+          ops_dir="$RUNNER_TEMP/zoj-editor-frontend-activation-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          for kind in guard route-reconcile acceptance; do
+            test -s "$ops_dir/$kind.json" || continue
+            openssl cms -encrypt -binary -aes-256-cbc -outform DER \
+              -in "$ops_dir/$kind.json" -out "$ops_dir/$kind.cms" \
+              ops/deploy/ops/catalog-readiness-recipient.pem
+          done
+      - name: Upload encrypted activation receipt only
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: editor-frontend-activation-encrypted
+          path: ${{ runner.temp }}/zoj-editor-frontend-activation-${{ github.run_id }}-${{ github.run_attempt }}/*.cms
+          if-no-files-found: ignore
+          retention-days: 3
+      - name: Remove the owned temporary guard report
+        if: always()
+        shell: bash
+        run: |
+          ops_dir="$RUNNER_TEMP/zoj-editor-frontend-activation-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          for kind in guard route-reconcile acceptance; do rm -f -- "$ops_dir/$kind.json" "$ops_dir/$kind.cms"; done
+          for phase in route-reconcile acceptance; do
+            if test -d "$ops_dir/$phase-pg"; then
+              rm -f -- "$ops_dir/$phase-pg/snapshot.stderr"
+              rmdir -- "$ops_dir/$phase-pg"
+            fi
+          done
+          if test -d "$ops_dir"; then rmdir -- "$ops_dir"; fi
