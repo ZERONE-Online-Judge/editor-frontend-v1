@@ -211,7 +211,21 @@ export type JobKind =
   | 'stress'
   | 'package'
   | 'render';
+export type TimeLimitWarning = {
+  code: 'near_time_limit';
+  time_limit_ms: number;
+  cpu_ms: number;
+  remaining_ms: number;
+  threshold_ms: 150;
+};
+export type VerificationWarning = {
+  code: 'near_time_limit' | 'boundary_tle' | 'low_verdict_coverage';
+  message: string;
+  [key: string]: unknown;
+};
 export type CaseResult = {
+  effective_time_limit_ms?: number;
+  time_limit_warning?: TimeLimitWarning;
   iteration?: number;
   seed?: number;
   command?: string;
@@ -524,6 +538,8 @@ export type Job = {
     };
     events?: { label: string }[];
     solutions?: {
+      warnings?: (TimeLimitWarning & { testset: string; index: number })[];
+      verification_warnings?: VerificationWarning[];
       state?: 'queued' | 'running' | 'completed';
       completed_tests?: number;
       total_tests?: number;

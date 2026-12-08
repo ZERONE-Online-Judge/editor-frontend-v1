@@ -143,7 +143,7 @@ test('judging guide shares native reference UI and retains Editor tools and live
     );
     const hardware = host.querySelector('.judge-hardware-specs');
     assert.equal(hardware.querySelectorAll('dl > div').length, 2);
-    assert.match(hardware.textContent, /전체 64코어 중 채점 전용 24코어/);
+    assert.match(hardware.textContent, /전체 64코어 중 채점 전용 48코어/);
     assert.doesNotMatch(hardware.textContent, /호스트|부모|8GiB|256GiB/);
     assert.match(host.querySelector('.judge-hardware-specs').textContent, /14GiB/);
     const profile = host.querySelectorAll('.judge-time-profile')[1];

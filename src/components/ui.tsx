@@ -145,14 +145,14 @@ export function Notice({
   tone = 'info',
 }: {
   children: ReactNode;
-  tone?: 'info' | 'error' | 'success';
+  tone?: 'info' | 'error' | 'success' | 'warning';
 }) {
   return (
     <div
       role={tone === 'error' ? 'alert' : 'status'}
       className={`notice ${tone}`}
     >
-      <Icon name={tone === 'error' ? 'issue' : 'check'} />
+      <Icon name={tone === 'error' || tone === 'warning' ? 'issue' : 'check'} />
       <div>{children}</div>
     </div>
   );

@@ -3,6 +3,7 @@ import type { Job } from '../../lib/types';
 import { tags } from '../../lib/api';
 import { Badge, Icon } from '../../components/ui';
 import { SolutionRunProgress, SolutionRunStatus } from './VerificationProgress';
+import VerificationWarnings from '../../components/VerificationWarnings';
 
 type Solution = NonNullable<Job['result']['solutions']>[number];
 
@@ -37,6 +38,7 @@ export default function SolutionResultPanel({
           jobStatus={jobStatus}
           jobId={jobId}
         />
+        <VerificationWarnings warnings={solution.verification_warnings} />
         {children}
       </div>
     </details>

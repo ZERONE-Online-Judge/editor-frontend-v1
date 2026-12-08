@@ -25,7 +25,7 @@ export default function CaseResultGrid({
             type="button"
             key={`${result.testset}-${result.index}`}
             className={`case-chip ${result.verdict === 'AC' ? 'accepted' : result.verdict === 'JUDGE_ERROR' ? 'error' : 'rejected'}`}
-            aria-label={`${solutionName ? `${solutionName} · ` : ''}${result.testset} · 테스트 #${result.index} · ${result.verdict}`}
+            aria-label={`${solutionName ? `${solutionName} · ` : ''}${result.testset} · 테스트 #${result.index} · ${result.verdict}${result.verdict === 'AC' && result.time_limit_warning ? ' · 시간 제한 주의' : ''}`}
             title={`${result.testset} · ${result.index ? `#${result.index}` : '컴파일·실행 환경'}${result.seed == null ? '' : ` · 시드 ${result.seed}`} · CPU ${result.cpu_ms == null ? '개별 값 미제공' : `${result.cpu_ms}ms`} · 메모리 ${result.memory_kb == null ? '개별 값 미제공' : `${result.memory_kb}KiB`}`}
             onClick={() => onSelect(result)}
           >
@@ -40,6 +40,9 @@ export default function CaseResultGrid({
             <small>
               {result.cpu_ms == null ? '시간 미제공' : `${result.cpu_ms}ms`}
             </small>
+            {result.verdict === 'AC' && result.time_limit_warning && (
+              <small className="case-time-warning">시간 제한 주의</small>
+            )}
           </button>
         ))}
       </div>

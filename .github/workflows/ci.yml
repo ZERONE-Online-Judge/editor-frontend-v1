@@ -81,6 +81,7 @@ jobs:
     steps:
       - name: Deploy the tested frontend without restarting workers
         env:
+          EDITOR_DEPLOY_FAILURE_POLICY: preserve-fix-forward
           EDITOR_DEPLOY_PUBLIC_ORIGIN: ${{ vars.EDITOR_DEPLOY_PUBLIC_ORIGIN }}
         run: |
           repository=/srv/editor-source/editor_frontend_v1

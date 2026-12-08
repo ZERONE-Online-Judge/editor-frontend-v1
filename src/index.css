@@ -457,6 +457,21 @@ svg {
   border-color: #d6eee0;
   color: #2e7050;
 }
+.notice.warning {
+  background: #fffbeb;
+  border-color: #fde68a;
+  color: #92400e;
+}
+.time-limit-warning strong {
+  display: block;
+}
+.time-limit-warning p {
+  margin: 4px 0 0;
+}
+.case-chip .case-time-warning {
+  color: #92400e;
+  font-weight: 600;
+}
 .notice-close {
   position: absolute;
   top: 7px;

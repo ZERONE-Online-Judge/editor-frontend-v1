@@ -48,6 +48,7 @@ import VerificationProgress from './VerificationProgress';
 import SolutionResultPanel from './SolutionResultPanel';
 import SolutionJudgeSummary from './SolutionJudgeSummary';
 import CaseResultGrid from './CaseResultGrid';
+import TimeLimitNotice from '../../components/TimeLimitNotice';
 import StressTestResults from './StressTestResults';
 import { useAuth } from '../../lib/authContext';
 import type { ExecutionEnvironment, InvocationScope } from '../../lib/types';
@@ -1498,6 +1499,9 @@ export default function Executions({
                 : bytes(caseResult.memory_kb * 1024)}
             </span>
           </div>
+          {caseResult.verdict === 'AC' && caseResult.time_limit_warning && (
+            <TimeLimitNotice warnings={[caseResult.time_limit_warning]} />
+          )}
           {caseResult.seed != null && (
             <p className="muted small">
               반복 {caseResult.iteration} · 시드 {caseResult.seed}

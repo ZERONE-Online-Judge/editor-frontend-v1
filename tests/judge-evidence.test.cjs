@@ -50,6 +50,7 @@ loaded.require = (id) => {
     id === '../../components/Select' ||
     id === '../../components/Pagination' ||
     id === '../../components/JobOutcome' ||
+    id === '../../components/TimeLimitNotice' ||
     id === '../../components/RecentExecutions' ||
     id === '../../components/SingleVerificationDecision' ||
     id === '../../lib/useRemotePage' ||
