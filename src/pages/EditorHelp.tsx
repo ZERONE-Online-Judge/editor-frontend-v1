@@ -75,7 +75,7 @@ export function EditorHelp() {
   return (
     <EditorSupportPage
       className="editor-guide"
-      title="에디터 도움말"
+      title="문제 제작 가이드"
       description="문제 제작 순서와 작업 메뉴별 사용법을 확인하세요."
       contentId="editor-help-content"
       action="제작 가이드 살펴보기"

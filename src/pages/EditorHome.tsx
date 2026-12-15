@@ -1,3 +1,4 @@
+import { ArrowUpRight } from 'lucide-react';
 import { createElement } from 'react';
 import { Link } from 'react-router-dom';
 import { Icon } from '../components/ui';
@@ -109,7 +110,78 @@ export default function EditorHome() {
           </ul>
         </div>
       </section>
+      <div className="editor-home-container">
+        <Comparison />
+      </div>
       {createElement('zoj-public-notices')}
     </div>
+  );
+}
+
+const differences = [
+  [
+    '풀이 검증',
+    '지원하는 문제는 ZOJ 대회 채점기로 시간과 메모리를 확인해요.',
+    'Polygon 채점기로 검증해요. ZOJ에 출제할 때는 제한에 맞는지 다시 확인하세요.',
+  ],
+  [
+    '대회 등록',
+    '전송·등록 권한이 있으면 검증한 버전을 바로 등록하거나 업데이트해요.',
+    'ZOJ에 등록하려면 패키지를 만들어 옮기는 단계가 필요해요.',
+  ],
+  [
+    '자동화',
+    'Polygon API용 스크립트는 ZOJ에 맞게 수정해야 해요.',
+    '기존 API로 테스트 등록과 패키지 생성을 자동화할 수 있어요.',
+  ],
+];
+function Comparison() {
+  return (
+    <section className="editor-compare" aria-labelledby="compare-title">
+      <h2 id="compare-title">Polygon과 무엇이 다른가요?</h2>
+      <p>
+        두 도구 모두 지문을 쓰고 테스트를 생성해 정답과 오답 풀이를 검증할 수
+        있어요.
+      </p>
+      <table aria-labelledby="compare-title">
+        <thead>
+          <tr>
+            <th scope="col">작업</th>
+            <th scope="col">ZOJ 에디터</th>
+            <th scope="col">Polygon</th>
+          </tr>
+        </thead>
+        <tbody>
+          {differences.map(([topic, zoj, polygon]) => (
+            <tr key={topic}>
+              <th scope="row">{topic}</th>
+              <td>
+                <b aria-hidden="true">ZOJ 에디터</b>
+                {zoj}
+              </td>
+              <td>
+                <b aria-hidden="true">Polygon</b>
+                {polygon}
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <div className="editor-choice">
+        <p>
+          ZOJ 대회를 준비한다면 <strong>ZOJ 에디터</strong>에서 파일을 옮기는
+          단계를 줄일 수 있어요. 이미 <strong>Polygon API</strong>로 출제를
+          자동화한 팀이라면 기존 도구를 그대로 쓰는 편이 편리해요.
+        </p>
+        <a
+          href="https://codeforces.github.io/polygon-misc/API"
+          className="folio-inline"
+          target="_blank"
+          rel="noreferrer"
+        >
+          Polygon API 문서 <ArrowUpRight size={15} />
+        </a>
+      </div>
+    </section>
   );
 }

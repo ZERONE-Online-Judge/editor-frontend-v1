@@ -148,10 +148,7 @@ function EditorJudgeStatusCard() {
     >
       <div className="editor-judge-status-copy">
         <h2 id="editor-judge-status-title">에디터 채점 서버</h2>
-        <p>
-          에디터의 검증과 실행은 ZOJ 공용 채점기를 사용합니다. 서버 수는 에디터
-          작업을 받을 수 있도록 설정된 연결 에이전트를 기준으로 집계합니다.
-        </p>
+        <p>에디터의 검증과 실행은 ZOJ 공용 채점기를 사용합니다.</p>
         <div className="editor-judge-status-actions">
           <button
             className="button small"
@@ -162,22 +159,12 @@ function EditorJudgeStatusCard() {
             <Icon name="refresh" size={15} />
             {refreshPending ? '확인 중' : '다시 확인'}
           </button>
-          <span>이 화면을 보고 있는 동안 30초마다 확인합니다.</span>
         </div>
       </div>
       <div className="editor-judge-metric">
         <div role="status" aria-live="polite" aria-atomic="true">
           <span className="editor-judge-indicator" data-tone={tone}>
             <i aria-hidden="true" /> {statusLabel}
-          </span>
-          <p className="editor-judge-count">
-            <strong>
-              {count == null ? '—' : count.toLocaleString('ko-KR')}
-            </strong>
-            {count != null && <span>대</span>}
-          </p>
-          <span className="editor-judge-count-label">
-            연결된 에디터 채점 에이전트
           </span>
         </div>
         {current && (

@@ -222,17 +222,20 @@ function Layout() {
               <EditorHeaderLinks />
             </ul>
           </nav>
+          {createElement('zoj-site-nav', { product: 'editor' })}
           <div
             className="zoj-header__actions"
             ref={headerActions}
             onClick={closeMenu}
           >
             {createElement('zoj-service-links', { product: 'editor' })}
-            {authMode === 'sso' && user && createElement('zoj-admin-shortcut', {
-              hidden: true,
-              'account-email': user.email,
-              'session-url': new URL('/api/header-session', ssoOrigin).href,
-            })}
+            {authMode === 'sso' &&
+              user &&
+              createElement('zoj-admin-shortcut', {
+                hidden: true,
+                'account-email': user.email,
+                'session-url': new URL('/api/header-session', ssoOrigin).href,
+              })}
             {user && legacyProfile ? (
               <button
                 className="zoj-header__action"
@@ -477,6 +480,39 @@ const router = createBrowserRouter([
         element: (
           <EditorPage title="로그아웃">
             <Logout />
+          </EditorPage>
+        ),
+      },
+      {
+        path: '/help/faq',
+        element: (
+          <EditorPage title="도움말">
+            <section className="zs-faq">
+              <h1>도움말</h1>
+              <details open>
+                <summary>새 문제는 어디서 만드나요?</summary>
+                <p>
+                  <Link to="/problems">내 문제</Link>에서 새 문제를 만들거나
+                  Polygon 패키지를 가져오세요.
+                </p>
+              </details>
+              <details>
+                <summary>풀이와 테스트는 어떻게 검증하나요?</summary>
+                <p>
+                  <Link to="/help">제작 가이드</Link>에서 검증 순서를 확인하고{' '}
+                  <Link to="/judge-status">지원 언어</Link>에서 실행 환경을
+                  확인하세요.
+                </p>
+              </details>
+              <details>
+                <summary>대회에 문제를 넣으려면요?</summary>
+                <p>
+                  검증한 버전으로 패키지를 만들고 결과물에서 대회와 부문을
+                  선택하세요. 등록 권한이 필요합니다.
+                </p>
+              </details>
+              <Link to="/help/contact">에디터 문의 →</Link>
+            </section>
           </EditorPage>
         ),
       },

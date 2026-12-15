@@ -107,20 +107,22 @@ test('judging guide shares native reference UI and retains Editor tools and live
       host.querySelectorAll('.editor-judge-failures details').length,
       4,
     );
-    assert.equal(
-      host.querySelector('.editor-judge-count strong').textContent,
-      '12',
+    assert.equal(host.querySelector('.editor-judge-count'), null);
+    assert.match(
+      host.querySelector('.editor-judge-indicator').textContent,
+      /서버 연결됨/,
     );
     assert.deepEqual(calls, [
       { route: '/public/judge-status', cache: 'no-store' },
     ]);
-    activeNodes = 4;
+    activeNodes = 0;
     await act(async () =>
       host.querySelector('.editor-judge-status button').click(),
     );
-    assert.equal(
-      host.querySelector('.editor-judge-count strong').textContent,
-      '4',
+    assert.equal(host.querySelector('.editor-judge-count'), null);
+    assert.match(
+      host.querySelector('.editor-judge-indicator').textContent,
+      /연결된 서버 없음/,
     );
     assert.equal(calls.length, 2);
     assert.match(host.textContent, /14\.2\.0/);
@@ -145,7 +147,10 @@ test('judging guide shares native reference UI and retains Editor tools and live
     assert.equal(hardware.querySelectorAll('dl > div').length, 2);
     assert.match(hardware.textContent, /전체 40코어 중 채점 전용 32코어/);
     assert.doesNotMatch(hardware.textContent, /호스트|부모|8GiB|256GiB/);
-    assert.match(host.querySelector('.judge-hardware-specs').textContent, /14GiB/);
+    assert.match(
+      host.querySelector('.judge-hardware-specs').textContent,
+      /14GiB/,
+    );
     const profile = host.querySelectorAll('.judge-time-profile')[1];
     await act(async () => profile.click());
     assert.equal(profile.getAttribute('aria-pressed'), 'true');
