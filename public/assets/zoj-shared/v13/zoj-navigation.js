@@ -15,6 +15,7 @@ const products = [
 const sections = {
   home: [],
   problems: [
+    ['문제집 홈', '/'],
     ['문제 목록', '/problems'],
     ['문제셋', '/problems/workbooks'],
     ['제출 현황', '/problems/status'],
@@ -32,6 +33,7 @@ const sections = {
     ['도움말', '/help/faq'],
   ],
   contest: [
+    ['대회 홈', '/'],
     ['대회 목록', '/contests'],
     ['참가 방법', '/support'],
     ['대회 규칙', '/support/rules'],

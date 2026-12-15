@@ -222,7 +222,7 @@ function Layout() {
               <EditorHeaderLinks />
             </ul>
           </nav>
-          {createElement('zoj-site-nav', { product: 'editor' })}
+          {createElement('zoj-site-nav', { product: 'editor', key: pathname })}
           <div
             className="zoj-header__actions"
             ref={headerActions}
