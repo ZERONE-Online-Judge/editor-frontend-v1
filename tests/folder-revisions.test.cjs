@@ -297,7 +297,16 @@ test('The real team folder page retains its overview while switching into revisi
           can_manage: true,
         },
       ];
-    if (url.startsWith('/problems?') || url.includes('/invitations')) return [];
+    if (url.startsWith('/problems/catalog?'))
+      return {
+        items: [],
+        total: 0,
+        page: 1,
+        pages: 1,
+        page_size: 20,
+        navigation: { total: 0, folders: {} },
+      };
+    if (url.includes('/invitations')) return [];
     if (url.endsWith('/members'))
       return {
         role: 'OWNER',

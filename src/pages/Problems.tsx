@@ -1,5 +1,5 @@
 import Pagination from '../components/Pagination';
-import { usePagination } from '../lib/pagination';
+import type { Page } from '../lib/pagination';
 import Select from '../components/Select';
 import { FileDropZone } from '../components/FileDropZone';
 import { permissionsOf } from '../lib/permissions';
@@ -33,17 +33,34 @@ import {
   folderDestinations,
 } from '../lib/sharedFolders';
 
+type CatalogPage = Page<Problem> & {
+  navigation: { total: number; folders: Record<string, number> };
+};
+const emptyCatalog: CatalogPage = {
+  items: [],
+  total: 0,
+  page: 1,
+  page_size: 20,
+  pages: 1,
+  navigation: { total: 0, folders: {} },
+};
+
 export default function Problems() {
   const { user } = useAuth();
   const navigate = useNavigate();
   const [params, setParams] = useSearchParams();
   const location = params.get('folder') || 'all';
   const folderId = location === 'all' || location === 'root' ? null : location;
-  const [rows, setRows] = useState<Problem[]>([]);
+  const [catalog, setCatalog] = useState<CatalogPage>(emptyCatalog);
+  const rows = catalog.items;
   const [folders, setFolders] = useState<Folder[]>([]);
   const [folderMenuOpen, setFolderMenuOpen] = useState(false);
   const [filter, setFilter] = useState('all');
   const [query, setQuery] = useState('');
+  const [search, setSearch] = useState('');
+  const pageKey = `${location}/${filter}/${search}`;
+  const [pageSelection, setPageSelection] = useState({ key: '', page: 1 });
+  const page = pageSelection.key === pageKey ? pageSelection.page : 1;
   const [hideTags, setHideTags] = useState(() => {
     try {
       return (
@@ -53,7 +70,8 @@ export default function Problems() {
       return true;
     }
   });
-  const [loading, setLoading] = useState(true);
+  const [fetching, setLoading] = useState(true);
+  const [loadedKey, setLoadedKey] = useState('');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   const [message, setMessage] = useState('');
@@ -64,6 +82,9 @@ export default function Problems() {
   const [folderEdit, setFolderEdit] = useState<Folder | 'new' | null>(null);
   const [deleting, setDeleting] = useState<Folder | null>(null);
   const [refreshTick, setRefreshTick] = useState(0);
+  const requestKey = `${pageKey}/${page}/${refreshTick}`;
+  const loading =
+    fetching || loadedKey !== requestKey || query.trim() !== search;
   const [newShared, setNewShared] = useState(false);
   const [sharing, setSharing] = useState<SharedFolderTab | null>(null);
   const [shareMove, setShareMove] = useState<{
@@ -71,47 +92,58 @@ export default function Problems() {
     destination: string | null;
   } | null>(null);
   const [dragging, setDragging] = useState<string | null>(null);
-  async function refresh() {
+  function refresh() {
     setLoading(true);
-    try {
-      const [problems, tree] = await Promise.all([
-        api<Problem[]>(`/problems?deleted=${filter === 'deleted'}`),
-        api<Folder[]>('/folders'),
-      ]);
-      setRows(problems);
-      setFolders(tree);
-      setSelection([]);
-      setRefreshTick((t) => t + 1);
-    } catch (e) {
-      setError((e as Error).message);
-    } finally {
-      setLoading(false);
-    }
+    setSelection([]);
+    setRefreshTick((t) => t + 1);
+    return Promise.resolve();
   }
   useEffect(() => {
+    const timer = window.setTimeout(() => setSearch(query.trim()), 250);
+    return () => window.clearTimeout(timer);
+  }, [query]);
+  useEffect(() => {
     let active = true;
+    const controller = new AbortController();
+    const parameters = new URLSearchParams({
+      location,
+      scope: filter === 'mine' || filter === 'shared' ? filter : 'all',
+      deleted: String(filter === 'deleted'),
+      q: search,
+      page: String(page),
+      page_size: '20',
+    });
     Promise.all([
-      api<Problem[]>(`/problems?deleted=${filter === 'deleted'}`),
-      api<Folder[]>('/folders'),
+      api<CatalogPage>(`/problems/catalog?${parameters}`, {
+        signal: controller.signal,
+      }),
+      api<Folder[]>('/folders', { signal: controller.signal }),
     ])
       .then(([problems, tree]) => {
         if (active) {
-          setRows(problems);
+          setCatalog(problems);
           setFolders(tree);
           setSelection([]);
           setError('');
         }
       })
       .catch((e) => {
-        if (active) setError(e.message);
+        if (active && !controller.signal.aborted) {
+          setError(e.message);
+          setCatalog(emptyCatalog);
+        }
       })
       .finally(() => {
-        if (active) setLoading(false);
+        if (active) {
+          setLoading(false);
+          setLoadedKey(requestKey);
+        }
       });
     return () => {
       active = false;
+      controller.abort();
     };
-  }, [filter]);
+  }, [location, filter, search, page, requestKey]);
   const path = folderPath(folders, folderId);
   const current = folders.find((f) => f.id === folderId);
   const creatable = current?.can_create !== false && (!folderId || !!current);
@@ -121,19 +153,14 @@ export default function Problems() {
     ? folders.find((f) => f.id === current.workspace_id)
     : undefined;
   const showHistory = !!sharedRoot && params.get('view') === 'revisions';
-  const visible = rows.filter(
-    (p) =>
-      (filter !== 'mine' || p.role === 'OWNER') &&
-      (filter !== 'shared' || p.role !== 'OWNER') &&
-      (filter === 'deleted' ||
-        query.trim() ||
-        location === 'all' ||
-        (p.folder_id || 'root') === location) &&
-      `${p.name} ${p.slug} ${p.tags.join(' ')}`
-        .toLowerCase()
-        .includes(query.toLowerCase()),
-  );
-  const paging = usePagination(visible, `${location}/${filter}/${query}`);
+  const visible = rows;
+  const paging = {
+    ...catalog,
+    onPageChange: (next: number) => {
+      setPageSelection({ key: pageKey, page: next });
+      setSelection([]);
+    },
+  };
   const movable = paging.items.filter(canOrganizeProblem);
   const children = folders.filter((f) => f.parent_id === folderId);
   function chooseFolder(id: string) {
@@ -227,7 +254,7 @@ export default function Problems() {
                 </small>
               )}
             </span>
-            <small>{rows.filter((p) => p.folder_id === f.id).length}</small>
+            <small>{catalog.navigation.folders[f.id] || 0}</small>
           </button>
           {tree(f.id, depth + 1, shared)}
         </div>
@@ -312,7 +339,7 @@ export default function Problems() {
             onClick={() => chooseFolder('all')}
           >
             <Icon name="box" size={17} />
-            전체 문제<small>{rows.length}</small>
+            전체 문제<small>{catalog.navigation.total}</small>
           </button>
           <button
             className={`folder-nav-item ${location === 'root' ? 'selected' : ''}`}
@@ -363,7 +390,7 @@ export default function Problems() {
                 </span>
               ))}
               <span className="folder-problem-count">
-                {visible.length}개 문제
+                {catalog.total}개 문제
               </span>
             </nav>
             <div className="actions">
@@ -476,8 +503,7 @@ export default function Problems() {
                       <span>
                         <strong>{f.name}</strong>
                         <small>
-                          {rows.filter((p) => p.folder_id === f.id).length}개
-                          문제
+                          {catalog.navigation.folders[f.id] || 0}개 문제
                         </small>
                       </span>
                       <Icon name="arrow" size={16} />
@@ -513,6 +539,7 @@ export default function Problems() {
                     <input
                       aria-label="문제 검색"
                       placeholder="모든 폴더에서 검색"
+                      maxLength={200}
                       value={query}
                       onChange={(e) => setQuery(e.target.value)}
                     />
