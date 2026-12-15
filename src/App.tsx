@@ -32,6 +32,7 @@ import AuthGuard from './components/AuthGuard';
 import PasswordForm from './components/PasswordForm';
 import SiteFooter from './components/SiteFooter';
 import PasswordSetupGuidance from './components/PasswordSetupGuidance';
+import ServiceHelp from './ServiceHelp';
 import EditorHome from './pages/EditorHome';
 import { EditorContact, EditorHelp } from './pages/EditorHelp';
 import EditorJudgeGuide from './pages/EditorJudgeGuide';
@@ -481,32 +482,58 @@ const router = createBrowserRouter([
         path: '/help/faq',
         element: (
           <EditorPage title="도움말">
-            <section className="zs-faq">
-              <h1>도움말</h1>
-              <details open>
-                <summary>새 문제는 어디서 만드나요?</summary>
-                <p>
-                  <Link to="/problems">내 문제</Link>에서 새 문제를 만들거나
-                  Polygon 패키지를 가져오세요.
-                </p>
-              </details>
-              <details>
-                <summary>풀이와 테스트는 어떻게 검증하나요?</summary>
-                <p>
-                  <Link to="/help">제작 가이드</Link>에서 검증 순서를 확인하고{' '}
-                  <Link to="/judge-status">지원 언어</Link>에서 실행 환경을
-                  확인하세요.
-                </p>
-              </details>
-              <details>
-                <summary>대회에 문제를 넣으려면요?</summary>
-                <p>
-                  검증한 버전으로 패키지를 만들고 결과물에서 대회와 부문을
-                  선택하세요. 등록 권한이 필요합니다.
-                </p>
-              </details>
-              <Link to="/help/contact">에디터 문의 →</Link>
-            </section>
+            <ServiceHelp
+              title="에디터 도움말"
+              contact={<Link to="/help/contact">에디터 문의</Link>}
+              questions={[
+                {
+                  title: '새 문제는 어디서 만드나요?',
+                  items: [
+                    '내 문제에서 새 문제를 만들거나 Polygon 패키지를 가져오세요.',
+                  ],
+                  links: <Link to="/problems">내 문제</Link>,
+                },
+                {
+                  title: '풀이와 테스트는 어떻게 검증하나요?',
+                  items: [
+                    '예제와 테스트를 준비하고 정답 풀이를 실행하세요. 오답 풀이도 등록하면 예상한 판정이 나오는지 비교할 수 있어요.',
+                  ],
+                  links: (
+                    <>
+                      <Link to="/help">제작 가이드</Link>
+                      <Link to="/judge-status">지원 언어</Link>
+                    </>
+                  ),
+                },
+                {
+                  title: '대회에 문제를 어떻게 등록하나요?',
+                  items: [
+                    '검증한 버전으로 패키지를 만들고 결과물에서 대회와 부문을 선택하세요. 해당 대회의 문제 등록 권한이 필요해요.',
+                  ],
+                },
+                {
+                  title: 'Polygon에서 만든 문제도 쓸 수 있나요?',
+                  items: [
+                    'Polygon ZIP을 가져온 뒤 지문과 테스트를 확인하세요. ZOJ 대회에서 사용할 문제라면 풀이의 실행 시간과 메모리도 다시 확인해 주세요.',
+                  ],
+                },
+                {
+                  title: '문제집에 공개하려면 어떻게 하나요?',
+                  items: [
+                    '검증을 마친 문제의 공개를 요청하세요. 검토를 통과한 문제는 문제집의 공개 목록에 올라가요.',
+                  ],
+                  links: (
+                    <a href="https://problems.zoj.kr/problems/publish">
+                      문제 제안
+                    </a>
+                  ),
+                },
+              ]}
+            >
+              <Link to="/problems">내 문제</Link>
+              <Link to="/help">제작 가이드</Link>
+              <Link to="/judge-status">지원 언어</Link>
+            </ServiceHelp>
           </EditorPage>
         ),
       },

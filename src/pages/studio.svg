@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 340">
+ <defs>
+  <linearGradient id="edge" x2=".4" y2="1"><stop stop-color="#d3eaff"/><stop offset=".6" stop-color="#669df5"/><stop offset=".97" stop-color="#4165d4"/><stop offset="1" stop-color="#869ffc"/></linearGradient>
+  <linearGradient id="glass" x2=".75" y2="1"><stop stop-color="#fff"/><stop offset=".8" stop-color="#d6e6ff"/><stop offset="1" stop-color="#b0c6f8"/></linearGradient>
+  <linearGradient id="chrome" x2="1" y2=".3"><stop stop-color="#95bdff"/><stop offset=".7" stop-color="#557ceb"/><stop offset="1" stop-color="#4958ce"/></linearGradient>
+  <linearGradient id="pen" x2="1" y2="0"><stop stop-color="#7156d4"/><stop offset=".23" stop-color="#c5bfff"/><stop offset=".6" stop-color="#9c7cff"/><stop offset="1" stop-color="#6042bd"/></linearGradient>
+  <radialGradient id="shadow"><stop stop-color="#4239aa" stop-opacity=".27"/><stop offset="1" stop-color="#4d52b8" stop-opacity="0"/></radialGradient>
+ </defs>
+ <ellipse cx="202" cy="293" rx="170" ry="27" fill="url(#shadow)"/>
+ <g transform="rotate(-7 184 169)">
+  <rect x="44" y="67" width="280" height="205" rx="23" fill="url(#edge)"/>
+  <rect x="37" y="56" width="280" height="205" rx="23" fill="url(#glass)"/>
+  <path d="M37 103V79Q37 56 60 56H294Q317 56 317 79V103Z" fill="url(#chrome)"/>
+  <rect x="37" y="56" width="280" height="205" rx="23" fill="none" stroke="#fff" stroke-width="3"/>
+  <g fill="white"><circle cx="65" cy="80" r="6"/><circle cx="86" cy="80" r="6"/><circle cx="107" cy="80" r="6"/></g>
+  <g fill="none" stroke="#bdccff" stroke-linecap="round" stroke-linejoin="round" stroke-width="16">
+    <path id="code" d="M124 154L93 183L124 211M206 154L237 183L206 211M179 140L151 225"/>
+    <use href="#code" y="-5" stroke="url(#chrome)"/>
+  </g>
+ </g>
+ <g transform="translate(334 110) rotate(35)">
+  <rect x="-24" y="-12" width="48" height="167" rx="14" fill="url(#pen)"/>
+  <path d="M-24 26H24V37H-24ZM-24 143H24L6 188H-6Z" fill="url(#glass)"/>
+  <path d="M-11 175H11L4 195Q0 201-4 195Z" fill="#473499"/>
+  <path d="M-12 47V133" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".45"/>
+ </g>
+</svg>

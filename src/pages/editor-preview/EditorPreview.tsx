@@ -1,5 +1,5 @@
 import type { PropsWithChildren } from 'react';
-import { Icon } from '../../components/ui';
+import { CheckCircle2, FileArchive } from 'lucide-react';
 import './EditorPreview.css';
 
 // The hairline window is adapted from Stageshow's MIT-licensed window kit.
@@ -19,65 +19,53 @@ function PreviewWindow({ children }: PropsWithChildren) {
   );
 }
 
-export default function EditorPreview() {
+export default function EditorPreview({ step }: { step: number }) {
   return (
-    <div className="editor-home-preview ss-stage" aria-hidden="true">
+    <div
+      className="editor-home-preview"
+      id="workflow-example"
+      aria-live="polite"
+      aria-atomic="true"
+    >
       <PreviewWindow>
-        <div className="editor-preview-toolbar">
-          <Icon name="file" size={16} />
-          <span>지문</span>
-          <span>테스트</span>
-          <span>패키지</span>
-        </div>
-        <div className="editor-preview-workspace">
-          <aside className="editor-preview-rail">
-            <span>
-              <Icon name="file" size={16} />
-            </span>
-            <span>
-              <Icon name="code" size={16} />
-            </span>
-            <span>
-              <Icon name="tests" size={16} />
-            </span>
-            <span>
-              <Icon name="box" size={16} />
-            </span>
-          </aside>
-          <div className="editor-preview-statement">
-            <div className="editor-preview-title">두 수의 합</div>
-            <p>두 정수 A와 B를 입력받아, A+B를 출력하세요.</p>
-            <div className="editor-preview-samples">
-              <div>
-                <span>예제 입력</span>
-                <code>3 5</code>
-              </div>
-              <div>
-                <span>예제 출력</span>
-                <code>8</code>
-              </div>
-            </div>
+        <div className="editor-example">
+          <div className="editor-example-heading">
+            두 수의 합 <span>예시</span>
           </div>
-          <aside className="editor-preview-results">
-            <div className="editor-preview-check">
-              <span>
-                <Icon name="check" size={16} />
-              </span>
-              <div>
-                <small>테스트 검증</small>
-                <strong>4개 모두 통과</strong>
+          {step === 0 ? (
+            <>
+              <p>두 정수 A와 B를 입력받아 A+B를 출력하세요.</p>
+              <div className="editor-sample">
+                <div>
+                  예제 입력<code>3 5</code>
+                </div>
+                <div>
+                  예제 출력<code>8</code>
+                </div>
               </div>
-            </div>
-            <div className="editor-preview-package">
-              <span>
-                <Icon name="box" size={16} />
-              </span>
-              <div>
-                <small>패키지 생성 완료</small>
-                <strong>two-sums.zip</strong>
+            </>
+          ) : step === 1 ? (
+            <>
+              <p>정답 풀이 · 테스트 3개 통과</p>
+              {['3 5', '0 0', '-4 2'].map((input, index) => (
+                <div className="editor-test-line" key={input}>
+                  <span>테스트 {index + 1}</span>
+                  <code>{input}</code>
+                  <code>{[8, 0, -2][index]}</code>
+                  <CheckCircle2 size={17} aria-label="통과" />
+                </div>
+              ))}
+            </>
+          ) : (
+            <>
+              <p>검증한 지문과 풀이, 테스트를 하나의 파일로 모았어요.</p>
+              <div className="editor-archive">
+                <FileArchive size={33} />
+                <code>sum.zip</code>
+                <span>생성 완료</span>
               </div>
-            </div>
-          </aside>
+            </>
+          )}
         </div>
       </PreviewWindow>
     </div>

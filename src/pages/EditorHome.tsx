@@ -1,23 +1,21 @@
-import { ArrowUpRight } from 'lucide-react';
-import { createElement } from 'react';
+import { ArrowRight, ArrowUpRight } from 'lucide-react';
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Icon } from '../components/ui';
 import EditorPreview from './editor-preview/EditorPreview';
+import '../service-home.css';
 import './EditorHome.css';
 
 const workflow = [
   {
-    icon: 'file',
     title: '문제 작성',
     description: '지문, 예제와 풀이 코드를 준비합니다.',
   },
   {
-    icon: 'tests',
     title: '테스트와 검증',
     description: '입출력을 생성하고 풀이별 기대 판정을 확인합니다.',
   },
   {
-    icon: 'box',
     title: '패키지 생성',
     description: '사용할 곳에 맞는 형식으로 문제를 내보냅니다.',
   },
@@ -28,92 +26,94 @@ const packageUses = [
     icon: 'branch',
     title: 'Polygon 패키지',
     description:
-      'Polygon ZIP을 가져와 지문, 코드, 테스트를 편집하고 Editor 또는 Polygon 형식으로 내보낼 수 있습니다.',
+      'Polygon ZIP을 가져와 편집하고, ZOJ 에디터나 Polygon 형식으로 내보내세요.',
   },
   {
     icon: 'box',
-    title: 'ZOJ Contest 등록',
+    title: '대회에 출제',
     description:
-      '검증을 마친 문제를 문제 등록 권한이 있는 ZOJ Contest에 등록할 수 있습니다.',
+      '등록 권한이 있는 대회와 부문을 선택해 검증한 버전을 올리세요.',
   },
   {
     icon: 'upload',
-    title: 'ZOJ Problems 공개',
-    description:
-      '서비스가 열리면 검증을 마친 문제의 공개를 요청할 수 있습니다. 검토를 통과한 문제는 공개 목록에 올라갑니다.',
+    title: '문제집에 공개',
+    description: '문제집에 공개를 요청하면 검토를 거쳐 문제 목록에 올라가요.',
   },
 ];
 
-function EditorHomeHero() {
-  return (
-    <section className="editor-home-launch" aria-labelledby="editor-home-title">
-      <div className="editor-home-launch-aurora" aria-hidden="true" />
-      <div className="editor-home-container">
-        <div className="editor-home-launch-heading">
-          <h1 id="editor-home-title">문제 제작부터 검증까지</h1>
-          <p className="editor-home-launch-description">
-            지문과 테스트를 준비하고 풀이를 검증하세요. 완성한 문제는 패키지로
-            내보내거나 대회에 등록할 수 있습니다.
-          </p>
-        </div>
-        <div className="editor-home-launch-actions">
-          <Link className="editor-home-action is-primary" to="/problems">
-            작업 공간 열기 <Icon name="arrow" size={15} />
-          </Link>
-          <Link className="editor-home-action" to="/help">
-            제작 도움말 <Icon name="arrow" size={15} />
-          </Link>
-        </div>
-        <EditorPreview />
-      </div>
-    </section>
-  );
-}
-
 export default function EditorHome() {
+  const [step, setStep] = useState(0);
   return (
-    <div className="editor-home">
-      <EditorHomeHero />
-      <section
-        className="editor-home-container editor-home-section"
-        aria-labelledby="editor-workflow-title"
-      >
-        <h2 id="editor-workflow-title">제작 흐름</h2>
-        <ol className="editor-home-cards">
-          {workflow.map(({ icon, title, description }) => (
-            <li key={title}>
-              <span className="editor-home-card-icon">
-                <Icon name={icon} size={17} />
-              </span>
-              <h3>{title}</h3>
-              <p>{description}</p>
-            </li>
-          ))}
-        </ol>
+    <div className="zh-home editor-home">
+      <section className="zh-hero" aria-labelledby="editor-home-title">
+        <div className="zh-wrap">
+          <div className="zh-copy">
+            <span className="zh-brand">ZOJ EDITOR</span>
+            <h1 id="editor-home-title">문제 제작부터 검증까지</h1>
+            <p>지문을 쓰고 테스트를 만든 뒤, ZOJ 채점기로 풀이를 검증하세요.</p>
+            <div className="zh-actions">
+              <Link to="/problems">
+                내 문제 열기 <ArrowRight size={17} />
+              </Link>
+              <Link to="/help">
+                제작 가이드 <ArrowRight size={17} />
+              </Link>
+            </div>
+          </div>
+          <div className="zh-art" aria-hidden="true">
+            <i className="zh-orbit" />
+            <i className="zh-orbit" />
+            <div className="zh-object" />
+          </div>
+        </div>
       </section>
       <section
-        className="editor-home-soft-section"
-        aria-labelledby="editor-package-uses-title"
+        className="zh-wrap zh-section editor-flow"
+        aria-labelledby="editor-workflow-title"
       >
-        <div className="editor-home-container editor-home-section">
+        <div>
+          <h2 id="editor-workflow-title">문제 제작 과정</h2>
+          <ol>
+            {workflow.map(({ title, description }, index) => (
+              <li key={title}>
+                <button
+                  type="button"
+                  aria-pressed={index === step}
+                  aria-controls="workflow-example"
+                  onClick={() => setStep(index)}
+                >
+                  <span>0{index + 1}</span>
+                  <span>
+                    <strong>{title}</strong>
+                    <small>{description}</small>
+                  </span>
+                  <ArrowRight size={18} />
+                </button>
+              </li>
+            ))}
+          </ol>
+        </div>
+        <EditorPreview step={step} />
+      </section>
+      <section className="zh-band" aria-labelledby="editor-package-uses-title">
+        <div className="zh-wrap zh-section">
           <h2 id="editor-package-uses-title">완성한 문제 활용하기</h2>
-          <ul className="editor-home-cards">
+          <ul className="zh-columns">
             {packageUses.map(({ icon, title, description }) => (
               <li key={title}>
-                <span className="editor-home-card-icon">
-                  <Icon name={icon} size={17} />
-                </span>
-                <h3>{title}</h3>
+                <h3>
+                  <Icon name={icon} size={20} />
+                  {title}
+                </h3>
                 <p>{description}</p>
               </li>
             ))}
           </ul>
         </div>
       </section>
-      <div className="editor-home-container">
+      <div className="zh-wrap">
         <Comparison />
       </div>
-      {createElement('zoj-public-notices')}
     </div>
   );
 }

@@ -1,0 +1,411 @@
+/* Source: core_services_v1/tools/service-home.css. Publish with sync_site_ui.py. */
+.zh-home {
+  --zh-purple: #5842d7;
+  --zh-ink: #171c35;
+  --zh-muted: #5c6580;
+  --zh-edge: #e5e7f2;
+  --zh-wash: #e3ddff;
+  --zh-glow: #e0f7f2;
+  background: white;
+  color: var(--zh-ink);
+  letter-spacing: -0.022em;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.zh-home :where(h1, h2, h3, p, ul, ol) {
+  margin: 0;
+  padding: 0;
+}
+.zh-home :where(ul, ol) {
+  list-style: none;
+}
+.zh-home a {
+  color: inherit;
+  text-decoration: none;
+}
+.zh-home button {
+  background: transparent;
+  border: none;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+  letter-spacing: inherit;
+  padding: 0;
+}
+.zh-home :is(button, a):focus-visible {
+  outline: 3px solid #8471fc;
+  outline-offset: 3px;
+}
+.zh-home .zh-wrap {
+  width: calc(100% - 2 * var(--zs-inset, 3.6vw));
+  margin-inline: auto;
+}
+.zh-hero {
+  isolation: isolate;
+  overflow: hidden;
+  position: relative;
+  background:
+    radial-gradient(
+      ellipse 36% 96% at 82% 50%,
+      var(--zh-wash),
+      transparent 95%
+    ),
+    radial-gradient(
+      ellipse 38% 89% at 53% 100%,
+      var(--zh-glow),
+      transparent 98%
+    ),
+    #f9f9fd;
+  border-bottom: 1px solid #e8e9f3;
+}
+.zh-hero::before {
+  position: absolute;
+  inset: 0;
+  content: "";
+  z-index: -1;
+  background: radial-gradient(#6d65982b 0.8px, transparent 1px) 0 0/20px 20px;
+  mask-image: linear-gradient(90deg, transparent 28%, black 78%);
+}
+.zh-hero .zh-wrap {
+  display: grid;
+  grid-template-columns: 54% 46%;
+  align-items: center;
+  min-height: clamp(356px, 29vw, 464px);
+}
+.zh-copy {
+  padding: 52px 0;
+  z-index: 1;
+}
+.zh-copy .zh-brand {
+  font-weight: 780;
+  font-size: 13px;
+  letter-spacing: 0.115em;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--zh-purple);
+}
+.zh-brand::before,
+.zh-art::after {
+  content: "";
+  width: 16px;
+  aspect-ratio: 1;
+  background: currentColor;
+  clip-path: polygon(
+    50% 0,
+    64% 36%,
+    100% 50%,
+    64% 64%,
+    50% 100%,
+    36% 64%,
+    0 50%,
+    36% 36%
+  );
+}
+.zh-home .zh-copy h1 {
+  font-size: clamp(38px, 4vw, 68px);
+  line-height: 1.18;
+  font-weight: 780;
+  letter-spacing: -0.058em;
+  margin: 16px 0;
+}
+.zh-home .zh-copy p {
+  font-size: clamp(16px, 1.28vw, 21px);
+  color: #515b77;
+  line-height: 1.65;
+  margin: 0;
+}
+.zh-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: clamp(18px, 2.2vw, 36px);
+  align-items: center;
+  margin-top: 30px;
+}
+.zh-actions a,
+.zh-home .zh-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  font-size: 16px;
+  font-weight: 660;
+  letter-spacing: -0.025em;
+}
+.zh-actions a:first-child {
+  padding: 0 22px;
+  min-height: 50px;
+  background: var(--zh-purple);
+  color: white;
+  border-radius: 12px;
+  box-shadow: 0 5px 12px #533fc01a;
+}
+.zh-actions a:first-child:hover {
+  background: #4731bc;
+}
+.zh-home .zh-link,
+.zh-actions a + a:hover {
+  color: var(--zh-purple);
+}
+.zh-home .zh-link {
+  font-size: 15px;
+  gap: 6px;
+}
+.zh-art {
+  position: relative;
+  isolation: isolate;
+  justify-self: center;
+  width: min(100%, 660px);
+  height: clamp(312px, 26vw, 425px);
+  display: grid;
+  place-items: center;
+  color: #8575e5;
+}
+.zh-art::after {
+  position: absolute;
+  top: 19%;
+  right: 16%;
+  width: 5%;
+  transform: rotate(9deg);
+  filter: drop-shadow(0 0 5px white);
+}
+.zh-orbit {
+  position: absolute;
+  width: 96%;
+  height: 51%;
+  border: 1px solid #8d84cb4f;
+  border-radius: 50%;
+  transform: rotate(-16deg);
+}
+.zh-orbit + .zh-orbit {
+  transform: rotate(17deg);
+  border-color: #9482e137;
+  height: 59%;
+  width: 86%;
+}
+.zh-orbit::before,
+.zh-orbit::after {
+  content: "";
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  background: linear-gradient(140deg, #fff, #9982fc 60%, #7053ce);
+  border-radius: 50%;
+  left: 9%;
+  top: 18%;
+  box-shadow: 0 2px 4px #443b8b1f;
+}
+.zh-orbit::after {
+  background: linear-gradient(145deg, #effffa, #66d4bb 65%, #3db295);
+  top: auto;
+  bottom: 11%;
+  left: 82%;
+  width: 17px;
+  height: 17px;
+}
+.zh-orbit + .zh-orbit::before {
+  top: 91%;
+  left: 25%;
+  width: 8px;
+  height: 8px;
+}
+.zh-orbit + .zh-orbit::after {
+  top: 22%;
+  left: 93%;
+  width: 7px;
+  height: 7px;
+}
+.zh-object {
+  position: absolute;
+  inset: 4% 7%;
+  background: var(--zh-art) center/contain no-repeat;
+}
+.zh-section {
+  padding-block: clamp(42px, 4vw, 72px);
+}
+.zh-home h2 {
+  color: var(--zh-ink);
+  font-size: clamp(24px, 2.1vw, 34px);
+  line-height: 1.3;
+  font-weight: 740;
+  letter-spacing: -0.045em;
+  margin: 0;
+}
+.zh-heading {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+}
+.zh-band {
+  background: #f7f7fc;
+  border-block: 1px solid #ececf6;
+}
+.zh-home .zh-feedback {
+  padding: 22px 0;
+  color: var(--zh-muted);
+  font-size: 15px;
+}
+.zh-feedback button {
+  margin-inline-start: 10px;
+  font-weight: 660;
+  color: var(--zh-purple);
+}
+.zh-columns {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.zh-columns li {
+  padding-inline: clamp(24px, 3vw, 62px);
+}
+.zh-columns li + li {
+  border-inline-start: 1px solid #dedfed;
+}
+.zh-columns li:first-child {
+  padding-inline-start: 0;
+}
+.zh-columns li:last-child {
+  padding-inline-end: 0;
+}
+.zh-columns h3 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  font-size: 20px;
+  letter-spacing: -0.035em;
+  line-height: 1.4;
+}
+.zh-columns h3 svg {
+  color: var(--zh-purple);
+}
+.zh-columns p {
+  font-size: 16px;
+  color: var(--zh-muted);
+  line-height: 1.7;
+  margin: 10px 0 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .zh-object {
+    transition: transform 0.55s cubic-bezier(0.2, 0.7, 0.3, 1);
+  }
+  .zh-art:hover .zh-object {
+    transform: translateY(-6px) rotate(3deg) scale(1.045);
+  }
+  .zh-orbit {
+    transition: rotate 0.65s ease;
+  }
+  .zh-art:hover .zh-orbit {
+    rotate: 9deg;
+  }
+  .zh-art:hover .zh-orbit + .zh-orbit {
+    rotate: -11deg;
+  }
+  .zh-actions svg,
+  .zh-link svg {
+    transition: transform 0.18s;
+  }
+  .zh-actions a:hover svg,
+  .zh-link:hover svg {
+    transform: translateX(3px);
+  }
+}
+@media (max-width: 900px) {
+  .zh-columns h3 {
+    font-size: 18px;
+  }
+  .zh-columns p {
+    font-size: 15px;
+  }
+  .zh-actions a {
+    font-size: 15px;
+  }
+  .zh-hero .zh-wrap {
+    grid-template-columns: 55% 45%;
+  }
+  .zh-art {
+    height: 31vw;
+  }
+}
+@media (max-width: 740px) {
+  .zh-hero .zh-wrap {
+    grid-template-columns: 100%;
+    justify-items: center;
+    text-align: center;
+    padding-block: 38px 14px;
+  }
+  .zh-hero {
+    background:
+      radial-gradient(ellipse 77% 50% at 68% 85%, var(--zh-wash), transparent),
+      radial-gradient(ellipse 60% 46% at 22% 85%, var(--zh-glow), transparent),
+      #f9f9fd;
+  }
+  .zh-copy {
+    padding: 0;
+  }
+  .zh-copy .zh-brand,
+  .zh-actions {
+    justify-content: center;
+  }
+  .zh-copy .zh-brand {
+    font-size: 11px;
+  }
+  .zh-home .zh-copy h1 {
+    font-size: clamp(28px, 8.5vw, 38px);
+    margin: 13px 0 11px;
+  }
+  .zh-home .zh-copy p {
+    font-size: 15px;
+    max-width: 23em;
+    margin-inline: auto;
+  }
+  .zh-actions {
+    margin-top: 20px;
+    gap: 18px;
+  }
+  .zh-actions a {
+    gap: 6px;
+    font-size: 14px;
+  }
+  .zh-actions a:first-child {
+    min-height: 44px;
+    padding-inline: 15px;
+  }
+  .zh-art {
+    width: min(100%, 395px);
+    height: clamp(162px, 50vw, 213px);
+    margin-top: 12px;
+  }
+  .zh-section {
+    padding-block: 32px;
+  }
+  .zh-heading {
+    margin-bottom: 16px;
+  }
+  .zh-home .zh-link {
+    font-size: 14px;
+  }
+  .zh-home h2 {
+    font-size: 22px;
+  }
+  .zh-columns {
+    grid-template-columns: 100%;
+  }
+  .zh-columns li {
+    padding: 20px 0;
+  }
+  .zh-columns li + li {
+    border-inline-start: 0;
+    border-top: 1px solid #dedfed;
+  }
+  .zh-columns li:first-child {
+    padding-top: 0;
+  }
+  .zh-columns li:last-child {
+    padding-bottom: 0;
+  }
+  .zh-columns p {
+    margin-top: 5px;
+  }
+}
