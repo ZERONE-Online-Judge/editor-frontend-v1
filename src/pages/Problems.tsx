@@ -524,7 +524,6 @@ export default function Problems() {
                       className={filter === key ? 'selected' : ''}
                       key={key}
                       onClick={() => {
-                        setLoading(true);
                         setFilter(key);
                         setSelection([]);
                       }}

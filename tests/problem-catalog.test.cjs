@@ -136,6 +136,12 @@ test('Requests only one server page and uses server totals for navigation', asyn
   );
   assert.match(host.querySelector('.problems-table').textContent, /Problem 20/);
   assert.equal(first.signal.aborted, true);
+  await act(async () =>
+    host
+      .querySelector('.problem-toolbar .segmented button[aria-pressed="true"]')
+      .click(),
+  );
+  assert.equal(host.querySelector('.problem-list .loading'), null);
 });
 test('A late response from a previous page cannot replace the active page', async () => {
   let resolveSecond;
