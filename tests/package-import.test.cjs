@@ -72,7 +72,16 @@ function source(relative) {
               applied: JSON.parse(options.body).changes.length,
             };
           }
-          if (url.startsWith('/problems?') || url === '/folders') return [];
+          if (url.startsWith('/problems/catalog?'))
+            return {
+              items: [],
+              total: 0,
+              page: 1,
+              pages: 1,
+              page_size: 20,
+              navigation: { total: 0, folders: {} },
+            };
+          if (url === '/folders') return [];
           throw new Error('Unexpected request ' + url);
         },
         bytes: (value) =>
