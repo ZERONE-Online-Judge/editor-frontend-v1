@@ -409,13 +409,7 @@ function Layout() {
 function WorkspaceRoute() {
   const { problemId } = useParams();
   return (
-    <Suspense
-      fallback={
-        <EditorPage title="문제 작업 공간">
-          <div className="loading">작업 공간을 불러오고 있습니다.</div>
-        </EditorPage>
-      }
-    >
+    <Suspense fallback={null}>
       <ProblemWorkspace key={problemId} />
     </Suspense>
   );
@@ -555,13 +549,7 @@ const router = createBrowserRouter([
             path: '/service-master/problems',
             element: (
               <EditorPage title="문제 제작 현황">
-                <Suspense
-                  fallback={
-                    <div className="loading">
-                      제작 현황을 불러오고 있습니다.
-                    </div>
-                  }
-                >
+                <Suspense fallback={null}>
                   <ServiceMasterProblems />
                 </Suspense>
               </EditorPage>

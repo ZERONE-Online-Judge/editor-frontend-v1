@@ -649,11 +649,7 @@ export default function ProblemWorkspace() {
               aria-busy={requesting}
               className="workspace-content"
             >
-              <Suspense
-                fallback={
-                  <div className="loading">화면을 불러오고 있습니다.</div>
-                }
-              >
+              <Suspense fallback={null}>
                 {components[tab] || <Overview />}
               </Suspense>
             </fieldset>
