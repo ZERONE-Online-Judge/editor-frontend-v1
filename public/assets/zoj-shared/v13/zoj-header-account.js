@@ -28,8 +28,18 @@ template.innerHTML = `
         </svg>
         계정 관리
       </a>
-      <a class="zs-profile-link" href="https://problems.zoj.kr/problems/submissions">제출 기록</a>
-      <a class="zs-profile-link" href="https://problems.zoj.kr/problems?state=marked">북마크</a>
+      <a class="zs-profile-link" href="https://problems.zoj.kr/problems/submissions">
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 11a9 9 0 1 1 2.6 7.4M3 5v6h6M12 7v5l3 2"/>
+        </svg>
+        제출 기록
+      </a>
+      <a class="zs-profile-link" href="https://problems.zoj.kr/problems?state=marked">
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M5 21V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16l-7-4-7 4Z"/>
+        </svg>
+        북마크
+      </a>
       <button type="button">
         <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
           <path d="M10 17l5-5-5-5m5 5H3m10-8h5a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-5"/>

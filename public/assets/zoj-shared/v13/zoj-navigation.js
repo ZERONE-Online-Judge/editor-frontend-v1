@@ -101,15 +101,19 @@ class SiteNavigation extends HTMLElement {
       paths.map((x, i) => link(x, products[i][0] === product));
     top.append(...primary());
     tools.append(...support.map((x) => link(x)));
-    const local = () =>
-      sub.map(([label, path]) =>
-        link(
-          [label, url(product, path)],
-          path === window.location.pathname ||
-            (path === '/problems/status' &&
-              window.location.pathname === '/problems/submissions'),
-        ),
-      );
+    const local = () => {
+      const current = window.location.pathname.replace(/\/+$/, '') || '/';
+      return sub.map(([label, path]) => {
+        const active =
+          current === path ||
+          (product === 'problems' &&
+            path.startsWith('/problems/') &&
+            current.startsWith(path + '/')) ||
+          (path === '/problems/status' &&
+            /^\/problems\/submissions(?:\/|$)/.test(current));
+        return link([label, url(product, path)], active);
+      });
+    };
     let prevPath;
     const refresh = () => {
       if (prevPath === window.location.pathname) return;

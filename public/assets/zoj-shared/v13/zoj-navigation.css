@@ -273,19 +273,6 @@ header.zoj-header .zs-photo:not([hidden]) {
   height: 100%;
   object-fit: cover;
 }
-header.zoj-header .zoj-header__account-actions .zs-profile-link {
-  display: flex;
-  gap: 10px;
-  align-items: center;
-  min-height: 40px;
-  padding: 8px 10px;
-  font-weight: 550;
-  color: var(--zs-ink);
-  text-decoration: none;
-}
-header.zoj-header .zoj-header__account-actions .zs-profile-link:hover {
-  background: #f1efff;
-}
 @media (max-width: 980px) {
   header:has(zoj-site-nav:defined) :is(.zoj-header__inner, .site-header-inner) {
     column-gap: 8px !important;
