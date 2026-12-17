@@ -209,7 +209,6 @@ function SingleVerificationForm() {
     try {
       await run('verify', {
         single_verification: true,
-        execution_backend: 'zoj',
         snapshot,
         testset: selectedSets[0],
         testsets: selectedSets,
@@ -245,7 +244,7 @@ function SingleVerificationForm() {
         aria-label="단일 코드 검증 실행"
       >
         <div className="single-verification-environment">
-          <strong>ZOJ 실제 채점기</strong>
+          <strong>단일 검증 안내</strong>
           <p className="muted small">
             테스트 준비에는 선택한 자료의 생성기·Main 정답·검사기를 사용합니다.
             검증한 코드는 실행 기록에 보관됩니다.

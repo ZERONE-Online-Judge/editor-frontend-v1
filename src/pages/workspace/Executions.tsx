@@ -315,12 +315,7 @@ export default function Executions({
     try {
       await run(
         kind,
-        {
-          ...options,
-          ...(['verify', 'package', 'stress'].includes(kind)
-            ? { execution_backend: 'zoj' }
-            : {}),
-        },
+        options,
         kind === 'package' ? { reuse: !rebuildPackage } : undefined,
       );
     } catch (e) {
@@ -397,13 +392,11 @@ export default function Executions({
   }
   const environmentPanel = (
     <section className={verification ? 'verification-environment' : 'card'}>
-      <strong>ZOJ 실제 채점기 · 대회와 같은 환경</strong>
+      <strong>시간·메모리 제한</strong>
       <p className="muted">
-        전체 풀이 검증·스트레스 테스트·패키지 검증은 ZOJ 채점기로 실행합니다.
-        언어별 설정을 비워두면 자동 보정하며, 개요의 기본 정보에서 지정한 값이나
-        자동 보정 끄기를 적용합니다. Main 정답 생성도 같은 ZOJ 채점기와 언어별
-        제한을 사용하며 생성기·Validator 등 제작 작업도 ZOJ 에이전트가
-        처리합니다.
+        풀이 검증과 Main 정답 생성에는 개요의 기본 정보에서 설정한 제한을
+        적용합니다. 언어별 제한을 비워 두면 자동 보정을 사용합니다. 자동 보정을
+        끄면 기본 제한을 적용합니다.
       </p>
       <Link
         className="text-link"
@@ -926,20 +919,11 @@ export default function Executions({
                   {validationFeedback && (
                     <ValidationResults key={job.id} job={job} />
                   )}
-                  <p className="muted small">
-                    {job.result.runtime?.backend === 'archive'
-                      ? '저장된 자료로 ZIP 생성 · 코드 실행 없음'
-                      : '저장된 검증 환경 · '}
-                    {job.result.runtime?.backend === 'archive'
-                      ? ''
-                      : (job.result.runtime?.backend ??
-                            job.options.execution_backend) === 'zoj'
-                        ? 'ZOJ 실제 채점기'
-                        : job.result.runtime?.backend === 'agent' ||
-                            job.options.execution_transport === 'agent'
-                          ? 'ZOJ 에이전트 · 제작 작업'
-                          : '이전 Editor 실행 기록'}
-                  </p>
+                  {job.result.runtime?.backend === 'archive' && (
+                    <p className="muted small">
+                      저장된 자료로 ZIP 생성 · 코드 실행 없음
+                    </p>
+                  )}
                   <p className="muted small">
                     자료 기준:{' '}
                     {job.options.snapshot === 'committed'
@@ -991,30 +975,28 @@ export default function Executions({
                   {job.result.execution_runs?.length ? (
                     <details className="notice neutral agent-execution-log">
                       <summary>
-                        에이전트 실행 기록 · {job.result.execution_runs.length}
-                        회
+                        작업별 실행 기록 · {job.result.execution_runs.length}회
                       </summary>
                       <p className="muted small">
-                        컴파일·생성·검증·PDF 실행을 담당한 실제 노드와 실행
-                        자원을 확인합니다.
+                        각 작업의 실행 결과와 CPU 시간, 메모리 사용량을
+                        확인합니다.
                       </p>
                       <PaginatedList
                         items={job.result.execution_runs}
                         resetKey={job.id}
-                        label="에이전트 실행 기록"
+                        label="작업별 실행 기록"
                       >
                         {(runs) => (
                           <div
                             className="table-scroll"
                             role="region"
-                            aria-label="에이전트 실행 기록 표"
+                            aria-label="작업별 실행 기록 표"
                             tabIndex={0}
                           >
                             <table className="data-table">
                               <thead>
                                 <tr>
-                                  <th>채점 노드</th>
-                                  <th>환경</th>
+                                  <th>작업</th>
                                   <th>실행 결과</th>
                                   <th>CPU 시간</th>
                                   <th>메모리</th>
@@ -1024,19 +1006,13 @@ export default function Executions({
                                 {runs.map((run) => (
                                   <tr key={run.task_id}>
                                     <td>
-                                      <span
-                                        className="agent-execution-node"
-                                        title={run.node_name || '채점 노드'}
-                                      >
-                                        {run.node_name || '채점 노드'}
-                                      </span>
-                                    </td>
-                                    <td>
                                       {run.runtime === 'renderer'
                                         ? 'PDF 렌더링'
                                         : run.runtime === 'reference'
-                                          ? 'Main 정답 생성 · ZOJ 채점기'
-                                          : '제작용 실행'}
+                                          ? 'Main 정답 생성'
+                                          : (run.tool_kind &&
+                                              toolLabels[run.tool_kind]) ||
+                                            '자료 준비'}
                                     </td>
                                     <td>
                                       {{
@@ -1661,3 +1637,11 @@ export function CodeEvidence({
     </div>
   );
 }
+
+const toolLabels: Record<string, string> = {
+  compile: '도구 컴파일',
+  generator: '입력 생성',
+  validator: '입력 검증',
+  checker: '출력 검사',
+  'package-build': '패키지 정보 확인',
+};

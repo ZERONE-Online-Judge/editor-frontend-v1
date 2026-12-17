@@ -725,7 +725,7 @@ test('Linux package verification uses ZOJ while retaining offline replay materia
   assert.equal(requests.length, 1);
   assert.equal(requests[0].body.kind, 'package');
   assert.equal(requests[0].body.options.export_format, 'linux');
-  assert.equal(requests[0].body.options.execution_backend, 'zoj');
+  assert.equal(requests[0].body.options.execution_backend, undefined);
   assert.equal(requests[0].body.reuse, true);
   assert.equal(requests[0].body.options.reuse, undefined);
 });
@@ -1303,7 +1303,7 @@ test('judge agent summaries show only maximum time and memory without nested dis
   assert.equal(summary.querySelectorAll('details').length, 0);
   assert.match(
     summary.querySelector('.solution-judge-agent').textContent,
-    /zoj-judge-agent-04.*v0.2.23.*120개 테스트/,
+    /120개 테스트/,
   );
   const records = summary.querySelectorAll('.solution-judge-run');
   assert.deepEqual(
@@ -1458,7 +1458,7 @@ test('multi-set results keep duplicate group names and agent evidence inside the
   assert.match(groups[0].textContent, /작은 입력.*예선/);
   assert.match(groups[1].textContent, /작은 입력.*본선/);
   assert.ok(summary.contains(panel.querySelector('.solution-judge-agent')));
-  assert.match(summary.textContent, /zoj-agent-01.*v0.3.0/);
+  assert.doesNotMatch(summary.textContent, /zoj-agent-01|v0.3.0/);
   assert.match(
     summary.querySelector('.solution-judge-metrics').textContent,
     /0ms/,
@@ -2092,7 +2092,6 @@ test('explicit verification starts once with the chosen testset and environment'
     testsets: ['extra'],
     verify: true,
     force_prepare: false,
-    execution_backend: 'zoj',
   });
   assert.match(host.querySelector('#location').textContent, /job=new-verify/);
   assert.match(
@@ -3772,7 +3771,7 @@ test('Unsupported solution languages show file settings without an isolated judg
   assert.equal(state.document.solutions['main.py'].language, 'python3');
   requestError = null;
   await click('전체 풀이 검증 시작');
-  assert.equal(requests.at(-1).body.options.execution_backend, 'zoj');
+  assert.equal(requests.at(-1).body.options.execution_backend, undefined);
 });
 
 test('Checker compatibility links open the actual source settings without changing code or starting a job', async () => {

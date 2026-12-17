@@ -266,7 +266,6 @@ test('pasted code executes as the only temporary target with one extension and g
     'verify',
     {
       single_verification: true,
-      execution_backend: 'zoj',
       snapshot: 'working_copy',
       testset: 'tests',
       testsets: ['tests'],
@@ -331,7 +330,7 @@ test('a dropped Python file can use PyPy and a rejected file leaves the draft in
   assert.equal(runs.length, 0);
 
   await click(button('이 코드만 검증'));
-  assert.equal(runs[0][1].execution_backend, 'zoj');
+  assert.equal(runs[0][1].execution_backend, undefined);
   assert.deepEqual(runs[0][1].temporary_solutions, [
     { name: 'other.py', language: 'pypy3', tag: 'OK', content },
   ]);

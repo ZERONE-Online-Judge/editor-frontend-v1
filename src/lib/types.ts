@@ -495,6 +495,7 @@ export type Job = {
     };
     execution_runs?: {
       task_id: string;
+      tool_kind?: string;
       runtime: string;
       node_name?: string | null;
       agent_version?: string;

@@ -87,8 +87,6 @@ export default function SolutionJudgeSummary({
       {solution.judge_runs?.map((record) => (
         <div className="solution-judge-run" key={record.id}>
           <div className="solution-judge-agent">
-            <span>{record.node_name || '채점 노드 정보 없음'}</span>
-            {record.agent_version && <span>v{record.agent_version}</span>}
             <span>
               {record.testset} · {record.testcase_count}개 테스트
             </span>
