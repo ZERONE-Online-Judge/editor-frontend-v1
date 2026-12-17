@@ -45,6 +45,21 @@
 .zoj-statement .zoj-tex-sans {
   font-family: Arial, sans-serif;
 }
+.zoj-statement table > caption {
+  caption-side: top;
+  padding-bottom: 0.5rem;
+  text-align: left;
+  font-weight: 600;
+}
+.zoj-statement table:has(> caption) td > pre:only-child {
+  margin: 0;
+  padding: 0;
+  background: none;
+}
+.zoj-statement figure {
+  margin: 1rem 0;
+}
+.zoj-statement figcaption,
 .zoj-statement .zoj-tex-caption {
   margin: 0.5rem 0 1rem;
   font-size: 0.85em;

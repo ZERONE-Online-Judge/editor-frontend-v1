@@ -362,3 +362,18 @@ test('math after array indices and TeX quote marks survives line wrapping', asyn
   assert.equal(doc.querySelectorAll('.katex').length, 2);
   assert.match(doc.body.textContent, /S\[i\]\[j\]/);
 });
+
+test('interactive table and figure captions stay inside their containers', async () => {
+  const doc = await render(
+    '<table><caption onclick="alert(1)">상호작용 예제 1</caption><thead><tr><th>읽기</th><th>쓰기</th></tr></thead><tbody><tr><td></td><td>\n<pre>q 43</pre>\n</td></tr></tbody></table>\n\n<figure><figcaption>그림 1</figcaption></figure>',
+  );
+  const caption = doc.querySelector('table > caption');
+  assert.equal(caption?.textContent, '상호작용 예제 1');
+  assert.equal(caption.hasAttribute('onclick'), false);
+  assert.equal(doc.querySelector('td pre')?.textContent, 'q 43');
+  assert.equal(doc.querySelector('figure > figcaption')?.textContent, '그림 1');
+  assert.doesNotMatch(
+    doc.body.textContent,
+    /<\/?(?:caption|figure|figcaption)>/,
+  );
+});
