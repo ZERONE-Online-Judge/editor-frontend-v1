@@ -73,7 +73,13 @@ export default function Review() {
   const sampleKey = JSON.stringify(
     Object.values(doc.testsets).flatMap((set) =>
       Object.values(set.tests)
-        .filter((t) => t.sample && (t.input_sha || t.statement_input != null))
+        .filter(
+          (t) =>
+            t.sample &&
+            (doc.info.interactive
+              ? t.statement_input != null && t.statement_output != null
+              : t.input_sha || t.statement_input != null),
+        )
         .map((t) => [
           t.input_sha,
           t.answer_sha,

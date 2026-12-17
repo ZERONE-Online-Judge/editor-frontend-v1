@@ -667,8 +667,9 @@ export default function Tests() {
                   있습니다.
                 </p>
                 <p id="test-sample-guidance">
-                  입력·출력을 등록한 뒤 ‘지문 예제’를 선택하면 문제 지문에 예제
-                  입출력으로 표시됩니다.{' '}
+                  {doc.info.interactive
+                    ? '인터랙티브 예제는 테스트 편집에서 공개할 대화 내용을 별도로 입력하세요.'
+                    : '입력·출력을 등록한 뒤 ‘지문 예제’를 선택하면 문제 지문에 예제 입출력으로 표시됩니다.'}{' '}
                   <Link to={`/problems/${data.problem.id}/review`}>
                     문제 미리보기에서 확인
                   </Link>
@@ -897,7 +898,13 @@ export default function Tests() {
                                 aria-label={`테스트 ${test.index} 지문 예제로 표시`}
                                 aria-describedby="test-sample-guidance"
                                 checked={test.sample}
-                                disabled={!editable}
+                                disabled={
+                                  !editable ||
+                                  (doc.info.interactive &&
+                                    !test.sample &&
+                                    (test.statement_input == null ||
+                                      test.statement_output == null))
+                                }
                                 onChange={(e) =>
                                   mutate((d) => {
                                     const item = Object.values(
@@ -1198,11 +1205,11 @@ export function TestEditor({
         points: test?.points || 0,
         description,
         sample,
-        ...(displayOnly
+        ...(displayOnly || (sample && doc.info.interactive)
           ? {
               statement_input: automaticToLf(displayInput),
               statement_output: automaticToLf(displayOutput),
-              verify_statement_io: verifyDisplay,
+              verify_statement_io: !doc.info.interactive && verifyDisplay,
             }
           : {}),
       };
@@ -1302,8 +1309,8 @@ export function TestEditor({
           <label className="checkbox">
             <input
               type="checkbox"
-              checked={displayOnly}
-              disabled={!editable || busy}
+              checked={doc.info.interactive || displayOnly}
+              disabled={doc.info.interactive || !editable || busy}
               onChange={(e) => {
                 setDisplayOnly(e.target.checked);
                 if (
@@ -1318,7 +1325,7 @@ export function TestEditor({
             />
             지문 표시용 입출력을 별도로 작성
           </label>
-          {displayOnly && (
+          {(doc.info.interactive || displayOnly) && (
             <>
               <div className="form-grid">
                 <CodeEditor
@@ -1341,17 +1348,16 @@ export function TestEditor({
               <label className="checkbox">
                 <input
                   type="checkbox"
-                  checked={verifyDisplay}
+                  checked={!doc.info.interactive && verifyDisplay}
                   onChange={(e) => setVerifyDisplay(e.target.checked)}
-                  disabled={!editable || busy}
+                  disabled={doc.info.interactive || !editable || busy}
                 />
                 입력·정답 생성 시 표시용 입출력도 검증
               </label>
               <p className="muted small">
-                실제 채점 입력·정답은 위 표시값으로 바꾸지 않습니다. 검증을 켜면
-                Validator와 Main을 실행하고 표시용 출력이 Checker를 통과하는지
-                확인합니다. 인터랙티브 대화 예제는 자동 검증을 해제하고 직접
-                검수하세요.
+                {doc.info.interactive
+                  ? '공개할 대화 예제를 직접 작성하고 확인하세요. 비공개 테스트 입력과 Interactor 참고 자료는 예제로 사용하지 않습니다.'
+                  : '실제 채점 입력·정답은 위 표시값으로 바꾸지 않습니다. 검증을 켜면 Validator와 Main을 실행하고 표시용 출력이 Checker를 통과하는지 확인합니다.'}
               </p>
             </>
           )}

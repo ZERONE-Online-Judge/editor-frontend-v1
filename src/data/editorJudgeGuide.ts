@@ -82,7 +82,7 @@ export const editorJudgeTroubleshooting = [
   {
     title: '가져온 문제를 ZOJ에서 검증하지 못할 때',
     description:
-      'ZOJ 실제 검증은 표준 입출력의 비대화형 문제를 지원합니다. 인터랙티브, 파일 입출력, PE 기대 판정 또는 결합 grader를 사용하는 자료는 호환성 안내에서 확인하세요.',
+      '표준 입출력 문제와 인터랙티브 문제를 검증할 수 있습니다. 인터랙티브 문제는 Interactor와 풀이가 대화한 뒤 Checker가 기록 파일을 검사합니다. 파일 입출력, PE 기대 판정, 결합 grader는 지원하지 않습니다.',
   },
   {
     title: '채점 요청이 기다리거나 오류로 끝날 때',
