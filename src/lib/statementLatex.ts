@@ -7,9 +7,15 @@ const escapeHtml = (value: string) =>
         c
       ]!,
   );
-// Keep Markdown from consuming TeX escapes or interpreting math as markup.
+// Imported HTML statements encode operators. Decode one layer, then
+// escape the complete formula as text before handing it to Markdown.
 const escapeMath = (value: string) =>
-  value.replace(/[^\p{L}\p{N}\t ]/gu, (c) => `&#${c.codePointAt(0)};`);
+  value
+    .replace(
+      /&(lt|gt|amp);/g,
+      (_, name: string) => ({ lt: '<', gt: '>', amp: '&' })[name]!,
+    )
+    .replace(/[^\p{L}\p{N}\t ]/gu, (c) => `&#${c.codePointAt(0)};`);
 const unescapeText = (value: string) =>
   value.replace(/\\([%&#_${}])/g, '$1').replace(/\\textbackslash\{\}/g, '\\');
 
@@ -124,10 +130,21 @@ export function statementToMarkdown(value: string): string {
     source: string,
     token: string,
     from: number,
-    multiline = true,
+    display: boolean,
   ) => {
     for (let i = from; i < source.length; i++) {
-      if (!multiline && source[i] === '\n') return -1;
+      if (!display) {
+        // A soft wrap is legal inside inline TeX. A paragraph break
+        // or an HTML boundary must never be consumed as math.
+        if (source[i] === '\n' && /^\n[ \t]*\n/.test(source.slice(i)))
+          return -1;
+        if (source[i] === '<') {
+          const tag = /^<\/?([a-z][\w-]*)(?:\s[^<>]*)?\/?>/i.exec(
+            source.slice(i),
+          );
+          if (tag && htmlElements.has(tag[1].toLowerCase())) return -1;
+        }
+      }
       if (source.startsWith(token, i)) return i;
       if (source[i] === '\\') i++;
     }
@@ -141,7 +158,12 @@ export function statementToMarkdown(value: string): string {
       const tail = source.slice(i);
       if (source.startsWith('](', i)) {
         const destination = argument(source, i + 1, '(', ')');
-        if (destination) {
+        // Array subscripts followed by a parenthesized HTML formula
+        // (e.g. S[i][j](<span>$i < n$</span>)) are not Markdown links.
+        if (
+          destination &&
+          !/^\s*<([a-z][\w-]*)\b[^>]*>[\s\S]*<\/\1\s*>/i.test(destination.value)
+        ) {
           output += `](${keep(destination.value)})`;
           i = destination.end;
           continue;

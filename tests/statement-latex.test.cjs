@@ -307,3 +307,58 @@ test('unrecognized angle-bracket text stays visible and Markdown autolinks still
   assert.ok(doc.body.textContent.includes('vector<int> set<N>'));
   assert.equal(doc.querySelector('a').href, 'https://example.test/');
 });
+
+test('wrapped inline math stays within its HTML element', async () => {
+  const doc = await render(
+    '<p>첫 줄 <span>$1 \\le W, S\n    \\le 10^{4}$</span>가 주어진다. ' +
+      '너비 <span>$X$</span>와 높이 <span>$Y$</span> ' +
+      '(<span>$1 \\le X,Y \\le\n    100$</span>).<br/>다음 <span>$W$</span>개 줄</p>',
+  );
+  assert.deepEqual(
+    [...doc.querySelectorAll('annotation')].map((item) =>
+      item.textContent.replace(/\s+/g, ' '),
+    ),
+    ['1 \\le W, S \\le 10^{4}', 'X', 'Y', '1 \\le X,Y \\le 100', 'W'],
+  );
+  assert.equal(doc.querySelectorAll('br').length, 1);
+  assert.equal(doc.querySelectorAll('.katex-error').length, 0);
+  assert.doesNotMatch(doc.body.textContent, /<\/?(?:span|br)|\$/);
+});
+
+test('inline math decodes escaped comparisons without injecting markup', async () => {
+  const doc = await render(
+    '<span>$s_i &lt; s_\n    j &gt; 0$</span> ' +
+      '<span>$\\text{&lt;img src=x&gt;}$</span><code>$1\n+2$</code>',
+  );
+  assert.equal(doc.querySelectorAll('img,.katex-error').length, 0);
+  assert.equal(
+    doc.querySelector('annotation').textContent.replace(/\s+/g, ' '),
+    's_i < s_ j > 0',
+  );
+  assert.equal(doc.querySelector('code').textContent, '$1\n+2$');
+});
+
+test('unmatched dollars do not consume later HTML, paragraphs or code', async () => {
+  const doc = await render(
+    '<p><span>$9</span> 가격 <span>$W$</span><br/>끝</p>\n\n' +
+      '가격 $3\n\n다음 $X$ 그리고 \\(1\n+2\\)와 <code>$Z$</code>',
+  );
+  assert.deepEqual(
+    [...doc.querySelectorAll('annotation')].map((node) =>
+      node.textContent.trim().replace(/\s+/g, ' '),
+    ),
+    ['W', 'X', '1 +2'],
+  );
+  assert.match(doc.body.textContent, /\$9/);
+  assert.match(doc.body.textContent, /\$3/);
+  assert.equal(doc.querySelector('code').textContent, '$Z$');
+});
+
+test('math after array indices and TeX quote marks survives line wrapping', async () => {
+  const doc = await render(
+    "<p>S[i][j](<span>$0 \\le i, j &lt;\n    B$</span>)와 <span>$m =\n \\text{`}A\\text{'}$</span></p>",
+  );
+  assert.equal(doc.querySelectorAll('a,.katex-error').length, 0);
+  assert.equal(doc.querySelectorAll('.katex').length, 2);
+  assert.match(doc.body.textContent, /S\[i\]\[j\]/);
+});
