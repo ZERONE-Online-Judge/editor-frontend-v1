@@ -1,4 +1,5 @@
 import LanguageLimits from '../../components/LanguageResourceLimits';
+import { configuredLanguageCount } from '../../lib/languageLimits';
 import { Link } from 'react-router-dom';
 import { useState } from 'react';
 import { patch, put } from '../../lib/api';
@@ -18,6 +19,9 @@ export default function Overview() {
   } = useWorkspace();
   const [note, setNote] = useState(data.problem.note);
   const [deleting, setDeleting] = useState(false);
+  const configuredLanguages = configuredLanguageCount(
+    doc.language_resource_limits,
+  );
   const cautions = preparationCautions(doc);
   const required = cautions.filter((c) => c.blocking);
   const recommended = cautions.filter((c) => !c.blocking);
@@ -107,8 +111,8 @@ export default function Overview() {
                 <small>시간·메모리 제한 · 모든 생성·검증에 공통 적용</small>
               </span>
               <span className="language-limits-state">
-                {Object.keys(doc.language_resource_limits || {}).length
-                  ? `${Object.keys(doc.language_resource_limits || {}).length}개 언어 설정됨`
+                {configuredLanguages
+                  ? `${configuredLanguages}개 언어 설정됨`
                   : '기본 보정 사용'}
                 <Icon name="down" />
               </span>

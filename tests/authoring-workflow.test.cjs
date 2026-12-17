@@ -972,6 +972,142 @@ test('preparation readiness includes scoped wrong tags but excludes globally ski
   );
 });
 
+async function enter(element, value) {
+  await act(async () => {
+    Object.getOwnPropertyDescriptor(
+      window.HTMLInputElement.prototype,
+      'value',
+    ).set.call(element, value);
+    element.dispatchEvent(new window.Event('input', { bubbles: true }));
+  });
+}
+
+test('Language groups cover each runtime once and keep Python memory adjustments separate', () => {
+  const { limitGroups, configuredLanguageCount, patchLimits, effectiveLimits } =
+    source('lib/languageLimits.ts');
+  const { ACTIVE_LANGUAGE_IDS } = require('../src/shared/judgeCatalog.ts');
+  assert.deepEqual(
+    limitGroups.map((g) => g.label),
+    [
+      'C',
+      'C++',
+      'Python',
+      'Java',
+      'Kotlin',
+      'JavaScript',
+      'TypeScript',
+      'C#',
+      'Go',
+      'Rust 2024',
+    ],
+  );
+  assert.deepEqual(
+    limitGroups.flatMap((g) => g.versions.map((v) => v.id)),
+    [...ACTIVE_LANGUAGE_IDS],
+  );
+  const python = limitGroups.find((g) => g.label === 'Python');
+  const doc = { info: { time_limit_ms: 1000, memory_limit_mb: 256 } };
+  const limits = patchLimits({}, python.versions, { time_limit_ms: 6200 });
+  assert.equal(configuredLanguageCount(limits), 1);
+  assert.deepEqual(Object.keys(limits), [
+    'python311',
+    'python313',
+    'python314',
+    'pypy3',
+  ]);
+  for (const id of Object.keys(limits)) {
+    assert.deepEqual(
+      effectiveLimits({ ...doc, language_resource_limits: limits }, id),
+      {
+        time_limit_ms: 6200,
+        memory_limit_mb: id === 'pypy3' ? 640 : 544,
+      },
+    );
+  }
+  assert.deepEqual(
+    patchLimits(limits, python.versions, { time_limit_ms: undefined }),
+    {},
+  );
+});
+
+test('Java group edits only the selected field and supports per-version exceptions', async () => {
+  const Card = source('components/LanguageResourceLimits.tsx').default;
+  const { configuredLanguageCount } = source('lib/languageLimits.ts');
+  const original = {
+    java8: { time_limit_ms: 1250, disable_auto_adjustment: true },
+    java21: { memory_limit_mb: 480 },
+    kotlin: { memory_limit_mb: 333 },
+  };
+  let saved,
+    changes = 0;
+  function Form() {
+    const [limits, setLimits] = React.useState(original);
+    saved = limits;
+    return React.createElement(Card, {
+      document: {
+        info: { time_limit_ms: 1000, memory_limit_mb: 256 },
+        language_resource_limits: limits,
+      },
+      onChange: (value) => {
+        changes++;
+        setLimits(value);
+      },
+    });
+  }
+  const { host, close } = await mount(Form);
+  const input = (label) => host.querySelector(`[aria-label="${label}"]`);
+  const toggle = input('Java 자동 보정 끄기');
+  const time = input('Java 시간 제한 (ms)');
+  const memory = input('Java 메모리 제한 (MiB)');
+  const summary = input('Java 버전별 설정');
+  const ids = ['java8', 'java17', 'java21', 'java25'];
+  try {
+    assert.equal(summary.parentElement.open, false);
+    assert.equal(toggle.indeterminate, true);
+    assert.equal(time.disabled, true);
+    assert.equal(time.placeholder, '버전별로 다름');
+    assert.equal(memory.placeholder, '버전별로 다름');
+    assert.equal(input('Python 메모리 제한 (MiB)').placeholder, '544~640');
+    assert.equal(changes, 0);
+    await enter(memory, '512');
+    assert.equal(changes, 1);
+    for (const id of ids)
+      assert.deepEqual(saved[id], { ...original[id], memory_limit_mb: 512 });
+    assert.equal(original.java21.memory_limit_mb, 480);
+    await act(async () => toggle.click());
+    assert.equal(toggle.indeterminate, false);
+    assert.equal(time.disabled, false);
+    assert.equal(saved.java8.time_limit_ms, 1250);
+    await enter(time, '2400');
+    assert.equal(changes, 3);
+    for (const id of ids)
+      assert.deepEqual(saved[id], {
+        disable_auto_adjustment: true,
+        memory_limit_mb: 512,
+        time_limit_ms: 2400,
+      });
+    assert.equal(configuredLanguageCount(saved), 2);
+    await act(async () => summary.click());
+    assert.equal(summary.parentElement.open, true);
+    await enter(input('Java 17 메모리 제한 (MiB)'), '448');
+    assert.equal(saved.java17.memory_limit_mb, 448);
+    assert.equal(saved.java21.memory_limit_mb, 512);
+    assert.equal(memory.value, '');
+    assert.equal(time.value, '2400');
+    await act(async () => toggle.click());
+    for (const id of ids)
+      assert.deepEqual(saved[id], {
+        memory_limit_mb: id === 'java17' ? 448 : 512,
+      });
+    await enter(memory, '256');
+    await enter(memory, '');
+    assert.deepEqual(saved, { kotlin: original.kotlin });
+    assert.equal(configuredLanguageCount(saved), 1);
+  } finally {
+    await close();
+  }
+});
+
 test('Language time controls require manual mode, apply base time when blank, and preserve memory on automatic return', async () => {
   const Card = source('components/LanguageResourceLimits.tsx').default;
   const { effectiveLimits } = source('lib/languageLimits.ts');
@@ -1000,17 +1136,17 @@ test('Language time controls require manual mode, apply base time when blank, an
   const time = input('PyPy 3 시간 제한 (ms)');
   const memory = input('PyPy 3 메모리 제한 (MiB)');
   const manual = input('PyPy 3 자동 보정 끄기');
-  async function enter(element, value) {
-    await act(async () => {
-      Object.getOwnPropertyDescriptor(
-        window.HTMLInputElement.prototype,
-        'value',
-      ).set.call(element, value);
-      element.dispatchEvent(new window.Event('input', { bubbles: true }));
-    });
-  }
   try {
-    assert.equal(host.querySelectorAll('input[type=checkbox]').length, 15);
+    assert.equal(
+      host.querySelectorAll(
+        '.language-limit-group > .language-limit-row input[type=checkbox]',
+      ).length,
+      8,
+    );
+    assert.equal(
+      host.querySelectorAll('details input[type=checkbox]').length,
+      10,
+    );
     assert.equal(changes, 0, 'loading legacy overrides must not rewrite them');
     assert.deepEqual(saved, original);
     assert.equal(manual.checked, false);
