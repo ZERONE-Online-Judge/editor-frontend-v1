@@ -1,3 +1,5 @@
+import { formatStatementIO } from '@zoj/problem-workspace-ui';
+import '@zoj/problem-workspace-ui/styles.css';
 import ReactMarkdown from 'react-markdown';
 import type { Components } from 'react-markdown';
 import remarkGfm from 'remark-gfm';
@@ -21,9 +23,11 @@ const statementComponents: Components = {
 
 export default function Markdown({
   children,
+  ioFormat = false,
   assets = {},
 }: {
   children: string;
+  ioFormat?: boolean;
   assets?: Record<string, string>;
 }) {
   const source = useMemo(() => latexToMarkdown(children), [children]);
@@ -45,6 +49,7 @@ export default function Markdown({
         rehypePlugins={[
           rehypeRaw,
           [rehypeSanitize, statementSchema],
+          ...(ioFormat ? [formatStatementIO] : []),
           [
             rehypeKatex,
             { throwOnError: false, trust: false, maxExpand: 1000, maxSize: 20 },

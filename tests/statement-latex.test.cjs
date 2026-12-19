@@ -53,7 +53,7 @@ function source(file, imports) {
   );
   return mod.exports;
 }
-async function render(value, withAsset = false) {
+async function render(value, withAsset = false, ioFormat = false) {
   const imports = await ready;
   const file = path.resolve(
     __dirname,
@@ -76,8 +76,11 @@ async function render(value, withAsset = false) {
   const props = editor
     ? { children: value, assets: withAsset ? assets : {} }
     : { statement: value, assets: withAsset ? assets : [] };
-  return new JSDOM(renderToStaticMarkup(React.createElement(Component, props)))
-    .window.document;
+  return new JSDOM(
+    renderToStaticMarkup(
+      React.createElement(Component, { ...props, ioFormat }),
+    ),
+  ).window.document;
 }
 
 test('user zombie statement renders bold text spanning inline code', async () => {
@@ -406,4 +409,34 @@ test('verbatim content and code keep literal TeX commands', async () => {
     '\\verb|\\mbox{x}|',
   );
   assert.equal(doc.querySelector('code').textContent, '$\\mbox{y}$');
+});
+
+test('input and output layouts render formula rows but preserve code and maps', async () => {
+  const block = String.raw`<pre><code>$T\ m$
+$n_0\ k_0$
+$\vdots$
+$n_{T-1}\ k_{T-1}$
+</code></pre>`;
+  const doc = await render(block, false, true);
+  assert.equal(doc.querySelectorAll('.zoj-io-line .katex').length, 4);
+  assert.equal(doc.querySelectorAll('pre, .katex-error').length, 0);
+  const matrix = await render(
+    '<pre><code>$a_1$ $a_2$ ... $a_n$\n:\n$b$</code></pre>',
+    false,
+    true,
+  );
+  assert.equal(matrix.querySelectorAll('.zoj-io-line').length, 3);
+  assert.equal(matrix.querySelectorAll('.katex').length, 4);
+  assert.match(matrix.body.textContent, /\.\.\./);
+  assert.ok((await render(block)).querySelector('pre'));
+  for (const literal of [
+    '<pre>....$...$...*..*...|...</pre>',
+    '<pre><code>$T$\nprint(value)</code></pre>',
+    '<pre><code>$T$\n$n_0</code></pre>',
+    '<pre><code class="language-bash">$T$</code></pre>',
+  ]) {
+    const untouched = await render(literal, false, true);
+    assert.ok(untouched.querySelector('pre'));
+    assert.equal(untouched.querySelector('.katex'), null);
+  }
 });

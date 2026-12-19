@@ -181,6 +181,7 @@ export default function Statements() {
                   <div className="card statement-preview">
                     <span className="eyebrow">미리보기</span>
                     <Markdown
+                      ioFormat={field.key === 'input' || field.key === 'output'}
                       assets={statementAssets(data.problem.id, doc.files)}
                     >
                       {String(statement[field.key]) ||

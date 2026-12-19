@@ -295,7 +295,10 @@ export default function Review() {
             statement[key as keyof typeof statement] ? (
               <section key={key} data-print-included={printChoices[key]}>
                 {title && <h2>{title}</h2>}
-                <Markdown assets={statementAssets(data.problem.id, doc.files)}>
+                <Markdown
+                  ioFormat={key === 'input' || key === 'output'}
+                  assets={statementAssets(data.problem.id, doc.files)}
+                >
                   {String(statement[key as keyof typeof statement])}
                 </Markdown>
               </section>
