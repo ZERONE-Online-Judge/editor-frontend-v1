@@ -260,6 +260,13 @@ function Layout() {
                   : user
                     ? securityUrl('profile')
                     : '/login',
+                'data-zoj-login-url':
+                  authMode === 'sso' && !loading && !user
+                    ? `${ssoOrigin}/login?${new URLSearchParams({
+                        client: 'editor',
+                        next: '/problems',
+                      })}`
+                    : undefined,
                 'profile-url':
                   authMode === 'sso' && user
                     ? `${ssoOrigin}/api/header-session`
