@@ -7,6 +7,20 @@ const escapeHtml = (value: string) =>
         c
       ]!,
   );
+// Normalize the subset of imported LaTeX that KaTeX cannot parse.
+// Leave literal commands inside \verb and escaped backslashes intact.
+const compatibleMath = (value: string) =>
+  value.replace(
+    /\\\\|\\verb\*?([^\sA-Za-z*])[\s\S]*?\1|\\mbox(?=\s*\{)|\\begin\{array\}\{\*\{(\d{1,2})\}\{([clr])\}\}/g,
+    (token, delimiter?: string, count?: string, align?: string) => {
+      if (delimiter) return token.replace(/[ \t]*\n[ \t]*/g, ' ');
+      if (token === '\\mbox') return '\\text';
+      if (align && count && Number(count) > 0 && Number(count) <= 32)
+        return '\\begin{array}{' + align.repeat(Number(count)) + '}';
+      return token;
+    },
+  );
+
 // Imported HTML statements encode operators. Decode one layer, then
 // escape the complete formula as text before handing it to Markdown.
 const escapeMath = (value: string) =>
@@ -124,7 +138,7 @@ export function statementToMarkdown(value: string): string {
       : `<code>${escapeHtml(text)}</code>`;
   const math = (text: string, display: boolean) =>
     keep(
-      `<code class="language-math math-${display ? 'display' : 'inline'}">${escapeMath(text)}</code>`,
+      `<code class="language-math math-${display ? 'display' : 'inline'}">${escapeMath(compatibleMath(text))}</code>`,
     );
   const findEnd = (
     source: string,
