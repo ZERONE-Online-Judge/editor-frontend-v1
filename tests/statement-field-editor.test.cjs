@@ -458,6 +458,28 @@ test('SVG thumbnails and statements accept descriptive alt text and do not refet
   }
 });
 
+test('image placeholders omit paths during loading and on failure', async () => {
+  for (const alt of [
+    '/problems/example/file/statement/en/img-0001.jpg',
+    'figure.png',
+  ]) {
+    await act(async () =>
+      root.render(
+        h(Image, {
+          src: '/image/' + encodeURIComponent(alt),
+          alt,
+          properties: {},
+        }),
+      ),
+    );
+    const image = host.querySelector('img');
+    assert.equal(image.alt, alt);
+    assert.equal(host.textContent, '이미지를 불러오고 있습니다');
+    await act(async () => image.dispatchEvent(new window.Event('error')));
+    assert.equal(host.textContent, '이미지를 불러오지 못했습니다');
+  }
+});
+
 test('statement image placeholder spans authenticated fetch, native loading and decode without changing legacy declared layout', async () => {
   const previousFetch = global.fetch;
   const previousCreate = global.URL.createObjectURL;
@@ -485,7 +507,7 @@ test('statement image placeholder spans authenticated fetch, native loading and 
   try {
     await act(async () => root.render(h(Image, props)));
     const status = host.querySelector('[data-statement-image-state=loading]');
-    assert.match(status.textContent, /이미지를 불러오고 있습니다/);
+    assert.equal(status.textContent, '이미지를 불러오고 있습니다');
     assert.equal(status.style.width, '50%');
     assert.equal(status.style.height, '120px');
     assert.equal(status.style.minHeight, '0');

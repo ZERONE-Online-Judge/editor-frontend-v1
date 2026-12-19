@@ -16,6 +16,19 @@ export default function StatementImage(props: ImageProps) {
   return <ImageSource key={props.src} {...props} />;
 }
 
+// Imported statements sometimes use the original asset path as the alt text.
+function errorDescription(alt: string, src: string) {
+  const text = alt.trim();
+  if (
+    text === src ||
+    /[/\\]|%(?:2f|5c)|^(?:data:|blob:|asset-\d+$)|\.(?:avif|gif|jpe?g|png|svg|webp|bmp|tiff?)(?:[?#]|$)/i.test(
+      text,
+    )
+  )
+    return '';
+  return text;
+}
+
 function ImageSource({ src, alt, properties, compact = false }: ImageProps) {
   const internal = /^\/api\/problems\/[a-z\d-]+\/blobs\/[a-f\d]{64}$/.test(src);
   const [download, setDownload] = useState({ url: '', failed: false });
@@ -91,6 +104,7 @@ function ImageSource({ src, alt, properties, compact = false }: ImageProps) {
 
   if (!src) return null;
   const error = download.failed || state === 'error';
+  const description = error && errorDescription(alt, src);
   const loading = !error && state !== 'ready';
   const layout = compact
     ? { maxWidth: '100%', height: 'auto' }
@@ -135,7 +149,7 @@ function ImageSource({ src, alt, properties, compact = false }: ImageProps) {
                 ? '이미지를 불러오지 못했습니다'
                 : '이미지를 불러오고 있습니다'}
             </span>
-            {error && alt && <small>{alt}</small>}
+            {description && <small>{description}</small>}
           </span>
         </span>
       )}
