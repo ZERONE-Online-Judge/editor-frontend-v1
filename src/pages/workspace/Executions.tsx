@@ -837,6 +837,7 @@ export default function Executions({
                     job.result.package?.format === 'zoj' &&
                     can(data.problem, 'publish') && (
                       <ProblemsPublishing
+                        tags={doc.info.tags}
                         key={data.problem.id}
                         problemId={data.problem.id}
                         job={job}

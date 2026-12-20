@@ -1,3 +1,9 @@
+import {
+  indexAlgorithms,
+  normalizedTag,
+  selectedTags,
+  useAlgorithmCatalog,
+} from '../../lib/algorithms';
 import { useEffect, useState } from 'react';
 import { Badge, Icon, Modal, Notice } from '../../components/ui';
 import { api, ApiError, post, time } from '../../lib/api';
@@ -55,10 +61,12 @@ const statusTones = {
 export default function ProblemsPublishing({
   problemId,
   job,
+  tags,
   stale,
 }: {
   problemId: string;
   job: Job;
+  tags: string[];
   stale: boolean;
 }) {
   const endpoint = `/problems/${problemId}/zoj-problems-publications`;
@@ -70,6 +78,11 @@ export default function ProblemsPublishing({
   const [chosenTarget, chooseTarget] = useState<string>();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<ApiError | Error>();
+  const catalog = useAlgorithmCatalog();
+  const lookup = indexAlgorithms(catalog.items ?? []);
+  const algorithms = selectedTags(tags, lookup).filter((t) =>
+    lookup.has(normalizedTag(t)),
+  );
   const ready =
     job.status === 'completed' &&
     job.result.package?.format === 'zoj' &&
@@ -106,6 +119,7 @@ export default function ProblemsPublishing({
     (!currentTarget || currentTarget.revision !== intent.target?.revision);
   const intentReady =
     ready &&
+    algorithms.length > 0 &&
     !!intent &&
     intent.jobId === job.id &&
     intent.sourceRevision === job.revision &&
@@ -161,7 +175,10 @@ export default function ProblemsPublishing({
           type="button"
           className="button primary"
           disabled={
-            !ready || !history?.configured || (mode === 'update' && !target)
+            !ready ||
+            !algorithms.length ||
+            !history?.configured ||
+            (mode === 'update' && !target)
           }
           onClick={() => {
             setError(undefined);
@@ -234,6 +251,24 @@ export default function ProblemsPublishing({
         <p className="muted">
           현재 커밋의 검증을 완료한 ZOJ 형식 패키지를 선택하세요.
         </p>
+      )}
+      {catalog.failed ? (
+        <p role="alert">
+          분류를 불러오지 못했습니다.{' '}
+          <button type="button" className="button" onClick={catalog.retry}>
+            다시 시도
+          </button>
+        </p>
+      ) : (
+        catalog.items &&
+        (algorithms.length ? (
+          <p className="muted">알고리즘 분류 · {algorithms.join(' · ')}</p>
+        ) : (
+          <Notice tone="info">
+            문제 개요에서 알고리즘 분류를 한 개 이상 선택한 후 해당 버전의 검증
+            패키지로 요청하세요.
+          </Notice>
+        ))
       )}
       <div className="publication-history">
         <div className="section-heading">

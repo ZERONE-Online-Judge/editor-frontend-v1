@@ -1,3 +1,4 @@
+import AlgorithmPicker from '../../components/AlgorithmPicker';
 import LanguageLimits from '../../components/LanguageResourceLimits';
 import { configuredLanguageCount } from '../../lib/languageLimits';
 import { Link } from 'react-router-dom';
@@ -154,21 +155,15 @@ export default function Overview() {
             />
             <small>표준 출력은 stdout</small>
           </label>
-          <label className="span-2">
-            태그
-            <input
-              value={doc.info.tags.join(', ')}
-              onChange={(e) =>
-                mutate((d) => {
-                  d.info.tags = e.target.value
-                    .split(',')
-                    .map((t) => t.trim())
-                    .filter(Boolean);
-                })
-              }
-              placeholder="구현, 자료 구조, 문자열"
-            />
-          </label>
+          <AlgorithmPicker
+            tags={doc.info.tags}
+            disabled={!editable || busy}
+            onChange={(next) =>
+              mutate((d) => {
+                d.info.tags = next;
+              })
+            }
+          />
           <label className="span-2">
             내부 설명
             <textarea

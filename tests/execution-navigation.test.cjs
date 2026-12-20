@@ -104,11 +104,7 @@ function source(relative) {
         },
         put: putWorking,
       };
-    if (
-      /\/workspace\/(Overview|Collaboration|Revisions|Review|Materials)$/.test(
-        id,
-      )
-    )
+    if (/\/workspace\/(Collaboration|Revisions|Review|Materials)$/.test(id))
       return { __esModule: true, default: () => null };
     if (id.endsWith('/Markdown'))
       return { __esModule: true, default: () => null };
@@ -148,6 +144,22 @@ function job(id, kind, summary) {
   };
 }
 async function get(url, options = {}) {
+  if (url === '/public/problem-algorithms')
+    return [
+      { id: 'implementation', label: '구현', aliases: [], group: '주요 분류' },
+      {
+        id: 'dp',
+        label: '다이나믹 프로그래밍',
+        aliases: ['Dynamic Programming', '동적 계획법'],
+        group: '주요 분류',
+      },
+      {
+        id: 'bfs',
+        label: '너비 우선 탐색',
+        aliases: ['Breadth First Search'],
+        group: '그래프',
+      },
+    ];
   if (url.includes('/revision-preview?')) {
     const query = new URL(url, 'http://editor.test').searchParams;
     return {
@@ -451,7 +463,12 @@ beforeEach(() => {
     cautions: [],
     pending_preparations: [],
     document: {
-      info: { name: '합', tags: [], points_enabled: false, interactive: false },
+      info: {
+        name: '합',
+        tags: ['구현'],
+        points_enabled: false,
+        interactive: false,
+      },
       statements: {
         korean: {
           name: '합',
@@ -5511,4 +5528,77 @@ test('a revision conflict leaves the selected update and feedback visible withou
   );
   assert.equal(requests.length, 1);
   assert.equal(requests[0].body.target_problem_id, '21');
+});
+
+test('overview tags use catalog choices while preserving old private labels', async () => {
+  saveEnabled = true;
+  state.document.info.tags = ['예전 태그', '동적계획법', 'D.P.'];
+  await mount('overview');
+  const panel = host.querySelector('.algorithm-picker');
+  assert.ok(panel);
+  assert.equal(panel.querySelectorAll('.algorithm-tags button').length, 2);
+  assert.equal(
+    panel.querySelector('.legacy').textContent.includes('예전 태그'),
+    true,
+  );
+  const search = panel.querySelector('input[type=search]');
+  await act(() => {
+    Object.getOwnPropertyDescriptor(
+      window.HTMLInputElement.prototype,
+      'value',
+    ).set.call(search, 'dp');
+    search.dispatchEvent(new window.Event('input', { bubbles: true }));
+  });
+  assert.match(panel.textContent, /이미 선택한 분류/);
+  await act(() => {
+    Object.getOwnPropertyDescriptor(
+      window.HTMLInputElement.prototype,
+      'value',
+    ).set.call(search, 'Breadth-first seARch');
+    search.dispatchEvent(new window.Event('input', { bubbles: true }));
+  });
+  assert.equal(panel.querySelectorAll('[role=option]').length, 1);
+  await act(() =>
+    search.dispatchEvent(
+      new window.KeyboardEvent('keydown', { key: 'Enter', bubbles: true }),
+    ),
+  );
+  assert.equal(search.value, '');
+  await flush();
+  assert.equal(panel.querySelectorAll('.algorithm-tags button').length, 3);
+  assert.ok(panel.querySelector('[aria-label="너비 우선 탐색 제거"]'));
+  await act(() =>
+    panel.querySelector('[aria-label="다이나믹 프로그래밍 제거"]').click(),
+  );
+  await act(() =>
+    search.dispatchEvent(
+      new window.KeyboardEvent('keydown', { key: 'Escape', bubbles: true }),
+    ),
+  );
+  assert.equal(panel.querySelector('[role=listbox]'), null);
+  assert.ok(panel.querySelector('[aria-label="예전 태그 제거"]'));
+  assert.equal(panel.querySelectorAll('.algorithm-tags button').length, 2);
+  await click('작업 사본 저장');
+  assert.deepEqual(state.document.info.tags, ['예전 태그', '너비 우선 탐색']);
+});
+test('publishing needs a catalog selection and never counts a free-form tag', async () => {
+  state.document.info.tags = ['기존 메모'];
+  problemPublications.configured = true;
+  const selected = job('untagged', 'package', '문제집 공개 검증');
+  selected.result.package = {
+    format: 'zoj',
+    verified: true,
+    filename: 'new.zip',
+    size: 100,
+  };
+  jobs = [selected];
+  await mount('invocations?job=untagged');
+  const panel = host.querySelector('[aria-label="문제집 공개 요청"]');
+  assert.match(panel.textContent, /알고리즘 분류를 한 개 이상/);
+  assert.ok(
+    [...panel.querySelectorAll('button')].find((b) =>
+      b.textContent.includes('공개 검토 요청'),
+    ).disabled,
+  );
+  assert.equal(requests.length, 0);
 });
