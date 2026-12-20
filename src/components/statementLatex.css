@@ -51,11 +51,6 @@
   text-align: left;
   font-weight: 600;
 }
-.zoj-statement table:has(> caption) td > pre:only-child {
-  margin: 0;
-  padding: 0;
-  background: none;
-}
 .zoj-statement figure {
   margin: 1rem 0;
 }
