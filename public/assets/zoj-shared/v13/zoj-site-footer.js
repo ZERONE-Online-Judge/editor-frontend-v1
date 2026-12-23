@@ -112,7 +112,7 @@ footer.innerHTML = `
         <div class="zoj-footer-brand">
           <a href="${home.href}" aria-label="ZOJ 홈으로" class="zoj-footer-logo">
             <img alt="" width="40" height="40">
-            <span>ZOJ<span>Zerone Online Judge</span></span>
+            <span>ZOJ</span>
           </a>
           <p class="zoj-footer-description"></p>
           <div class="zoj-footer-brand-links">
@@ -141,7 +141,7 @@ footer.innerHTML = `
         </div>
       </details>
       <div class="zoj-footer-bottom">
-        <p>© ${new Date().getFullYear()} Zerone Online Judge</p>
+        <p>© ${new Date().getFullYear()} ZOJ</p>
         <div>
           <a href="https://github.com/ZERONE-Online-Judge">GitHub <span aria-hidden="true">↗</span></a>
           <button type="button">맨 위로 <span aria-hidden="true">↑</span></button>
