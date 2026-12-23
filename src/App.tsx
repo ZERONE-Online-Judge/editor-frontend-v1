@@ -204,10 +204,10 @@ function Layout() {
             </nav>
           </details>
           <div className="zoj-header__brand">
-            <Link
+            <a
               className="zoj-header__home"
-              to="/"
-              aria-label="ZOJ Editor 홈"
+              href="https://zoj.kr/"
+              aria-label="ZOJ 홈"
               onClick={closeMenu}
             >
               <img
@@ -221,7 +221,7 @@ function Layout() {
                 <span className="zoj-header__name">ZOJ</span>
                 <span className="zoj-header__product">Editor</span>
               </span>
-            </Link>
+            </a>
             <span className="zoj-header__description">문제 제작</span>
           </div>
           <nav className="zoj-header__nav" aria-label="주 메뉴">
