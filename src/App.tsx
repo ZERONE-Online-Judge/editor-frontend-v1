@@ -1,4 +1,3 @@
-import ZojTransfer from './pages/ZojTransfer';
 import './ProductExperience.css';
 import {
   createElement,
@@ -27,16 +26,23 @@ import { useAuth } from './lib/authContext';
 import { useEditorTitle } from './lib/pageTitle';
 import type { User } from './lib/types';
 import { Empty, Icon, Modal, Notice } from './components/ui';
-import Login from './pages/Login';
 import AuthGuard from './components/AuthGuard';
 import PasswordForm from './components/PasswordForm';
 import SiteFooter from './components/SiteFooter';
 import PasswordSetupGuidance from './components/PasswordSetupGuidance';
 import ServiceHelp from './ServiceHelp';
 import EditorHome from './pages/EditorHome';
-import { EditorContact, EditorHelp } from './pages/EditorHelp';
-import EditorJudgeGuide from './pages/EditorJudgeGuide';
-import Problems from './pages/Problems';
+const ZojTransfer = lazy(() => import('./pages/ZojTransfer'));
+const Login = lazy(() => import('./pages/Login'));
+const EditorContact = lazy(() =>
+  import('./pages/EditorHelp').then((m) => ({ default: m.EditorContact })),
+);
+const EditorHelp = lazy(() =>
+  import('./pages/EditorHelp').then((m) => ({ default: m.EditorHelp })),
+);
+const EditorJudgeGuide = lazy(() => import('./pages/EditorJudgeGuide'));
+const Problems = lazy(() => import('./pages/Problems'));
+
 const ServiceMasterProblems = lazy(
   () => import('./pages/ServiceMasterProblems'),
 );
@@ -295,7 +301,15 @@ function Layout() {
         />
       )}
       <main className="app-main">
-        <Outlet />
+        <Suspense
+          fallback={
+            <div className="page-container" role="status">
+              화면을 불러오는 중입니다.
+            </div>
+          }
+        >
+          <Outlet />
+        </Suspense>
       </main>
       <SiteFooter />
       {passwordOpen && (
