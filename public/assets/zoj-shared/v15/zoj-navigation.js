@@ -22,11 +22,11 @@ const sections = {
     ['단계별로 풀기', '/problems/steps', '문제 풀이'],
     ['알고리즘별로 풀기', '/problems/algorithms', '문제 풀이'],
     ['문제셋', '/problems/workbooks', '문제 풀이'],
-    ['티어 안내', '/problems/tiers', '이용 안내'],
     ['제출 현황', '/problems/status', '활동'],
     ['그룹', '/problems/groups', '활동'],
     ['커뮤니티', '/problems/community', '활동'],
     ['문제 제안', '/problems/publish', '활동'],
+    ['티어 안내', '/problems/tiers', '이용 안내'],
     ['지원 언어', '/judge-status', '이용 안내'],
     ['도움말', '/help', '이용 안내'],
   ],
@@ -240,7 +240,7 @@ class SiteNavigation extends HTMLElement {
       ];
       for (const [id, label] of products)
         for (const [title, path] of sections[id])
-          items.push([label + ' · ' + title, url(id, path)]);
+          items.push([label + ' / ' + title, url(id, path)]);
       const filtered = items
         .filter(([label]) => label.toLowerCase().includes(q))
         .map((item) => link(item));

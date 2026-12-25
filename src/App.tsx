@@ -243,6 +243,9 @@ function Layout() {
                 'account-email': user.email,
                 'session-url': new URL('/api/header-session', ssoOrigin).href,
               })}
+            {authMode === 'sso' &&
+              user?.email &&
+              createElement('zoj-inbox', { 'account-email': user.email })}
             {user && legacyProfile ? (
               <button
                 className="zoj-header__action"

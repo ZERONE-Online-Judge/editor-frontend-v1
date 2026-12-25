@@ -22,6 +22,7 @@ template.innerHTML = `
         <strong><b></b><zoj-service-master-badge hidden></zoj-service-master-badge></strong><div><span></span></div>
       </div>
     </div>
+    <zoj-practice-summary hidden></zoj-practice-summary>
     <div class="zoj-header__account-actions">
       <a class="zoj-header__account-edit">
         <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
@@ -86,6 +87,7 @@ class ZojHeaderAccount extends HTMLElement {
       logout.addEventListener('click', () => void this.#logout());
       this.#elements = {
         menu,
+        practice: menu.querySelector('zoj-practice-summary'),
         trigger,
         logout,
         link: this.querySelector('.zoj-header__account'),
@@ -196,6 +198,9 @@ class ZojHeaderAccount extends HTMLElement {
       (loading && !accountEmail ? '계정 정보 확인 중…' : '아이디 미등록');
     email.textContent = accountEmail || '';
     email.hidden = !accountEmail;
+    const { practice } = this.#elements;
+    practice.setAttribute('account-email', accountEmail || '');
+    practice.setAttribute('account-url', this.getAttribute('href') || '');
     badge.hidden =
       !(accountHandle || accountEmail) ||
       !(this.#canAccessAdmin || this.hasAttribute('service-master'));
@@ -235,6 +240,7 @@ class ZojHeaderAccount extends HTMLElement {
     const { trigger, menu } = this.#elements;
     trigger.setAttribute('aria-expanded', 'true');
     menu.hidden = false;
+    this.#elements.practice.hidden = false;
     this.#dismiss = new AbortController();
     const options = { signal: this.#dismiss.signal };
     document.addEventListener(
@@ -269,6 +275,7 @@ class ZojHeaderAccount extends HTMLElement {
     this.#dismiss?.abort();
     const { menu, trigger, status } = this.#elements;
     menu.hidden = true;
+    this.#elements.practice.hidden = true;
     trigger.setAttribute('aria-expanded', 'false');
     status.hidden = true;
   }
