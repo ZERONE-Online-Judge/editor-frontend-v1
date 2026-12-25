@@ -212,7 +212,9 @@ async function get(url, options = {}) {
         test_parallelism: 7,
         execution_concurrency: 5,
         judge_concurrency: 2,
-        active_jobs_per_user: 5,
+        queued_jobs_per_user: 1000,
+        preparation_slots: 48,
+        preparation_build_slots: 4,
         ...(advancedLimits || {}),
       },
       capacity: { running_jobs: 1, queued_jobs: 3 },
@@ -2425,7 +2427,12 @@ test('execution limits reflect the server response rather than fixed UI defaults
   const panel = host.querySelector('[aria-label="서버 실행 한도와 처리 현황"]');
   assert.match(panel.textContent, /73회/);
   assert.match(panel.textContent, /작업 전체 최대 10분/);
-  assert.match(panel.textContent, /Editor 작업 동시 처리 4개/);
+  assert.match(panel.textContent, /에디터 작업 최대 4개/);
+  assert.match(
+    panel.textContent,
+    /자료 준비 공용 슬롯 48개 · 이 중 컴파일 최대 4개/,
+  );
+  assert.match(panel.textContent, /계정당 대기열최대 1,?000개/);
   assert.match(panel.textContent, /진행 중 1개 · 대기 3개/);
   assert.match(panel.textContent, /작업당 동시 2개/);
   assert.match(panel.textContent, /스트레스 시드 병렬 처리작업당 최대 5개/);

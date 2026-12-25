@@ -287,7 +287,10 @@ export type ExecutionLimits = {
   test_parallelism?: number;
   execution_concurrency?: number;
   judge_concurrency: number;
-  active_jobs_per_user: number;
+  active_jobs_per_user?: number;
+  queued_jobs_per_user?: number;
+  preparation_slots?: number;
+  preparation_build_slots?: number;
 };
 export type ExecutionEnvironment = {
   default_backend: 'editor' | 'zoj';
