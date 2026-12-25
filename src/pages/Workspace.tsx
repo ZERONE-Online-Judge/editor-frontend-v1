@@ -28,6 +28,7 @@ import type {
 import { WorkspaceContext } from '../lib/workspace';
 import type { NoticeAction } from '../lib/workspace';
 import { Badge, Icon, Modal, Notice } from '../components/ui';
+import SourceGuide from '../components/SourceGuide';
 import PreparationNotice from '../components/PreparationNotice';
 import RevisionNotice from '../components/RevisionNotice';
 import WorkspaceNavigation from '../components/WorkspaceNavigation';
@@ -644,6 +645,7 @@ export default function ProblemWorkspace() {
                 </button>
               </Notice>
             )}
+            <SourceGuide data={data} />
             <fieldset
               disabled={pending}
               aria-busy={requesting}

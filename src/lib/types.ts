@@ -194,6 +194,11 @@ export type Folder = {
   name: string;
 };
 export type WorkspaceData = {
+  import_source?: {
+    kind: 'published' | 'contest' | 'review' | 'revision';
+    reference: string;
+    revision: number;
+  } | null;
   limits?: ExecutionLimits;
   problem: Problem;
   document: ProblemDocument;

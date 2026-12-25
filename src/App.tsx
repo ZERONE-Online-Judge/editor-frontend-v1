@@ -463,6 +463,22 @@ function Logout() {
     </div>
   );
 }
+const SourceImport = lazy(() => import('./pages/SourceImport'));
+// Remove the one-use credential before the login return URL is constructed.
+if (window.location.pathname === '/problems/source' && window.location.hash) {
+  const transfer = new URLSearchParams(window.location.hash.slice(1)).get(
+    'transfer',
+  );
+  if (transfer && /^[a-f0-9]{64}$/.test(transfer)) {
+    sessionStorage.setItem('zoj:problem-transfer', transfer);
+    window.history.replaceState(
+      window.history.state,
+      '',
+      window.location.pathname,
+    );
+  }
+}
+
 const router = createBrowserRouter([
   {
     element: <Layout />,
@@ -600,6 +616,14 @@ const router = createBrowserRouter([
                 <Suspense fallback={null}>
                   <ServiceMasterProblems />
                 </Suspense>
+              </EditorPage>
+            ),
+          },
+          {
+            path: '/problems/source',
+            element: (
+              <EditorPage title="문제 가져오기">
+                <SourceImport />
               </EditorPage>
             ),
           },

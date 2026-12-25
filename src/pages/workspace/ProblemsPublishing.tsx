@@ -7,6 +7,7 @@ import {
 import { useEffect, useState } from 'react';
 import { Badge, Icon, Modal, Notice } from '../../components/ui';
 import { api, ApiError, post, time } from '../../lib/api';
+import Select from '../../components/Select';
 import type { Job } from '../../lib/types';
 
 type RequestStatus = 'pending' | 'approved' | 'rejected' | 'changes_requested';
@@ -39,6 +40,8 @@ type Publication = {
 
 type PublicationHistory = {
   configured: boolean;
+  review_only?: boolean;
+  base_revision?: number;
   public_origin?: string;
   requests: Publication[];
   targets?: PublicationTarget[];
@@ -108,7 +111,14 @@ export default function ProblemsPublishing({
   const linked = targets.filter(
     (target) => target.editor_project_id === problemId,
   );
-  const linkedTarget = linked.length === 1 ? linked[0] : undefined;
+  const pinned = history?.base_revision != null;
+  const linkedTarget = pinned
+    ? targets[0]
+    : linked.length === 1
+      ? linked[0]
+      : undefined;
+  const staleSource =
+    pinned && linkedTarget?.revision !== history?.base_revision;
   const mode = chosenMode ?? (linkedTarget ? 'update' : 'new');
   const targetId = chosenTarget ?? linkedTarget?.id ?? '';
   const target = targets.find((item) => item.id === targetId);
@@ -119,6 +129,7 @@ export default function ProblemsPublishing({
     (!currentTarget || currentTarget.revision !== intent.target?.revision);
   const intentReady =
     ready &&
+    !staleSource &&
     algorithms.length > 0 &&
     !!intent &&
     intent.jobId === job.id &&
@@ -158,6 +169,10 @@ export default function ProblemsPublishing({
     }
   }
 
+  if (history?.review_only)
+    return (
+      <Notice>심사용 사본입니다. 심사 화면에서 검토 결과를 남겨 주세요.</Notice>
+    );
   if (!history?.configured && !historyError) return null;
   const origin = history?.public_origin;
 
@@ -167,8 +182,9 @@ export default function ProblemsPublishing({
         <div>
           <h2>문제집 공개 요청</h2>
           <p>
-            검증 패키지로 새 문제를 공개하거나 기존 공개 문제의 수정을
-            요청합니다.
+            {pinned
+              ? '가져온 공개 문제에 검증한 수정본을 제출합니다.'
+              : '검증 패키지로 새 문제를 공개하거나 기존 공개 문제의 수정을 요청합니다.'}
           </p>
         </div>
         <button
@@ -176,6 +192,7 @@ export default function ProblemsPublishing({
           className="button primary"
           disabled={
             !ready ||
+            staleSource ||
             !algorithms.length ||
             !history?.configured ||
             (mode === 'update' && !target)
@@ -194,32 +211,45 @@ export default function ProblemsPublishing({
           {mode === 'update' ? '수정 검토 요청' : '공개 검토 요청'}
         </button>
       </div>
-      <div className="form-grid">
-        <label className="checkbox">
-          <input
-            type="radio"
-            name={`publication-mode-${problemId}`}
-            checked={mode === 'new'}
-            disabled={busy}
-            onChange={() => chooseMode('new')}
-          />
-          새 문제 공개
-        </label>
-        <label className="checkbox">
-          <input
-            type="radio"
-            name={`publication-mode-${problemId}`}
-            checked={mode === 'update'}
-            disabled={busy || !targets.length}
-            onChange={() => chooseMode('update')}
-          />
-          기존 공개 문제 수정
-        </label>
-      </div>
-      {mode === 'update' && (
+      {pinned ? (
+        <Notice>
+          {staleSource
+            ? '가져온 뒤 공개 문제가 변경되었습니다. 최신 공개본을 다시 열어 주세요.'
+            : '문제 ' +
+              linkedTarget?.id.padStart(5, '0') +
+              ' · ' +
+              linkedTarget?.title +
+              ' · r' +
+              history?.base_revision}
+        </Notice>
+      ) : (
+        <div className="form-grid">
+          <label className="checkbox">
+            <input
+              type="radio"
+              name={`publication-mode-${problemId}`}
+              checked={mode === 'new'}
+              disabled={busy}
+              onChange={() => chooseMode('new')}
+            />
+            새 문제 공개
+          </label>
+          <label className="checkbox">
+            <input
+              type="radio"
+              name={`publication-mode-${problemId}`}
+              checked={mode === 'update'}
+              disabled={busy || !targets.length}
+              onChange={() => chooseMode('update')}
+            />
+            기존 공개 문제 수정
+          </label>
+        </div>
+      )}
+      {!pinned && mode === 'update' && (
         <label>
           수정할 공개 문제
-          <select
+          <Select
             aria-label="수정할 공개 문제"
             value={targetId}
             disabled={busy}
@@ -232,7 +262,7 @@ export default function ProblemsPublishing({
                 {row.source_kind === 'contest' ? ' · 대회에서 가져온 문제' : ''}
               </option>
             ))}
-          </select>
+          </Select>
         </label>
       )}
       {mode === 'update' && (

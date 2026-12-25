@@ -1,0 +1,32 @@
+.source-guide {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 24px;
+  flex-wrap: wrap;
+  margin: 0 0 14px;
+  padding: 13px 16px;
+  border-radius: 10px;
+  background: #f1f3ff;
+  color: #485473;
+  font-size: 13px;
+  line-height: 1.55;
+  word-break: keep-all;
+}
+.source-guide strong {
+  color: #3730a3;
+  margin-right: 12px;
+}
+.source-guide nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+}
+.source-guide a {
+  color: #4338ca;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.source-guide a:hover {
+  text-decoration: underline;
+}
