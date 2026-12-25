@@ -1,3 +1,5 @@
+import TrashDialog, { type TrashTarget } from './TrashDialog';
+import './ProblemTrash.css';
 import Pagination from '../components/Pagination';
 import type { Page } from '../lib/pagination';
 import Select from '../components/Select';
@@ -80,6 +82,7 @@ export default function Problems() {
   const [selection, setSelection] = useState<string[]>([]);
   const [moveIds, setMoveIds] = useState<string[] | null>(null);
   const [folderEdit, setFolderEdit] = useState<Folder | 'new' | null>(null);
+  const [trash, setTrash] = useState<TrashTarget | null>(null);
   const [deleting, setDeleting] = useState<Folder | null>(null);
   const [refreshTick, setRefreshTick] = useState(0);
   const requestKey = `${pageKey}/${page}/${refreshTick}`;
@@ -161,7 +164,10 @@ export default function Problems() {
       setSelection([]);
     },
   };
-  const movable = paging.items.filter(canOrganizeProblem);
+  const inTrash = filter === 'deleted';
+  const selectable = paging.items.filter((p) =>
+    p.deleted ? p.role === 'OWNER' : canOrganizeProblem(p),
+  );
   const children = folders.filter((f) => f.parent_id === folderId);
   function chooseFolder(id: string) {
     setParams(id === 'all' ? {} : { folder: id });
@@ -275,7 +281,7 @@ export default function Problems() {
             </Link>
           )}
           <Link className="button" to="/problems/zoj-transfer">
-            대회 등록 · 업데이트
+            대회 등록 및 업데이트
           </Link>
           <button
             className="button"
@@ -570,8 +576,36 @@ export default function Problems() {
                   </button>
                 </div>
               </div>
-              <section className="card problem-list">
-                {selection.length > 0 && (
+              <section className="card problem-list" data-trash={inTrash}>
+                {inTrash && !loading && selectable.length > 0 && (
+                  <div className="list-caption trash-actions">
+                    <strong>
+                      {selection.length
+                        ? selection.length + '개 선택'
+                        : '내가 소유한 문제만 영구 삭제할 수 있습니다.'}
+                    </strong>
+                    {selection.length > 0 ? (
+                      <button
+                        className="button small trash-delete"
+                        disabled={busy}
+                        onClick={() => setTrash({ ids: selection })}
+                      >
+                        <Icon name="trash" size={15} />
+                        선택 삭제
+                      </button>
+                    ) : (
+                      <button
+                        className="button small trash-delete"
+                        disabled={busy}
+                        onClick={() => setTrash({ ids: null })}
+                      >
+                        <Icon name="trash" size={15} />
+                        휴지통 비우기
+                      </button>
+                    )}
+                  </div>
+                )}
+                {!inTrash && selection.length > 0 && (
                   <div className="list-caption">
                     <strong>{selection.length}개 선택</strong>
                     <button
@@ -591,36 +625,28 @@ export default function Problems() {
                     <table className="data-table problems-table">
                       <thead>
                         <tr>
-                          {filter !== 'deleted' && (
-                            <th className="check-cell">
-                              <input
-                                type="checkbox"
-                                aria-label="표시된 문제 모두 선택"
-                                disabled={movable.length === 0}
-                                checked={
-                                  movable.length > 0 &&
-                                  movable.every((p) => selection.includes(p.id))
-                                }
-                                onChange={(e) =>
-                                  setSelection(
-                                    e.target.checked
-                                      ? [
-                                          ...new Set([
-                                            ...selection,
-                                            ...movable.map((p) => p.id),
-                                          ]),
-                                        ]
-                                      : selection.filter(
-                                          (id) =>
-                                            !movable.some((p) => p.id === id),
-                                        ),
-                                  )
-                                }
-                              />
-                            </th>
-                          )}
+                          <th className="check-cell">
+                            <input
+                              type="checkbox"
+                              aria-label="표시된 문제 모두 선택"
+                              disabled={!selectable.length || busy}
+                              checked={
+                                !!selectable.length &&
+                                selectable.every((p) =>
+                                  selection.includes(p.id),
+                                )
+                              }
+                              onChange={(e) =>
+                                setSelection(
+                                  e.target.checked
+                                    ? selectable.map((p) => p.id)
+                                    : [],
+                                )
+                              }
+                            />
+                          </th>
                           <th>문제</th>
-                          <th>소유자 · 권한</th>
+                          <th>소유자와 권한</th>
                           <th>리비전</th>
                           <th>마지막 수정</th>
                           <th />
@@ -643,23 +669,21 @@ export default function Problems() {
                             }}
                             onDragEnd={() => setDragging(null)}
                           >
-                            {!p.deleted && (
-                              <td className="check-cell">
-                                <input
-                                  type="checkbox"
-                                  disabled={!canOrganizeProblem(p)}
-                                  aria-label={`${p.name} 선택`}
-                                  checked={selection.includes(p.id)}
-                                  onChange={(e) =>
-                                    setSelection((ids) =>
-                                      e.target.checked
-                                        ? [...ids, p.id]
-                                        : ids.filter((id) => id !== p.id),
-                                    )
-                                  }
-                                />
-                              </td>
-                            )}
+                            <td className="check-cell">
+                              <input
+                                type="checkbox"
+                                disabled={busy || !selectable.includes(p)}
+                                aria-label={`${p.name} 선택`}
+                                checked={selection.includes(p.id)}
+                                onChange={(e) =>
+                                  setSelection((ids) =>
+                                    e.target.checked
+                                      ? [...ids, p.id]
+                                      : ids.filter((id) => id !== p.id),
+                                  )
+                                }
+                              />
+                            </td>
                             <td className="problem-name-cell">
                               {p.deleted ? (
                                 <strong className="problem-title">
@@ -675,7 +699,7 @@ export default function Problems() {
                               )}
                               <div className="subtext">
                                 {p.slug}
-                                {p.note && ` · ${p.note}`}
+                                {p.note && ` / ${p.note}`}
                               </div>
                               {(location === 'all' || query) && p.folder_id && (
                                 <button
@@ -721,19 +745,36 @@ export default function Problems() {
                             <td className="subtext">{time(p.updated_at)}</td>
                             <td className="problem-actions-cell">
                               {p.deleted ? (
-                                <button
-                                  className="button small"
-                                  disabled={p.role !== 'OWNER'}
-                                  onClick={() =>
-                                    void patch(`/problems/${p.id}/deleted`, {
-                                      deleted: false,
-                                    })
-                                      .then(refresh)
-                                      .catch((e) => setError(e.message))
-                                  }
-                                >
-                                  복원
-                                </button>
+                                p.role === 'OWNER' && (
+                                  <div className="actions">
+                                    <button
+                                      className="button small"
+                                      disabled={busy}
+                                      onClick={() => {
+                                        setBusy(true);
+                                        void patch(
+                                          `/problems/${p.id}/deleted`,
+                                          { deleted: false },
+                                        )
+                                          .then(refresh)
+                                          .catch((e) => setError(e.message))
+                                          .finally(() => setBusy(false));
+                                      }}
+                                    >
+                                      복원
+                                    </button>
+                                    <button
+                                      className="button small trash-delete"
+                                      disabled={busy}
+                                      aria-label={p.name + ' 영구 삭제'}
+                                      onClick={() =>
+                                        setTrash({ ids: [p.id], name: p.name })
+                                      }
+                                    >
+                                      영구 삭제
+                                    </button>
+                                  </div>
+                                )
                               ) : (
                                 <div className="actions">
                                   <button
@@ -762,16 +803,20 @@ export default function Problems() {
                 ) : (
                   <Empty
                     title={
-                      filter === 'deleted'
+                      inTrash && !query
                         ? '휴지통이 비어 있습니다.'
                         : query
                           ? '검색 결과가 없습니다.'
                           : '이 폴더에 아직 문제가 없습니다.'
                     }
                     description={
-                      creatable
-                        ? '새 문제를 만들거나 다른 폴더의 문제를 옮겨 보세요.'
-                        : '이 폴더의 자료를 열람할 수 있습니다. 문제 추가 권한은 폴더 구성원 설정에서 변경합니다.'
+                      inTrash
+                        ? query
+                          ? '다른 검색어를 입력해 보세요.'
+                          : '휴지통으로 옮긴 문제가 여기에 표시됩니다.'
+                        : creatable
+                          ? '새 문제를 만들거나 다른 폴더의 문제를 옮겨 보세요.'
+                          : '이 폴더의 자료를 열람할 수 있습니다. 문제 추가 권한은 폴더 구성원 설정에서 변경합니다.'
                     }
                     action={
                       filter !== 'deleted' &&
@@ -933,6 +978,25 @@ export default function Problems() {
           onClose={() => setFolderEdit(null)}
           onSaved={() => {
             setFolderEdit(null);
+            void refresh();
+          }}
+        />
+      )}
+      {trash && (
+        <TrashDialog
+          target={trash}
+          onClose={() => setTrash(null)}
+          onDeleted={(count) => {
+            setTrash(null);
+            setMessage(
+              '문제 ' + count.toLocaleString() + '개를 영구 삭제했습니다.',
+            );
+            if (trash.ids === null || count === paging.items.length) {
+              setPageSelection({
+                key: pageKey,
+                page: trash.ids === null ? 1 : Math.max(1, page - 1),
+              });
+            }
             void refresh();
           }}
         />

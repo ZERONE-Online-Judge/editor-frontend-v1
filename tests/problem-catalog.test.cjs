@@ -24,12 +24,17 @@ function source(relative) {
   loaded.paths = Module._nodeModulePaths(path.dirname(filename));
   const native = loaded.require.bind(loaded);
   loaded.require = (id) => {
+    if (id.endsWith('.css')) return {};
     if (id.endsWith('/authContext')) return { useAuth: () => ({ user: {} }) };
     if (id.endsWith('/api'))
       return {
         api: (url, options = {}) => {
           requests.push({ url, signal: options.signal });
           return respond(url, options);
+        },
+        post: (url, body, signal) => {
+          requests.push({ url, body, signal });
+          return respond(url, { body, signal });
         },
         ApiError: class extends Error {},
         time: () => '',
@@ -38,7 +43,8 @@ function source(relative) {
     if (id.endsWith('/ui'))
       return {
         Icon: () => null,
-        Modal: () => null,
+        Modal: ({ title, children, footer }) =>
+          h('section', { role: 'dialog' }, title, children, footer),
         Notice: ({ children }) => h('div', null, children),
         Badge: ({ children }) => h('span', null, children),
         Empty: ({ title }) => h('div', null, title),
@@ -176,4 +182,88 @@ test('A late response from a previous page cannot replace the active page', asyn
     host.querySelector('.problems-table').textContent,
     /Problem 20/,
   );
+});
+
+async function openTrash(plan, purge) {
+  respond = async (url, options) => {
+    if (url === '/folders') return [];
+    if (url === '/problems/trash/preview') return plan(options.body);
+    if (url === '/problems/trash/purge') return purge(options.body);
+    const data = result();
+    if (url.includes('deleted=true'))
+      data.items.forEach((p, i) => {
+        p.deleted = true;
+        if (i > 1) p.role = 'WRITE';
+      });
+    return data;
+  };
+  await render();
+  await press('휴지통');
+}
+async function press(name) {
+  const btn = [...host.querySelectorAll('button')].find(
+    (b) => b.textContent.trim() === name,
+  );
+  assert.ok(btn, name);
+  await act(async () => btn.click());
+}
+test('Trash selection excludes shared problems and purges only the previewed snapshot', async () => {
+  const calls = [];
+  await openTrash(
+    async (body) => {
+      assert.deepEqual(body.ids, ['p0', 'p1']);
+      return { count: 1, busy: 1, published: 0, snapshot: 'confirmed' };
+    },
+    async (body) => {
+      calls.push(body);
+      return { deleted: 1 };
+    },
+  );
+  assert.equal(
+    host.querySelector('[aria-label="Problem 2 선택"]').disabled,
+    true,
+  );
+  assert.equal(host.querySelectorAll('tbody .trash-delete').length, 2);
+  await act(async () => host.querySelector('thead input').click());
+  await press('선택 삭제');
+  assert.equal(calls.length, 0);
+  assert.match(
+    host.querySelector('[role=dialog]').textContent,
+    /진행 중인 문제 1개/,
+  );
+  await press('1개 영구 삭제');
+  assert.deepEqual(calls, [{ ids: ['p0', 'p1'], snapshot: 'confirmed' }]);
+  assert.equal(host.querySelector('[role=dialog]'), null);
+  assert.equal(host.querySelectorAll('tbody input:checked').length, 0);
+});
+test('Empty trash explicitly requests every page but does not purge protected items', async () => {
+  await openTrash(async (body) => {
+    assert.deepEqual(body, { ids: null });
+    return { count: 0, published: 3, busy: 1, snapshot: 'reviewed' };
+  });
+  await press('휴지통 비우기');
+  const dialog = host.querySelector('[role=dialog]');
+  assert.match(dialog.textContent, /모든 페이지/);
+  assert.match(dialog.textContent, /전송 이력이 있는 문제 3개/);
+  assert.equal(dialog.querySelector('.danger'), null);
+  await press('닫기');
+  assert.ok(!requests.some((r) => r.url.endsWith('/purge')));
+});
+test('A changed trash snapshot requires a fresh preview before retrying', async () => {
+  await openTrash(
+    async (body) => {
+      assert.deepEqual(body, { ids: ['p1'] });
+      return { count: 1, published: 0, busy: 0, snapshot: 'original' };
+    },
+    async () => {
+      throw new Error('삭제 대상이 변경되었습니다.');
+    },
+  );
+  await act(async () =>
+    host.querySelector('[aria-label="Problem 1 영구 삭제"]').click(),
+  );
+  await press('1개 영구 삭제');
+  const dialog = host.querySelector('[role=dialog]');
+  assert.match(dialog.textContent, /삭제 대상이 변경되었습니다/);
+  assert.equal(dialog.querySelector('.danger'), null);
 });

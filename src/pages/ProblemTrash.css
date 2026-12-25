@@ -1,0 +1,122 @@
+.editor-app .trash-actions {
+  gap: 12px;
+  flex-wrap: wrap;
+  font-size: 13px;
+  color: #54617a;
+}
+.editor-app .trash-actions strong {
+  font-weight: 550;
+}
+.editor-app .button.trash-delete {
+  color: #ae2542;
+  border-color: #f0cbd4;
+  background: white;
+}
+.editor-app .button.trash-delete:hover:not(:disabled) {
+  background: #fff2f5;
+  border-color: #da8499;
+}
+.trash-name {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 700px) {
+  .editor-app .trash-actions {
+    padding: 12px 14px;
+    font-size: 12px;
+  }
+}
+.trash-dialog .modal-body {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.editor-app .problem-list[data-trash='true'] {
+  container: trash / inline-size;
+}
+.editor-app [data-trash='true'] .problem-actions-cell .button {
+  flex: none;
+  white-space: nowrap;
+}
+@container trash (max-width: 760px) {
+  .editor-app .problem-list .problems-table,
+  .editor-app .problem-list .problems-table :is(thead, tbody) {
+    display: block;
+    min-width: 0;
+    width: 100%;
+  }
+  .editor-app .problems-table tr {
+    display: grid;
+    grid-template-columns: 22px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 6px 10px;
+    padding: 14px;
+    border-bottom: 1px solid var(--zoj-border);
+  }
+  .editor-app .problems-table tr :is(th, td) {
+    display: block;
+    border: 0;
+    padding: 0;
+    min-width: 0;
+    width: auto;
+    text-align: left;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .editor-app .problems-table tr .check-cell {
+    min-width: 0;
+    width: auto;
+    grid-row: 1;
+    grid-column: 1;
+  }
+  .editor-app .problems-table tr th:nth-child(n + 3) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .editor-app .problems-table tr td:nth-child(3) {
+    grid-column: 2;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+  }
+  .editor-app .problems-table tr td:nth-child(4) {
+    grid-column: 3;
+    grid-row: 1;
+  }
+  .editor-app .problems-table tr td:nth-child(5) {
+    grid-column: 2/-1;
+  }
+  .editor-app .problems-table tr td.problem-actions-cell {
+    grid-column: 2/-1;
+    justify-self: end;
+  }
+  .editor-app .problems-table tr td.problem-actions-cell:empty {
+    display: none;
+  }
+  .editor-app .problems-table tr .problem-actions-cell .actions {
+    gap: 8px;
+  }
+}
+@container trash (max-width: 760px) {
+  .editor-app .problems-table thead tr {
+    background: #f8f9fc;
+  }
+  .editor-app .problems-table tr th {
+    background: transparent;
+  }
+}
+@container trash (min-width: 465px) and (max-width: 760px) {
+  .editor-app .problems-table tr {
+    grid-template-columns: 22px minmax(0, 1fr) auto auto;
+  }
+  .editor-app .problems-table tr td:nth-child(5) {
+    grid-column: 2/4;
+  }
+  .editor-app .problems-table tr td.problem-actions-cell {
+    grid-column: 4;
+    grid-row: 1/4;
+  }
+}
