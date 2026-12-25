@@ -340,15 +340,38 @@ export default function Executions({
   const stale = sourceRelation === 'other';
   const hasPackageArchive =
     job?.status === 'completed' && Boolean(job.result.package);
-  const packagePublishing = job?.kind === 'package' && (
-    <ZojPublishing
-      problemId={data.problem.id}
-      editable={can(data.problem, 'publish')}
-      job={job}
-      stale={stale || dirty}
-      showDownload={hasPackageArchive}
-    />
-  );
+  const reviewing =
+    data.import_source?.kind === 'review' ||
+    data.import_source?.kind === 'revision';
+  const omittedSamples =
+    data.import_source &&
+    Object.entries(doc.testsets).some(
+      ([name, set]) =>
+        /^statement_samples(?:_copy)*$/.test(name) &&
+        !packageSets.includes(name) &&
+        Object.values(set.tests).some((test) => test.sample),
+    );
+  const packagePublishing =
+    job?.kind === 'package' &&
+    (reviewing ? (
+      hasPackageArchive && (
+        <a
+          className="button"
+          href={`/api/problems/${data.problem.id}/packages/${job.id}`}
+          download
+        >
+          <Icon name="download" /> 심사용 패키지 다운로드
+        </a>
+      )
+    ) : (
+      <ZojPublishing
+        problemId={data.problem.id}
+        editable={can(data.problem, 'publish')}
+        job={job}
+        stale={stale || dirty}
+        showDownload={hasPackageArchive}
+      />
+    ));
   const checkOnly = job ? isCheckOnly(job) : false;
   const validationFeedback =
     job && (isComponentCheck(job) || isInputCheck(job));
@@ -580,7 +603,7 @@ export default function Executions({
                     setExportFormat(e.target.value);
                   }}
                 >
-                  <option value="zoj">ZOJ 문제 ZIP · 대회에 등록</option>
+                  <option value="zoj">ZOJ 문제 ZIP · 문제집 및 대회</option>
                   <option value="editor">
                     Editor / Polygon 형식 · 작업 자료
                   </option>
@@ -613,6 +636,14 @@ export default function Executions({
                     onChange={setPackageSets}
                     disabled={!canPackage || busy}
                   />
+                  {omittedSamples && (
+                    <Notice>
+                      별도 세트에 저장된 지문 예제가 선택에서 빠져 있습니다.
+                      예제를 유지하려면 테스트 탭에서 채점 세트의 표시용 예제로
+                      옮기세요. 예제 세트를 함께 선택하면 채점 데이터에도
+                      포함됩니다.
+                    </Notice>
+                  )}
                 </>
               )}
             </div>
@@ -832,7 +863,8 @@ export default function Executions({
               {job ? (
                 <>
                   {hasPackageArchive && packagePublishing}
-                  {job.kind === 'package' &&
+                  {!reviewing &&
+                    job.kind === 'package' &&
                     job.status === 'completed' &&
                     job.result.package?.format === 'zoj' &&
                     can(data.problem, 'publish') && (
