@@ -31,7 +31,7 @@
 .revision-preview-commits small {
   display: block;
   margin-top: 3px;
-  color: #64748b;
+  color: var(--zt-muted, #64748b);
 }
 .revision-preview-heading {
   display: flex;
@@ -53,7 +53,7 @@
   min-width: 0;
   border: 1px solid var(--zoj-border);
   border-radius: 8px;
-  background: white;
+  background: var(--zt-panel, white);
   overflow: hidden;
 }
 .revision-preview-files header {
@@ -68,7 +68,7 @@
   overflow-wrap: anywhere;
 }
 .revision-preview-files header small {
-  color: #64748b;
+  color: var(--zt-muted, #64748b);
 }
 .revision-preview-files pre {
   margin: 0;
@@ -77,7 +77,7 @@
   overflow: auto;
   border-top: 1px solid var(--zoj-border);
   font: 11px/1.65 var(--font-mono, monospace);
-  background: #f8fafc;
+  background: var(--zt-inset, #f8fafc);
 }
 .revision-preview-files pre span {
   display: block;
@@ -85,21 +85,21 @@
   padding: 0 12px;
 }
 .preview-diff-add {
-  background: #eaf8ef;
-  color: #166534;
+  background: var(--zt-inset, #eaf8ef);
+  color: var(--zt-good, #166534);
 }
 .preview-diff-remove {
-  background: #fff0f1;
-  color: #9f1239;
+  background: var(--zt-inset, #fff0f1);
+  color: var(--zt-danger, #9f1239);
 }
 .preview-diff-hunk {
-  color: #64748b;
+  color: var(--zt-muted, #64748b);
 }
 .revision-preview-files p,
 .revision-preview-note {
   margin: 0;
   padding: 8px 12px;
-  color: #64748b;
+  color: var(--zt-muted, #64748b);
   font-size: 11px;
   line-height: 1.6;
 }

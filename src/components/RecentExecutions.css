@@ -46,7 +46,7 @@
   transition: background 150ms ease;
 }
 .recent-execution-link:hover {
-  background: var(--surface-alt, #f8f9fc);
+  background: var(--surface-alt, var(--zt-hover, #f8f9fc));
 }
 .recent-execution-link:focus-visible {
   outline: 2px solid var(--zoj-focus);

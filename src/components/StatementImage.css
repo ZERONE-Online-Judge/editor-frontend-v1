@@ -9,18 +9,18 @@
   gap: 12px;
   margin-block: 12px;
   padding: 18px;
-  border: 1px solid var(--zoj-border, #dce2ed);
+  border: 1px solid var(--zoj-border, var(--zt-info-edge, #dce2ed));
   border-radius: 10px;
-  background: var(--zoj-surface, #f7f8fc);
-  color: var(--zoj-muted, #64748b);
+  background: var(--zoj-surface, var(--zt-inset, #f7f8fc));
+  color: var(--zoj-muted, var(--zt-muted, #64748b));
   font: 13px/1.6 sans-serif;
   overflow-wrap: anywhere;
   overflow: hidden;
 }
 .statement-image-status[data-statement-image-state='error'] {
-  border-color: #fecdd3;
-  background: #fff1f2;
-  color: #9f1239;
+  border-color: var(--zt-danger-edge, #fecdd3);
+  background: var(--zt-inset, #fff1f2);
+  color: var(--zt-danger, #9f1239);
 }
 .statement-image-status-icon {
   flex: none;

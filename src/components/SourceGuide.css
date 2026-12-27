@@ -7,14 +7,14 @@
   margin: 0 0 14px;
   padding: 13px 16px;
   border-radius: 10px;
-  background: #f1f3ff;
-  color: #485473;
+  background: var(--zt-inset, #f1f3ff);
+  color: var(--zt-info, #485473);
   font-size: 13px;
   line-height: 1.55;
   word-break: keep-all;
 }
 .source-guide strong {
-  color: #3730a3;
+  color: var(--zt-accent, #3730a3);
   margin-right: 12px;
 }
 .source-guide nav {
@@ -23,7 +23,7 @@
   gap: 8px 16px;
 }
 .source-guide a {
-  color: #4338ca;
+  color: var(--zt-accent, #4338ca);
   font-weight: 700;
   white-space: nowrap;
 }

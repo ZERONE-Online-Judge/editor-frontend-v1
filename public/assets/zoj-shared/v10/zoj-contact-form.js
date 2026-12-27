@@ -8,7 +8,7 @@ const services = {
   problems: 'ZOJ Problems',
   admin: 'ZOJ Admin',
 };
-const styles = new URL('./zoj-contact-form.css', import.meta.url);
+const styles = new URL('./zoj-contact-form.css?v=153b62b88e3e', import.meta.url);
 const template = document.createElement('template');
 template.innerHTML = `
   <section class="contact-page" aria-labelledby="contact-title" hidden>

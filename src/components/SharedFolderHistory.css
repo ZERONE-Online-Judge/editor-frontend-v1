@@ -18,7 +18,7 @@
   margin: 6px 0 0;
   font-size: 12px;
   line-height: 1.6;
-  color: #64748b;
+  color: var(--zt-muted, #64748b);
 }
 .folder-history-heading > .button {
   flex-shrink: 0;
@@ -35,7 +35,7 @@
   padding: 18px 20px;
   border: 1px solid var(--zoj-border);
   border-radius: 12px;
-  background: white;
+  background: var(--zt-panel, white);
 }
 .folder-history-meta {
   display: flex;
@@ -43,7 +43,7 @@
   flex-wrap: wrap;
   gap: 8px 12px;
   font-size: 12px;
-  color: #64748b;
+  color: var(--zt-muted, #64748b);
 }
 .folder-history-meta a {
   max-width: 100%;
@@ -62,7 +62,7 @@
   display: block;
   margin-top: 5px;
   font-size: 11px;
-  color: #64748b;
+  color: var(--zt-muted, #64748b);
   overflow-wrap: anywhere;
 }
 .folder-history-files {
@@ -71,7 +71,7 @@
   flex-wrap: wrap;
   gap: 6px 16px;
   margin-top: 14px;
-  color: #475569;
+  color: var(--zt-text, #475569);
   font-size: 12px;
 }
 .folder-history-files > span {
@@ -85,10 +85,10 @@
   font-weight: 700;
 }
 .folder-change-added {
-  color: #15803d;
+  color: var(--zt-good, #15803d);
 }
 .folder-change-removed {
-  color: #be123c;
+  color: var(--zt-danger, #be123c);
 }
 .folder-change-changed {
   color: var(--zoj-accent);

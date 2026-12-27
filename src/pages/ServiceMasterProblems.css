@@ -57,7 +57,7 @@
   list-style: none;
   margin: 0;
   padding: 0;
-  background: #fff;
+  background: var(--zt-panel, #fff);
   border: 1px solid var(--zoj-border);
   border-radius: 14px;
   overflow: hidden;
@@ -229,7 +229,7 @@
     grid-template-columns: 1fr 1fr;
     padding: 20px;
     gap: 22px 18px;
-    background: #fff;
+    background: var(--zt-panel, #fff);
     border: 1px solid var(--zoj-border);
     border-radius: 12px;
   }

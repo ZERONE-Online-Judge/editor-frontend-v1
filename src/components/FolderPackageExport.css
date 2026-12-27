@@ -26,20 +26,20 @@
   overflow: hidden;
   border: 0;
   border-radius: 999px;
-  background: #e9edf8;
+  background: var(--zt-inset, #e9edf8);
   color: var(--zoj-accent);
 }
 .folder-package-export progress::-webkit-progress-bar {
   border-radius: 999px;
-  background: #e9edf8;
+  background: var(--zt-inset, #e9edf8);
 }
 .folder-package-export progress::-webkit-progress-value {
   border-radius: 999px;
-  background: var(--zoj-accent);
+  background: var(--zt-primary, var(--zoj-accent));
 }
 .folder-package-export progress::-moz-progress-bar {
   border-radius: 999px;
-  background: var(--zoj-accent);
+  background: var(--zt-primary, var(--zoj-accent));
 }
 .folder-export-recent {
   border-top: 1px solid var(--zoj-border);
@@ -75,7 +75,7 @@
   margin: 4px 0;
 }
 .folder-export-error {
-  color: #b42318;
+  color: var(--zt-danger, #b42318);
   font-size: 13px;
   margin-bottom: 6px !important;
 }

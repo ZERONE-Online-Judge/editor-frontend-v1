@@ -45,7 +45,7 @@
   overflow-wrap: anywhere;
 }
 .single-verification-error {
-  color: var(--zoj-danger, #b42336);
+  color: var(--zoj-danger, var(--zt-danger, #b42336));
   margin: 0;
 }
 .single-verification-scope {

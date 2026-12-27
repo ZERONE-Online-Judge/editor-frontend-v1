@@ -2,7 +2,7 @@
   display: grid;
   gap: 8px;
   min-width: 0;
-  color: #334155;
+  color: var(--zt-text, #334155);
   font-size: 13px;
 }
 .algorithm-head,
@@ -15,7 +15,7 @@
 .algorithm-head span,
 .algorithm-picker small,
 .algorithm-status {
-  color: #64748b;
+  color: var(--zt-muted, #64748b);
   font-size: 12px;
   line-height: 1.6;
 }
@@ -23,8 +23,8 @@
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  background: #eeecff;
-  color: #4d41c1;
+  background: var(--zt-accent-soft, #eeecff);
+  color: var(--zt-accent, #4d41c1);
   border-radius: 8px;
   min-height: 32px;
   padding: 5px 10px;
@@ -33,8 +33,8 @@
   overflow-wrap: anywhere;
 }
 .algorithm-tags button.legacy {
-  background: #f1f5f9;
-  color: #475569;
+  background: var(--zt-inset, #f1f5f9);
+  color: var(--zt-text, #475569);
 }
 .algorithm-tags button span {
   font-size: 18px;
@@ -46,11 +46,11 @@
   gap: 8px;
 }
 .algorithm-browser {
-  border: 1px solid #dce2eb;
+  border: 1px solid var(--zt-line, #dce2eb);
   border-radius: 12px;
   padding: 6px;
   min-width: 0;
-  background: #fff;
+  background: var(--zt-panel, #fff);
 }
 .algorithm-status {
   padding: 4px 10px;
@@ -73,8 +73,8 @@
   overflow-wrap: anywhere;
 }
 .algorithm-list [aria-selected='true'] {
-  background: #eeecff;
-  color: #4338ca;
+  background: var(--zt-accent-soft, #eeecff);
+  color: var(--zt-accent, #4338ca);
   font-weight: 600;
 }
 @media (max-width: 620px) {

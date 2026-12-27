@@ -1,13 +1,13 @@
 zoj-contest-reminder {
-  --zoj-reminder-accent: #5141a6;
-  --zoj-reminder-accent-soft: #efecfc;
+  --zoj-reminder-accent: var(--zt-accent, #5141a6);
+  --zoj-reminder-accent-soft: var(--zt-inset, #efecfc);
   position: absolute;
   z-index: 0;
   inset-block-start: calc(100% + 10px);
   inset-inline-end: clamp(12px, 2.5vw, 32px);
   display: block;
   inline-size: min(320px, calc(100% - 24px));
-  color: var(--zoj-ink, #171a2d);
+  color: var(--zoj-ink, var(--zt-ink, #171a2d));
   pointer-events: none;
 }
 
@@ -16,8 +16,8 @@ zoj-contest-reminder[hidden] {
 }
 
 zoj-contest-reminder[data-phase='live'] {
-  --zoj-reminder-accent: #0c634b;
-  --zoj-reminder-accent-soft: #e3f6ee;
+  --zoj-reminder-accent: var(--zt-accent, #0c634b);
+  --zoj-reminder-accent-soft: var(--zt-good-soft, #e3f6ee);
 }
 
 zoj-contest-reminder .zoj-contest-reminder__card {
@@ -25,9 +25,9 @@ zoj-contest-reminder .zoj-contest-reminder__card {
   box-sizing: border-box;
   width: 100%;
   margin: 0;
-  border: 1px solid var(--zoj-border, #e0dced);
+  border: 1px solid var(--zoj-border, var(--zt-accent-edge, #e0dced));
   border-radius: 15px;
-  background: var(--zoj-surface-raised, #fff);
+  background: var(--zoj-surface-raised, var(--zt-panel, #fff));
   box-shadow: 0 10px 24px #2b254324, 0 2px 6px #211a3a0a;
   pointer-events: auto;
   animation: zoj-contest-reminder-arrive 200ms ease-out both;
@@ -91,7 +91,7 @@ zoj-contest-reminder .zoj-contest-reminder__title {
 }
 
 zoj-contest-reminder .zoj-contest-reminder__detail {
-  color: var(--zoj-muted, #525e73);
+  color: var(--zoj-muted, var(--zt-muted, #525e73));
   font-size: 12px;
   font-weight: 540;
   word-break: keep-all;
@@ -124,17 +124,17 @@ zoj-contest-reminder .zoj-contest-reminder__close {
   border: 0;
   border-radius: 9px;
   background: transparent;
-  color: var(--zoj-muted, #5c6478);
+  color: var(--zoj-muted, var(--zt-muted, #5c6478));
   cursor: pointer;
 }
 
 zoj-contest-reminder .zoj-contest-reminder__close:hover {
-  background: var(--zoj-surface-hover, #f0eff5);
-  color: var(--zoj-ink, #171a2d);
+  background: var(--zoj-surface-hover, var(--zt-hover, #f0eff5));
+  color: var(--zoj-ink, var(--zt-ink, #171a2d));
 }
 
 zoj-contest-reminder :is(.zoj-contest-reminder__close, .zoj-contest-reminder__link):focus-visible {
-  outline: 2px solid var(--zoj-focus, #8176e9);
+  outline: 2px solid var(--zoj-focus, var(--zt-accent, #8176e9));
   outline-offset: -3px;
 }
 

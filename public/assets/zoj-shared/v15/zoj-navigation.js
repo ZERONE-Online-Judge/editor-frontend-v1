@@ -126,6 +126,7 @@ class SiteNavigation extends HTMLElement {
     <nav class="zs-global" aria-label="서비스"></nav>
     <div class="zs-tools"><nav class="zs-support" aria-label="지원"></nav>
       <button type="button" aria-label="검색" aria-haspopup="dialog">${icon('M19 10.5a8 8 0 1 1-16 0 8 8 0 1 1 16 0 M16.4 16.4 L21 21')}</button>
+      <zoj-theme-toggle></zoj-theme-toggle>
       <button type="button" class="zs-toggle" aria-label="메뉴" aria-haspopup="dialog" aria-expanded="false">${icon('M3 6h18M3 12h18M3 18h18')}</button>
     </div>
     <nav class="zs-tabs" aria-label="서비스 메뉴"></nav>

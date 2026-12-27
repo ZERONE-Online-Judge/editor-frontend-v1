@@ -1,11 +1,11 @@
 /* Shared product rhythm with ZOJ: neutral chrome, a clear working surface,
    stable controls and color reserved for active actions or real results. */
 .editor-app {
-  background: #f8f9fb;
-  color: #1d2433;
+  background: var(--zt-inset, #f8f9fb);
+  color: var(--zt-ink, #1d2433);
 }
 .editor-app .app-main {
-  background: #f8f9fb;
+  background: var(--zt-inset, #f8f9fb);
 }
 .editor-app .page-container {
   padding-top: 44px;
@@ -26,14 +26,14 @@
 }
 .editor-app .eyebrow {
   font-size: 10px;
-  color: #79739d;
+  color: var(--zt-muted, #79739d);
   letter-spacing: 0.1em;
 }
 .editor-app .button {
   border-radius: 8px;
   font-weight: 550;
-  border-color: #dfe3e9;
-  color: #4b5565;
+  border-color: var(--zt-line, #dfe3e9);
+  color: var(--zt-text, #4b5565);
   box-shadow: 0 1px 2px #10182803;
   transition:
     background 160ms,
@@ -41,30 +41,30 @@
     box-shadow 160ms;
 }
 .editor-app .button:hover:not(:disabled) {
-  background: #f7f8fa;
-  border-color: #c4c9d4;
+  background: var(--zt-hover, #f7f8fa);
+  border-color: var(--zt-edge, #c4c9d4);
 }
 .editor-app .button.primary {
   background: #5146d8;
-  border-color: #5146d8;
+  border-color: var(--zt-accent, #5146d8);
   color: white;
   box-shadow: 0 2px 3px #4338ca14;
 }
 .editor-app .button.primary:hover:not(:disabled) {
   background: #4438c2;
-  border-color: #4438c2;
+  border-color: var(--zt-accent, #4438c2);
 }
 .editor-app .button.danger {
-  background: #fff7f8;
-  color: #be123c;
-  border-color: #fecdd3;
+  background: var(--zt-inset, #fff7f8);
+  color: var(--zt-danger, #be123c);
+  border-color: var(--zt-danger-edge, #fecdd3);
 }
 .editor-app .icon-button:hover {
-  background: #f0f1f5;
-  color: #5146d8;
+  background: var(--zt-hover, #f0f1f5);
+  color: var(--zt-accent, #5146d8);
 }
 .editor-app :is(input, textarea) {
-  caret-color: #5146d8;
+  caret-color: var(--zt-accent, #5146d8);
 }
 .editor-app :is(button, a, input, textarea, select):focus-visible {
   outline-offset: 3px;
@@ -75,9 +75,9 @@
   box-shadow: 0 1px 2px #10182803;
 }
 .editor-app .card-heading {
-  background: #fff;
+  background: var(--zt-panel, #fff);
   padding: 20px 24px;
-  border-bottom-color: #edf0f3;
+  border-bottom-color: var(--zt-line, #edf0f3);
 }
 .editor-app .card-heading :is(h2, h3),
 .editor-app .section-heading :is(h2, h3) {
@@ -95,24 +95,24 @@
 }
 .editor-app .folder-sidebar-heading {
   padding-inline: 12px;
-  color: #778292;
+  color: var(--zt-muted, #778292);
   font-size: 11px;
 }
 .editor-app .folder-nav-item {
   min-height: 40px;
   border-radius: 7px;
   margin-block: 3px;
-  color: #667085;
+  color: var(--zt-muted, #667085);
 }
 .editor-app .folder-nav-item.selected {
-  background: #ebe9f7;
-  color: #5146c1;
+  background: var(--zt-hover, #ebe9f7);
+  color: var(--zt-accent, #5146c1);
 }
 .editor-app .folder-nav-item:not(.selected):hover {
-  background: #edeff3;
+  background: var(--zt-hover, #edeff3);
 }
 .editor-app .folder-hint {
-  color: #778292;
+  color: var(--zt-muted, #778292);
   font-size: 11px;
   line-height: 1.8;
   padding-inline: 12px;
@@ -122,10 +122,10 @@
 }
 .editor-app .folder-breadcrumb {
   font-size: 13px;
-  color: #667085;
+  color: var(--zt-muted, #667085);
 }
 .editor-app .segmented {
-  background: #eceef2;
+  background: var(--zt-inset, #eceef2);
   border-radius: 8px;
 }
 .editor-app .segmented button {
@@ -134,34 +134,34 @@
   padding-inline: 14px;
 }
 .editor-app .segmented button.selected {
-  color: #303747;
+  color: var(--zt-text, #303747);
   box-shadow: 0 1px 3px #1018280c;
 }
 .editor-app .search-field {
   border-radius: 8px;
 }
 .editor-app .data-table th {
-  background: #fafbfc;
-  color: #778292;
+  background: var(--zt-inset, #fafbfc);
+  color: var(--zt-muted, #778292);
   font-weight: 550;
   font-size: 11px;
-  border-bottom-color: #edf0f3;
+  border-bottom-color: var(--zt-line, #edf0f3);
 }
 .editor-app .data-table td {
   padding-top: 19px;
   padding-bottom: 19px;
-  border-bottom-color: #edf0f3;
+  border-bottom-color: var(--zt-line, #edf0f3);
 }
 .editor-app .data-table tbody tr:hover {
-  background: #fafbfc;
+  background: var(--zt-hover, #fafbfc);
 }
 .editor-app .problem-title {
-  color: #303747;
+  color: var(--zt-text, #303747);
   font-size: 14px;
   font-weight: 650;
 }
 .editor-app .subtext {
-  color: #778292;
+  color: var(--zt-muted, #778292);
 }
 .editor-app .workspace-guide {
   border: 0;
@@ -171,10 +171,10 @@
   padding-inline: 4px;
 }
 .editor-app .workspace-guide strong {
-  color: #667085;
+  color: var(--zt-muted, #667085);
 }
 .editor-app .workspace-guide p {
-  color: #778292;
+  color: var(--zt-muted, #778292);
 }
 .editor-app .workspace-page {
   padding-top: 28px;
@@ -189,7 +189,7 @@
 }
 .editor-app .working-state {
   margin-top: 12px;
-  color: #778292;
+  color: var(--zt-muted, #778292);
   font-size: 11px;
   gap: 8px;
 }
@@ -198,7 +198,7 @@
   padding-top: 28px;
 }
 .editor-app .sidebar-group > div {
-  color: #979dab;
+  color: var(--zt-muted, #979dab);
   font-weight: 500;
   letter-spacing: 0.04em;
 }
@@ -207,19 +207,19 @@
   font-size: 12px;
   font-weight: 500;
   border-radius: 7px;
-  color: #667085;
+  color: var(--zt-muted, #667085);
 }
 .editor-app .sidebar-group a:hover {
-  background: #edeff3;
-  color: #3b4352;
+  background: var(--zt-hover, #edeff3);
+  color: var(--zt-text, #3b4352);
 }
 .editor-app .sidebar-group a.active {
-  background: #ebe9f7;
-  color: #5146c1;
+  background: var(--zt-hover, #ebe9f7);
+  color: var(--zt-accent, #5146c1);
 }
 .editor-app .nav-count {
-  background: #dfdcf3;
-  color: #7468ad;
+  background: var(--zt-accent-soft, #dfdcf3);
+  color: var(--zt-accent, #7468ad);
 }
 .editor-app .workspace-main {
   gap: 24px;
@@ -228,17 +228,17 @@
   gap: 24px;
 }
 .editor-app .section-heading p {
-  color: #778292;
+  color: var(--zt-muted, #778292);
 }
 .editor-app .scoped-expectations {
-  background: #fafbfc;
-  border-color: #edf0f3;
+  background: var(--zt-inset, #fafbfc);
+  border-color: var(--zt-line, #edf0f3);
   border-radius: 9px;
   padding: 18px;
 }
 .editor-app .invocation-select-list {
-  background: #fafbfc;
-  border-color: #edf0f3;
+  background: var(--zt-inset, #fafbfc);
+  border-color: var(--zt-line, #edf0f3);
   border-radius: 9px;
 }
 .editor-app .execution-layout {
@@ -251,29 +251,29 @@
 .editor-app .job-row {
   padding: 18px 20px;
   gap: 9px;
-  border-bottom-color: #edf0f3;
+  border-bottom-color: var(--zt-line, #edf0f3);
   transition: background 150ms;
 }
 .editor-app .job-row:hover {
-  background: #fafbfc;
+  background: var(--zt-hover, #fafbfc);
 }
 .editor-app .job-row.selected {
-  background: #f3f2fa;
+  background: var(--zt-inset, #f3f2fa);
   box-shadow: inset 3px 0 0 #8f83d0;
 }
 .editor-app .job-row strong {
-  color: #374151;
+  color: var(--zt-text, #374151);
   font-weight: 600;
 }
 .editor-app .job-row > .job-scope-summary {
-  color: #9199a7;
+  color: var(--zt-muted, #9199a7);
 }
 .editor-app .execution-detail {
   gap: 24px;
 }
 .editor-app .job-outcome:not(.is-compact) {
-  background: #fafbfc;
-  border-color: #edf0f3;
+  background: var(--zt-inset, #fafbfc);
+  border-color: var(--zt-line, #edf0f3);
   border-radius: 9px;
 }
 .editor-app .editor-modal {
@@ -281,7 +281,7 @@
   border-radius: 16px;
 }
 .editor-app .modal-heading {
-  border-bottom-color: #edf0f3;
+  border-bottom-color: var(--zt-line, #edf0f3);
 }
 @media (max-width: 1100px) {
   .editor-app .execution-layout {
@@ -378,7 +378,7 @@
 .editor-app .folder-problem-count {
   margin-left: 8px;
   font-size: 11px;
-  color: #778292;
+  color: var(--zt-muted, #778292);
 }
 .editor-app .problem-list .list-caption {
   padding: 10px 20px;

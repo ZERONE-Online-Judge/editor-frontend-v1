@@ -2,16 +2,16 @@
    Use a soft outer card, white inner surfaces, and an accent border for selection.
    Semantic result colors and dark presentation/hero artwork remain independent. */
 :root {
-  --zoj-surface: #f6f7f9;
-  --zoj-surface-raised: #ffffff;
-  --zoj-surface-hover: #f0effb;
-  --zoj-border: #e4e7ec;
-  --zoj-border-selected: #b7b0ee;
-  --zoj-accent: #4f46e5;
-  --zoj-accent-hover: #4338ca;
-  --zoj-ink: #0f172a;
-  --zoj-muted: #667085;
-  --zoj-focus: #818cf8;
+  --zoj-surface: var(--zt-page, #f6f7f9);
+  --zoj-surface-raised: var(--zt-panel, #ffffff);
+  --zoj-surface-hover: var(--zt-inset, #f0effb);
+  --zoj-border: var(--zt-line, #e4e7ec);
+  --zoj-border-selected: var(--zt-accent-edge, #b7b0ee);
+  --zoj-accent: var(--zt-accent, #4f46e5);
+  --zoj-accent-hover: var(--zt-accent-hover, #4338ca);
+  --zoj-ink: var(--zt-ink, #0f172a);
+  --zoj-muted: var(--zt-muted, #667085);
+  --zoj-focus: var(--zt-info, #818cf8);
   --zoj-radius-card: 0.875rem;
   --zoj-radius-inset: 0.75rem;
   --zoj-radius-control: 0.625rem;

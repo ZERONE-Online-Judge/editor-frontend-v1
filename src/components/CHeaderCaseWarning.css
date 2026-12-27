@@ -19,7 +19,7 @@
 }
 .c-header-case-files > li {
   padding: 1rem;
-  border: 1px solid var(--border, #dfe3ef);
+  border: 1px solid var(--border, var(--zt-line, #dfe3ef));
   border-radius: 12px;
   min-width: 0;
 }

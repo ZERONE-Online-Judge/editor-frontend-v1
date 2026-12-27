@@ -217,11 +217,11 @@
   overflow-wrap: anywhere;
 }
 .revision-metadata-strip del {
-  color: #b91c1c;
+  color: var(--zt-danger, #b91c1c);
   text-decoration: none;
 }
 .revision-metadata-strip ins {
-  color: #047857;
+  color: var(--zt-good, #047857);
   text-decoration: none;
 }
 .revision-field-table table {
@@ -265,7 +265,7 @@
 .revision-value-pair > div {
   min-width: 0;
   padding: 18px;
-  background: #fff;
+  background: var(--zt-panel, #fff);
 }
 .revision-value-pair > div > span {
   display: block;
@@ -328,10 +328,10 @@
   margin-left: 10px;
 }
 .revision-added {
-  color: #047857;
+  color: var(--zt-good, #047857);
 }
 .revision-removed {
-  color: #b91c1c;
+  color: var(--zt-danger, #b91c1c);
 }
 .revision-line-head {
   display: flex;
@@ -356,8 +356,8 @@
 }
 .revision-preview-note {
   padding: 12px 18px;
-  background: #fffbeb;
-  color: #854d0e;
+  background: var(--zt-warn-soft, #fffbeb);
+  color: var(--zt-warn, #854d0e);
   font-size: 12px;
   line-height: 1.7;
 }

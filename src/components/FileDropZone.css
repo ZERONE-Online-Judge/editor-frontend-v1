@@ -1,9 +1,9 @@
 .file-drop-zone {
   min-width: 0;
   padding: 12px 14px;
-  border: 1px dashed #bfc6da;
+  border: 1px dashed var(--zt-edge, #bfc6da);
   border-radius: 10px;
-  background: #fafbfe;
+  background: var(--zt-inset, #fafbfe);
   text-align: start;
   transition:
     border-color 140ms ease,
@@ -14,7 +14,7 @@
   align-items: center;
   gap: 8px;
   margin: 0 0 10px;
-  color: #64718b;
+  color: var(--zt-muted, #64718b);
   font-size: 13px;
   font-weight: 500;
   line-height: 1.5;
@@ -27,7 +27,7 @@
   gap: 2px;
 }
 .file-drop-zone__hint strong {
-  color: #47536e;
+  color: var(--zt-text, #47536e);
   font-weight: 600;
 }
 .file-drop-zone input[type='file'] {
@@ -41,18 +41,18 @@
   overflow-wrap: anywhere;
 }
 .file-drop-zone__selection {
-  color: #52617d;
+  color: var(--zt-info, #52617d);
 }
 .file-drop-zone__error {
-  color: #b42337;
+  color: var(--zt-danger, #b42337);
 }
 .file-drop-zone.is-disabled {
   opacity: 0.6;
 }
 [data-file-drop-zone][data-file-drop-active='true'] {
-  outline: 2px solid #7163eb;
+  outline: 2px solid var(--zt-accent, #7163eb);
   outline-offset: -2px;
-  background-color: #f0edff;
+  background-color: var(--zt-accent-soft, #f0edff);
 }
 @media (prefers-reduced-motion: reduce) {
   .file-drop-zone {
@@ -61,13 +61,13 @@
 }
 
 .file-drop-zone:focus-within {
-  outline: 2px solid #7163eb;
+  outline: 2px solid var(--zt-accent, #7163eb);
   outline-offset: 2px;
 }
 
 .file-drop-zone > small {
   display: block;
   margin-top: 8px;
-  color: #64718b;
+  color: var(--zt-muted, #64718b);
   line-height: 1.6;
 }

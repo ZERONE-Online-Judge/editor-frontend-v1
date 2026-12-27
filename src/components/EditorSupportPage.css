@@ -2,7 +2,7 @@
 .editor-support-page {
   min-width: 0;
   overflow: clip;
-  background: #fff;
+  background: var(--zt-panel, #fff);
   color: var(--zoj-ink);
 }
 
@@ -114,8 +114,8 @@
   gap: 30px;
   padding: 14px 24px;
   border-radius: var(--zoj-radius-control);
-  background: #b8f28b;
-  color: #171c30;
+  background: var(--zt-good-soft, #b8f28b);
+  color: var(--zt-ink, #171c30);
   font-size: 14px;
   font-weight: 600;
   transition:
@@ -125,11 +125,11 @@
 
 .editor-support-action:hover {
   transform: translateY(-3px);
-  background: #c9f7a7;
+  background: var(--zt-good-soft, #c9f7a7);
 }
 
 .editor-support-page :is(a, button, input, summary):focus-visible {
-  outline: 3px solid #9c86ff;
+  outline: 3px solid var(--zt-accent-edge, #9c86ff);
   outline-offset: 4px;
 }
 

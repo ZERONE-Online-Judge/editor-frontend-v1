@@ -1,7 +1,7 @@
 .editor-home {
   --zh-art: url('./studio.svg');
-  --zh-wash: #d8e8ff;
-  --zh-glow: #e6e1fe;
+  --zh-wash: var(--zt-info-soft, #d8e8ff);
+  --zh-glow: var(--zt-accent-soft, #e6e1fe);
 }
 .editor-flow {
   display: grid;
@@ -23,10 +23,10 @@
   border-radius: 13px;
 }
 .editor-flow button:hover {
-  background: #f9f8ff;
+  background: var(--zt-hover, #f9f8ff);
 }
 .editor-flow button[aria-pressed='true'] {
-  background: #f3f1ff;
+  background: var(--zt-inset, #f3f1ff);
   color: var(--zh-purple);
 }
 .editor-flow button > span:first-child {
@@ -82,7 +82,7 @@
 }
 .editor-compare {
   padding: 44px 0 62px;
-  color: #26304c;
+  color: var(--zt-info, #26304c);
   font-size: 16px;
   line-height: 1.75;
 }
@@ -100,21 +100,21 @@
 }
 .editor-compare :is(td, th) {
   padding: 18px;
-  border-block: 1px solid #e5e7f0;
+  border-block: 1px solid var(--zt-line, #e5e7f0);
 }
 .editor-compare thead th:first-child {
   width: 18%;
 }
 .editor-compare thead th:nth-child(2),
 .editor-compare td:first-of-type {
-  background: #f6f5ff;
-  color: #4f409b;
+  background: var(--zt-inset, #f6f5ff);
+  color: var(--zt-accent, #4f409b);
 }
 .editor-compare td b {
   display: none;
 }
 .editor-choice a {
-  color: #5841c7;
+  color: var(--zt-accent, #5841c7);
   font-weight: 650;
 }
 @media (max-width: 680px) {

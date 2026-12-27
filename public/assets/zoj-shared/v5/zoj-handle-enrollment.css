@@ -8,9 +8,9 @@ zoj-handle-enrollment .zoj-handle-enrollment {
   padding: 0;
   margin: auto;
   overflow: hidden;
-  border: 1px solid #e3e2ed;
+  border: 1px solid var(--zt-line, #e3e2ed);
   border-radius: 18px;
-  background: #fff;
+  background: var(--zt-panel, #fff);
   box-shadow: 0 24px 80px #14132d36, 0 4px 18px #14132d18;
 }
 

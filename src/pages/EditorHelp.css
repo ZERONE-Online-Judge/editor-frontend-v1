@@ -2,16 +2,16 @@
   --guide-ink: var(--zoj-ink);
   --guide-muted: var(--zoj-muted);
   --guide-line: var(--zoj-border);
-  --guide-accent: #4338ca;
-  --guide-accent-surface: #eef2ff;
-  --guide-accent-line: #c7d2fe;
-  --guide-soft: #f8fafc;
+  --guide-accent: var(--zt-accent, #4338ca);
+  --guide-accent-surface: var(--zt-info-soft, #eef2ff);
+  --guide-accent-line: var(--zt-info-edge, #c7d2fe);
+  --guide-soft: var(--zt-inset, #f8fafc);
   min-width: 0;
   line-height: 1.7;
 }
 
 .editor-guide :is(button, a, input):focus-visible {
-  outline: 2px solid #6366f1;
+  outline: 2px solid var(--zt-accent, #6366f1);
   outline-offset: 3px;
 }
 
@@ -73,12 +73,12 @@
   padding: 6px 14px;
   border: 1px solid var(--guide-line);
   border-radius: 10px;
-  background: white;
+  background: var(--zt-panel, white);
   color: var(--guide-muted);
 }
 
 .editor-guide-search:focus-within {
-  border-color: #818cf8;
+  border-color: var(--zt-info-edge, #818cf8);
   box-shadow: 0 0 0 3px var(--guide-accent-surface);
 }
 
@@ -131,7 +131,7 @@
   padding: 4px 10px;
   border: 1px solid var(--guide-line);
   border-radius: 20px;
-  background: white;
+  background: var(--zt-panel, white);
   color: var(--guide-muted);
   line-height: 1.5;
 }
@@ -155,7 +155,7 @@
   padding: 12px;
   border: 1px solid var(--guide-line);
   border-radius: 12px;
-  background: white;
+  background: var(--zt-panel, white);
 }
 
 .editor-guide-sidebar h2 {
@@ -238,7 +238,7 @@
 .editor-guide-results a {
   border: 1px solid var(--guide-line);
   border-radius: 12px;
-  background: white;
+  background: var(--zt-panel, white);
 }
 
 .editor-guide-article[data-open='true'] {
@@ -349,7 +349,7 @@
   padding: 13px 18px;
   border: 1px solid var(--guide-accent-line);
   border-radius: 10px;
-  background: white;
+  background: var(--zt-panel, white);
   color: var(--guide-accent);
 }
 

@@ -24,15 +24,15 @@
   display: grid;
   gap: 6px;
   text-align: left;
-  border: 1px solid #dfe4f1;
+  border: 1px solid var(--zt-info-edge, #dfe4f1);
   border-radius: 10px;
-  background: #fff;
+  background: var(--zt-panel, #fff);
   padding: 14px;
   overflow-wrap: anywhere;
 }
 .zoj-transfer-project.selected {
-  border-color: #5146e5;
-  background: #f3f1ff;
+  border-color: var(--zt-accent, #5146e5);
+  background: var(--zt-inset, #f3f1ff);
 }
 .zoj-transfer-page fieldset {
   min-width: 0;

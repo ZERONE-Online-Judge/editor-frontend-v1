@@ -1,9 +1,9 @@
 :root {
   --zs-inset: clamp(32px, 3.6vw, 76px);
-  --zs-ink: #1c213a;
-  --zs-accent: #5841c7;
-  --zs-line: #e6e7f0;
-  --zs-dim: #545f7c;
+  --zs-ink: var(--zt-ink, #1c213a);
+  --zs-accent: var(--zt-accent, #5841c7);
+  --zs-line: var(--zt-line, #e6e7f0);
+  --zs-dim: var(--zt-muted, #545f7c);
 }
 :root:has(zoj-site-nav:defined) {
   scroll-padding-top: 126px;
@@ -63,7 +63,7 @@ header:has(zoj-site-nav:defined) .site-return-link {
 header:has(zoj-site-nav:defined) {
   height: auto !important;
   padding: 0 !important;
-  background: #fffffff7 !important;
+  background: var(--zt-panel, #fffffff7) !important;
   border-bottom: 1px solid var(--zs-line);
   color: var(--zs-ink);
 }
@@ -103,7 +103,7 @@ zoj-site-nav a[aria-current] {
   color: var(--zs-accent);
 }
 zoj-site-nav :is(a, button, input):focus-visible {
-  outline: 2px solid #6650e4;
+  outline: 2px solid var(--zt-accent, #6650e4);
   outline-offset: -2px;
 }
 zoj-site-nav button {
@@ -113,7 +113,7 @@ zoj-site-nav button {
 }
 zoj-site-nav button:hover,
 zoj-site-nav .zs-results a:hover {
-  background: #f1efff;
+  background: var(--zt-hover, #f1efff);
 }
 zoj-site-nav .zs-global,
 zoj-site-nav .zs-tabs,
@@ -204,7 +204,7 @@ zoj-site-nav dialog.zs-sheet {
   height: fit-content;
   max-height: calc(100dvh - 36px);
   color: var(--zs-ink);
-  background: white;
+  background: var(--zt-panel, white);
   overflow: auto;
   border: 1px solid var(--zs-line);
   box-shadow: 0 18px 70px #11143433;
@@ -230,8 +230,8 @@ zoj-site-nav .zs-heading {
 zoj-site-nav .zs-sheet input {
   width: 100%;
   min-height: 44px;
-  border: 1px solid #cacfe1;
-  background: #fff;
+  border: 1px solid var(--zt-line, #cacfe1);
+  background: var(--zt-panel, #fff);
   border-radius: 10px;
   font-size: 16px;
   color: var(--zs-ink);
@@ -303,7 +303,7 @@ zoj-site-nav .zs-group h2 {
   grid-column: 1 / -1;
   padding: 0;
   margin: 0 0 4px 3px;
-  color: #68748d;
+  color: var(--zt-muted, #68748d);
   font:
     650 13px/20px Pretendard,
     'Pretendard Variable',
@@ -333,7 +333,7 @@ zoj-site-nav .zs-results .zs-services a {
   justify-content: center;
   gap: 6px;
   height: 76px;
-  background: #f6f7fa;
+  background: var(--zt-inset, #f6f7fa);
   color: var(--zs-dim);
   border-radius: 12px;
   padding: 0;
@@ -347,8 +347,8 @@ zoj-site-nav
   .zs-results
   .zs-group
   a:is(:hover, :focus-visible, [aria-current]) {
-  background: #f0eeff;
-  color: #4b37c0;
+  background: var(--zt-accent-soft, #f0eeff);
+  color: var(--zt-accent, #4b37c0);
 }
 zoj-site-nav .zs-results .zs-group a[aria-current] {
   font-weight: 740;
@@ -402,7 +402,7 @@ header.zoj-header .zoj-header__account-trigger:has(.zs-photo:not([hidden])) {
 header.zoj-header .zs-photo:not([hidden]) {
   width: 34px;
   height: 34px;
-  background: #eeebff;
+  background: var(--zt-accent-soft, #eeebff);
   overflow: hidden;
   display: grid;
   place-items: center;
@@ -580,7 +580,7 @@ body .editor-support-page .editor-support-container {
 }
 body :is(.support-experience, .about-page, .hub-introduction) .public-hero,
 body .editor-support-page .editor-support-hero {
-  background: white !important;
+  background: var(--zt-panel, white) !important;
   color: var(--zs-ink) !important;
   min-height: 0 !important;
   height: auto !important;
@@ -652,7 +652,7 @@ body
 }
 body :is(.about-page, .hub-introduction) .public-hero .experience-button {
   color: white !important;
-  background: var(--zs-accent) !important;
+  background: var(--zt-primary, var(--zs-accent)) !important;
   font-size: 15px;
   min-height: 44px;
   padding: 8px 16px;

@@ -1,12 +1,12 @@
 /* Source: core_services_v1/tools/service-home.css. Publish with sync_site_ui.py. */
 .zh-home {
-  --zh-purple: #5842d7;
-  --zh-ink: #171c35;
-  --zh-muted: #5c6580;
-  --zh-edge: #e5e7f2;
-  --zh-wash: #e3ddff;
-  --zh-glow: #e0f7f2;
-  background: white;
+  --zh-purple: var(--zt-accent, #5842d7);
+  --zh-ink: var(--zt-ink, #171c35);
+  --zh-muted: var(--zt-muted, #5c6580);
+  --zh-edge: var(--zt-line, #e5e7f2);
+  --zh-wash: var(--zt-accent-soft, #e3ddff);
+  --zh-glow: var(--zt-good-soft, #e0f7f2);
+  background: var(--zt-panel, white);
   color: var(--zh-ink);
   letter-spacing: -0.022em;
   word-break: keep-all;
@@ -33,7 +33,7 @@
   padding: 0;
 }
 .zh-home :is(button, a):focus-visible {
-  outline: 3px solid #8471fc;
+  outline: 3px solid var(--zt-accent, #8471fc);
   outline-offset: 3px;
 }
 .zh-home .zh-wrap {
@@ -55,8 +55,8 @@
       var(--zh-glow),
       transparent 98%
     ),
-    #f9f9fd;
-  border-bottom: 1px solid #e8e9f3;
+    var(--zt-inset, #f9f9fd);
+  border-bottom: 1px solid var(--zt-line, #e8e9f3);
 }
 .zh-hero::before {
   position: absolute;
@@ -111,7 +111,7 @@
 }
 .zh-home .zh-copy p {
   font-size: clamp(16px, 1.28vw, 21px);
-  color: #515b77;
+  color: var(--zt-muted, #515b77);
   line-height: 1.65;
   margin: 0;
 }
@@ -135,7 +135,7 @@
 .zh-actions a:first-child {
   padding: 0 22px;
   min-height: 50px;
-  background: var(--zh-purple);
+  background: var(--zt-primary, var(--zh-purple));
   color: white;
   border-radius: 12px;
   box-shadow: 0 5px 12px #533fc01a;
@@ -159,7 +159,7 @@
   height: clamp(312px, 26vw, 425px);
   display: grid;
   place-items: center;
-  color: #8575e5;
+  color: var(--zt-accent, #8575e5);
 }
 .zh-art::after {
   position: absolute;
@@ -189,14 +189,14 @@
   position: absolute;
   width: 12px;
   height: 12px;
-  background: linear-gradient(140deg, #fff, #9982fc 60%, #7053ce);
+  background: linear-gradient(140deg, var(--zt-panel, #fff), #9982fc 60%, #7053ce);
   border-radius: 50%;
   left: 9%;
   top: 18%;
   box-shadow: 0 2px 4px #443b8b1f;
 }
 .zh-orbit::after {
-  background: linear-gradient(145deg, #effffa, #66d4bb 65%, #3db295);
+  background: linear-gradient(145deg, var(--zt-inset, #effffa), #66d4bb 65%, #3db295);
   top: auto;
   bottom: 11%;
   left: 82%;
@@ -239,8 +239,8 @@
   margin-bottom: 24px;
 }
 .zh-band {
-  background: #f7f7fc;
-  border-block: 1px solid #ececf6;
+  background: var(--zt-inset, #f7f7fc);
+  border-block: 1px solid var(--zt-line, #ececf6);
 }
 .zh-home .zh-feedback {
   padding: 22px 0;
@@ -260,7 +260,7 @@
   padding-inline: clamp(24px, 3vw, 62px);
 }
 .zh-columns li + li {
-  border-inline-start: 1px solid #dedfed;
+  border-inline-start: 1px solid var(--zt-line, #dedfed);
 }
 .zh-columns li:first-child {
   padding-inline-start: 0;
@@ -339,7 +339,7 @@
     background:
       radial-gradient(ellipse 77% 50% at 68% 85%, var(--zh-wash), transparent),
       radial-gradient(ellipse 60% 46% at 22% 85%, var(--zh-glow), transparent),
-      #f9f9fd;
+      var(--zt-inset, #f9f9fd);
   }
   .zh-copy {
     padding: 0;
@@ -397,7 +397,7 @@
   }
   .zh-columns li + li {
     border-inline-start: 0;
-    border-top: 1px solid #dedfed;
+    border-top: 1px solid var(--zt-line, #dedfed);
   }
   .zh-columns li:first-child {
     padding-top: 0;

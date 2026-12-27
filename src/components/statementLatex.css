@@ -112,7 +112,7 @@
   text-align: left;
 }
 .zoj-statement .zoj-tex-table-ruled td {
-  border: 1px solid #dbe0ed;
+  border: 1px solid var(--zt-info-edge, #dbe0ed);
 }
 .zoj-statement .zoj-tex-table td p {
   margin: 0.25rem 0;

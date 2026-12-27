@@ -1,0 +1,85 @@
+/* The original colors in components also work without this stylesheet.
+   Theme variables inherit into the header, inbox and contact shadow roots. */
+:root {
+  --zt-muted: #596781;
+  --zt-scheme: light;
+  color-scheme: var(--zt-scheme);
+}
+@media screen {
+  :root[data-zoj-theme="dark"] {
+    --zt-scheme: dark;
+    --zt-page: #101421;
+    --zt-panel: #191f30;
+    --zt-inset: #222a3e;
+    --zt-hover: #303950;
+    --zt-glass: #191f30ee;
+    --zt-line: #374158;
+    --zt-edge: #65728e;
+    --zt-ink: #f3f5ff;
+    --zt-text: #d6ddf0;
+    --zt-muted: #b3bfd9;
+    --zt-accent: #bab2ff;
+    --zt-accent-hover: #d7d1ff;
+    --zt-accent-soft: #312e58;
+    --zt-accent-edge: #766ccb;
+    --zt-primary: #6151dc;
+    --zt-primary-hover: #5141c8;
+    --zt-good: #72e5bc;
+    --zt-good-soft: #143d37;
+    --zt-good-edge: #378872;
+    --zt-info: #90caff;
+    --zt-info-soft: #203955;
+    --zt-info-edge: #4b80b8;
+    --zt-warn: #ffd486;
+    --zt-warn-soft: #48351c;
+    --zt-warn-edge: #ab793c;
+    --zt-danger: #ffa2b1;
+    --zt-danger-soft: #482535;
+    --zt-danger-edge: #b95470;
+    --zt-pink: #efa7ff;
+    --zt-pink-edge: #a16eb8;
+    background: var(--zt-page);
+    color: var(--zt-ink);
+  }
+  :where([data-zoj-theme="dark"]) :where(input, textarea, select, button) {
+    color: inherit;
+  }
+  :where([data-zoj-theme="dark"]) :where(input, textarea)::placeholder {
+    color: var(--zt-muted);
+    opacity: 1;
+  }
+  :where([data-zoj-theme="dark"]) :where(button, input, a, [tabindex], textarea, select):focus-visible {
+    outline: 2px solid var(--zt-accent);
+    outline-offset: 2px;
+  }
+  :where([data-zoj-theme="dark"]) ::selection {
+    background: #574eb2;
+    color: white;
+  }
+}
+zoj-theme-toggle {
+  display: contents;
+}
+:root[data-zoj-theme="dark"] .zs-moon,
+:root:not([data-zoj-theme="dark"]) .zs-sun {
+  display: none;
+}
+zoj-site-nav .zs-tools:has(zoj-theme-toggle) {
+  gap: var(--zs-tool-gap);
+}
+@media (max-width: 970px) {
+  zoj-site-nav .zs-tools .zs-support { display: none; }
+}
+@media (max-width: 440px) {
+  header:has(zoj-theme-toggle) :is(.zoj-header__inner, .site-header-inner) {
+    --zs-inset: 12px;
+    --zs-tool-size: 36px;
+    --zs-tool-gap: 2px;
+  }
+}
+@media (max-width: 400px) {
+  header:has(zoj-theme-toggle) :is(.zoj-header__name, .site-brand-name) { display: none; }
+}
+@media print {
+  zoj-theme-toggle { display: none; }
+}

@@ -11,9 +11,9 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(230px, 34%);
   overflow: hidden;
-  border: 1px solid #dedcf0;
+  border: 1px solid var(--zt-accent-edge, #dedcf0);
   border-radius: var(--zoj-radius-card);
-  background: #fbfbff;
+  background: var(--zt-inset, #fbfbff);
 }
 
 .editor-judge-status-copy,
@@ -53,25 +53,25 @@
   display: grid;
   align-content: center;
   gap: 10px;
-  border-inline-start: 1px solid #e4e0f4;
-  background: #f0eefb;
+  border-inline-start: 1px solid var(--zt-accent-edge, #e4e0f4);
+  background: var(--zt-inset, #f0eefb);
 }
 
 .editor-judge-indicator {
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  color: #51466d;
+  color: var(--zt-text, #51466d);
   font-size: 13px;
   font-weight: 700;
 }
 
 .editor-judge-indicator[data-tone='connected'] {
-  color: #156550;
+  color: var(--zt-good, #156550);
 }
 
 .editor-judge-indicator[data-tone='disconnected'] {
-  color: #8b4727;
+  color: var(--zt-warn, #8b4727);
 }
 
 .editor-judge-indicator i {
@@ -86,7 +86,7 @@
   align-items: baseline;
   gap: 7px;
   margin: 4px 0 0;
-  color: #252044;
+  color: var(--zt-ink, #252044);
   font-weight: 700;
 }
 
@@ -98,12 +98,12 @@
 }
 
 .editor-judge-count-label {
-  color: #57506d;
+  color: var(--zt-muted, #57506d);
   font-size: 14px;
 }
 
 .editor-judge-measured {
-  color: #655e7a;
+  color: var(--zt-muted, #655e7a);
   font-size: 12px;
   overflow-wrap: anywhere;
 }
@@ -223,7 +223,7 @@
 
   .editor-judge-metric {
     border-inline-start: 0;
-    border-block-start: 1px solid #e4e0f4;
+    border-block-start: 1px solid var(--zt-accent-edge, #e4e0f4);
   }
 }
 

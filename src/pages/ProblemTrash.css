@@ -2,19 +2,19 @@
   gap: 12px;
   flex-wrap: wrap;
   font-size: 13px;
-  color: #54617a;
+  color: var(--zt-muted, #54617a);
 }
 .editor-app .trash-actions strong {
   font-weight: 550;
 }
 .editor-app .button.trash-delete {
-  color: #ae2542;
-  border-color: #f0cbd4;
-  background: white;
+  color: var(--zt-danger, #ae2542);
+  border-color: var(--zt-danger-edge, #f0cbd4);
+  background: var(--zt-panel, white);
 }
 .editor-app .button.trash-delete:hover:not(:disabled) {
-  background: #fff2f5;
-  border-color: #da8499;
+  background: var(--zt-hover, #fff2f5);
+  border-color: var(--zt-danger-edge, #da8499);
 }
 .trash-name {
   overflow-wrap: anywhere;
@@ -102,7 +102,7 @@
 }
 @container trash (max-width: 760px) {
   .editor-app .problems-table thead tr {
-    background: #f8f9fc;
+    background: var(--zt-inset, #f8f9fc);
   }
   .editor-app .problems-table tr th {
     background: transparent;

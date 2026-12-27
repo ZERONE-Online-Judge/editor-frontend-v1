@@ -4,7 +4,7 @@
   .ss-window {
     overflow: hidden;
     border-radius: 16px;
-    background: #fff;
+    background: var(--zt-panel, #fff);
     box-shadow:
       0 0 0 1px #e0e1ec,
       0 20px 48px #37355b13;
@@ -16,8 +16,8 @@
     align-items: center;
     min-height: 31px;
     padding-inline: 12px;
-    border-bottom: 1px solid #ececf2;
-    background: #fbfbfe;
+    border-bottom: 1px solid var(--zt-line, #ececf2);
+    background: var(--zt-inset, #fbfbfe);
   }
 
   .ss-window__lights {
@@ -29,16 +29,16 @@
     width: 6px;
     height: 6px;
     border-radius: 50%;
-    background: #d9dbe7;
+    background: var(--zt-hover, #d9dbe7);
   }
 
   .ss-window__url {
-    color: #6a6e83;
+    color: var(--zt-muted, #6a6e83);
     font-size: 11px;
   }
 
   .ss-window__url {
-    color: #606983;
+    color: var(--zt-muted, #606983);
   }
   .editor-example {
     padding: clamp(20px, 2.3vw, 42px);
@@ -53,8 +53,8 @@
   }
   .editor-example-heading span {
     font-size: 12px;
-    background: #f1effd;
-    color: #6056a0;
+    background: var(--zt-inset, #f1effd);
+    color: var(--zt-accent, #6056a0);
     padding: 3px 8px;
     border-radius: 6px;
   }
@@ -72,7 +72,7 @@
   .editor-sample div,
   .editor-archive {
     padding: 18px;
-    background: #f6f7fc;
+    background: var(--zt-inset, #f6f7fc);
     border-radius: 11px;
     font-size: 14px;
     font-weight: 630;
@@ -81,7 +81,7 @@
     font:
       500 16px ui-monospace,
       monospace;
-    color: #5346b9;
+    color: var(--zt-accent, #5346b9);
   }
   .editor-sample code {
     display: block;
@@ -95,19 +95,19 @@
     min-height: 90px;
   }
   .editor-archive span {
-    color: #13826c;
+    color: var(--zt-good, #13826c);
     margin-left: auto;
   }
   .editor-test-line {
     display: grid;
     grid-template-columns: 1fr 0.8fr 0.5fr auto;
     align-items: center;
-    border-top: 1px solid #eceef4;
+    border-top: 1px solid var(--zt-line, #eceef4);
     min-height: 36px;
     font-size: 14px;
   }
   .editor-test-line svg {
-    color: #13826c;
+    color: var(--zt-good, #13826c);
   }
   @media (max-width: 540px) {
     p {
