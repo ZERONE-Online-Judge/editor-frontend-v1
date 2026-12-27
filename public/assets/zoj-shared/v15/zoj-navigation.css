@@ -12,7 +12,11 @@ header:has(zoj-site-nav:defined) :is(.zoj-header__inner, .site-header-inner) {
   display: grid !important;
   grid-template-columns: auto minmax(0, 1fr) auto auto;
   grid-template-rows: auto;
-  column-gap: 18px !important;
+  /* Search ends the tools column. Keep the gap to the inbox equal to the
+     one between the inbox and the account inside the actions column. */
+  --zs-tool-gap: 8px;
+  --zs-tool-size: 40px;
+  column-gap: var(--zs-tool-gap) !important;
   row-gap: 0 !important;
   align-items: center;
   box-sizing: border-box;
@@ -48,11 +52,12 @@ header:has(zoj-site-nav:defined) :is(.zoj-header__name, .site-brand-name) {
   letter-spacing: -0.045em;
   color: var(--zs-ink);
 }
-header:has(zoj-site-nav:defined) :is(.zoj-header__actions, .site-return-link) {
+header.zoj-header:has(zoj-site-nav:defined) .zoj-header__actions,
+header:has(zoj-site-nav:defined) .site-return-link {
   grid-area: 1/4;
   display: flex;
   align-items: center;
-  gap: 9px;
+  gap: var(--zs-tool-gap);
   margin: 0;
 }
 header:has(zoj-site-nav:defined) {
@@ -121,6 +126,7 @@ zoj-site-nav .zs-support {
 }
 zoj-site-nav .zs-global {
   grid-area: 1/2;
+  margin-inline: 10px;
   padding-left: clamp(4px, 3.5vw, 56px);
   gap: clamp(22px, 2.65vw, 48px);
   font-size: 16px;
@@ -144,6 +150,20 @@ zoj-site-nav :is(.zs-global, .zs-tabs) a[aria-current]:after {
 zoj-site-nav .zs-tools {
   grid-area: 1/3;
   gap: 14px;
+}
+zoj-site-nav .zs-tools button,
+header.zoj-header .zoj-header__account-trigger:has(.zs-photo:not([hidden])) {
+  width: var(--zs-tool-size);
+  min-width: var(--zs-tool-size);
+  height: var(--zs-tool-size);
+}
+header.zoj-header zoj-header-account:has(.zs-photo:not([hidden])),
+header.zoj-header zoj-admin-shortcut .zoj-header__action {
+  min-width: var(--zs-tool-size);
+}
+header.zoj-header .zoj-header__actions:has(zoj-header-account[state="signed-in"]) zoj-inbox {
+  min-width: var(--zs-tool-size);
+  justify-content: center;
 }
 zoj-site-nav .zs-support {
   font-size: 14px;
@@ -372,8 +392,6 @@ header.zoj-header .zoj-header__account-menu {
   border-radius: 16px;
 }
 header.zoj-header .zoj-header__account-trigger:has(.zs-photo:not([hidden])) {
-  min-width: 38px;
-  width: 38px;
   padding: 0;
   border: none;
   background: none;
@@ -398,10 +416,8 @@ header.zoj-header .zs-photo:not([hidden]) {
   object-fit: cover;
 }
 @media (max-width: 980px) {
-  header:has(zoj-site-nav:defined) :is(.zoj-header__inner, .site-header-inner) {
-    column-gap: 8px !important;
-  }
   zoj-site-nav .zs-global {
+    margin-inline: 0;
     padding-left: 10px;
     gap: 20px;
   }
@@ -424,16 +440,13 @@ header.zoj-header .zs-photo:not([hidden]) {
     display: inline-flex;
   }
   zoj-site-nav .zs-tools {
-    gap: 2px;
+    gap: var(--zs-tool-gap);
   }
   zoj-site-nav .zs-tabs {
     gap: 22px;
   }
-  header:has(zoj-site-nav:defined)
-    :is(.zoj-header__actions, .site-return-link) {
-    gap: 4px;
-  }
   header:has(zoj-site-nav:defined) :is(.zoj-header__inner, .site-header-inner) {
+    --zs-tool-gap: 4px;
     min-height: 58px !important;
   }
   header:has(zoj-site-nav:defined) :is(.zoj-header__brand, .site-header-brand) {
@@ -442,7 +455,7 @@ header.zoj-header .zs-photo:not([hidden]) {
 }
 @media (max-width: 420px) {
   header:has(zoj-site-nav:defined) :is(.zoj-header__inner, .site-header-inner) {
-    column-gap: 2px !important;
+    --zs-tool-gap: 2px;
   }
   header:has(zoj-site-nav:defined) .site-return-link {
     padding-inline: 7px;
@@ -455,8 +468,10 @@ header.zoj-header .zs-photo:not([hidden]) {
   header:has(zoj-site-nav:defined) :is(.zoj-header__name, .site-brand-name) {
     font-size: 20px;
   }
-  zoj-site-nav .zs-tools button {
-    width: 34px;
+}
+@media (max-width: 360px) {
+  header.zoj-header:has(zoj-admin-shortcut:not([hidden])) {
+    --zs-inset: 8px;
   }
 }
 .zs-guide-heading,
