@@ -7,7 +7,11 @@ import {
   lazy,
   Suspense,
 } from 'react';
-import type { PropsWithChildren } from 'react';
+import type { CSSProperties, PropsWithChildren } from 'react';
+import {
+  useAccountEditorPreference,
+  useEditorTheme,
+} from '@zoj/code-editor/theme';
 import {
   createBrowserRouter,
   Link,
@@ -131,6 +135,11 @@ function Layout() {
   const [authConfig, setAuthConfig] = useState<HeaderAuthConfig | null>(null);
   const authMode = authConfig?.mode;
   const ssoOrigin = authConfig?.sso_origin || 'https://sso.zoj.kr';
+  const preference = useAccountEditorPreference(
+    authMode === 'sso' ? ssoOrigin : null,
+    user?.account_id,
+  );
+  const theme = useEditorTheme(preference);
   const sharedAuth = authMode !== 'local';
   const legacyProfile = authMode === 'local' || authMode === 'zoj';
   useEffect(() => {
@@ -303,7 +312,20 @@ function Layout() {
           }}
         />
       )}
-      <main className="app-main">
+      <main
+        className="app-main"
+        style={
+          preference
+            ? ({
+                '--code-bg': theme.surface.backgroundColor,
+                '--code-fg': theme.surface.color,
+                '--code-cursor': theme.surface.caretColor,
+                '--code-selection': theme.selection,
+                '--code-scheme': theme.surface.colorScheme,
+              } as CSSProperties)
+            : undefined
+        }
+      >
         <Suspense
           fallback={
             <div className="page-container" role="status">
