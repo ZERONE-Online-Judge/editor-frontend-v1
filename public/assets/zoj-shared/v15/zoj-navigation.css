@@ -151,6 +151,30 @@ zoj-site-nav .zs-tools {
   grid-area: 1/3;
   gap: 14px;
 }
+/* These hosts can upgrade after the first paint. Reserve their final slots. */
+zoj-site-nav .zs-tools > zoj-language,
+zoj-site-nav .zs-tools > zoj-theme-toggle:not(:defined) {
+  flex: none;
+  width: var(--zs-tool-size);
+  height: var(--zs-tool-size);
+}
+header.zoj-header:has(zoj-site-nav) .zoj-header__actions {
+  justify-content: flex-end;
+}
+header.zoj-header:has(zoj-site-nav) .zoj-header__actions:has(
+  zoj-header-account:is([state="checking"], [hidden]),
+  zoj-admin-shortcut[session-url]:not([data-resolved])
+) {
+  width: var(--zs-pending-width, auto);
+}
+header.zoj-header zoj-header-account[state="checking"],
+header.zoj-header zoj-header-account[hidden] {
+  visibility: hidden;
+}
+header.zoj-header zoj-inbox:not([account-email]),
+header.zoj-header zoj-inbox[account-email=""] {
+  display: none;
+}
 zoj-site-nav .zs-tools button,
 header.zoj-header .zoj-header__account-trigger:has(.zs-photo:not([hidden])) {
   width: var(--zs-tool-size);
@@ -176,7 +200,14 @@ zoj-site-nav .zs-support:after {
   height: 18px;
 }
 zoj-site-nav .zs-support a {
-  min-height: 44px;
+  min-height: var(--zs-tool-size, 40px);
+  padding-inline: 10px;
+  margin-inline: -10px;
+  border-radius: 999px;
+}
+zoj-site-nav .zs-support a:is(:hover, :focus-visible) {
+  background: var(--zt-hover, #f1efff);
+  color: var(--zs-dim);
 }
 zoj-site-nav .zs-tools .zs-toggle,
 zoj-site-nav .zs-tabs:empty,
@@ -422,7 +453,7 @@ header.zoj-header .zs-photo:not([hidden]) {
     gap: 20px;
   }
   zoj-site-nav .zs-support {
-    gap: 12px;
+    gap: 22px;
   }
   zoj-site-nav .zs-tools {
     gap: 5px;

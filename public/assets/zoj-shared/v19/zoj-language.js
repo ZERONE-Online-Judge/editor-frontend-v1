@@ -43,14 +43,22 @@ class LanguagePicker extends HTMLElement {
     const root = this.attachShadow({ mode: 'open' });
     root.innerHTML = `
       <link rel="stylesheet" href="${new URL('../v18/zoj-select.css?v=0aef7f6fd4e9', import.meta.url)}">
-      <link rel="stylesheet" href="${new URL('./zoj-language.css?v=637e1a7dfc54', import.meta.url)}">
-      <form>
+      <link rel="stylesheet" href="${new URL('./zoj-language.css?v=2d1bfa545c3b', import.meta.url)}">
+      <form hidden>
         <label for="locale" id="lang-label" hidden></label>
         <select id="locale" hidden></select>
         <svg width="19" height="19" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
           <circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/><path d="M2.5 12h19"/>
         </svg>
       </form>`;
+    // Shadow stylesheets do not block first paint. Keep the native-sized
+    // combobox hidden until its icon layout is available.
+    const form = root.querySelector('form');
+    const style = root.querySelector('link:last-of-type');
+    const reveal = () => { form.hidden = false; };
+    style.addEventListener('load', reveal, { once: true });
+    style.addEventListener('error', reveal, { once: true });
+    if (style.sheet) reveal();
     this.select = root.querySelector('select');
     for (const [code, [label]] of Object.entries(languages)) {
       const option = new window.Option(label, code);
@@ -60,7 +68,7 @@ class LanguagePicker extends HTMLElement {
     this.select.onchange = () => {
       if (this.select.value !== locale) choose(this.select.value);
     };
-    root.querySelector('form').onsubmit = event => event.preventDefault();
+    form.onsubmit = event => event.preventDefault();
   }
   connectedCallback() {
     this.select.value = locale;

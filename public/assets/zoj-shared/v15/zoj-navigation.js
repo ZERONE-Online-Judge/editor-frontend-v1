@@ -89,6 +89,28 @@ function link([title, href], active = false) {
   if (active) a.setAttribute('aria-current', 'page');
   return a;
 }
+// Reserve only the last measured width in this tab while SSO checks the
+// account and admin shortcut. Never restore controls or identity from storage.
+function reserveActions(header, signal) {
+  if (!header) return;
+  const key = 'zoj:header-width';
+  try {
+    const [viewport, width] = JSON.parse(window.sessionStorage.getItem(key) || '[]');
+    if (viewport === window.innerWidth && Number.isFinite(width) && width > 0 && width < 320) {
+      header.style.setProperty('--zs-pending-width', width + 'px');
+    }
+  } catch { /* Storage can be unavailable in private windows. */ }
+  window.addEventListener('pagehide', () => {
+    const actions = header.querySelector('.zoj-header__actions');
+    if (!actions || actions.querySelector('zoj-header-account[state="checking"]')) return;
+    const width = actions.getBoundingClientRect().width;
+    if (!width) return;
+    try {
+      window.sessionStorage.setItem(key, JSON.stringify([window.innerWidth, width]));
+    } catch { /* Optional layout hint. */ }
+  }, { signal });
+}
+
 class SiteNavigation extends HTMLElement {
   static observedAttributes = [
     'data-workbook-count',
@@ -147,6 +169,7 @@ class SiteNavigation extends HTMLElement {
     const { signal } = this.controller;
     const product = this.getAttribute('product');
     if (!Object.hasOwn(sections, product)) return;
+    reserveActions(this.closest('header.zoj-header'), signal);
     const sub = sections[product];
     const support = [
       ['문의', url(product, contacts[product]) + '?service=' + product],

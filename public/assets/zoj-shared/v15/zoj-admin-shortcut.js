@@ -51,6 +51,7 @@ class ZojAdminShortcut extends HTMLElement {
   #clear = () => {
     this.#request?.abort();
     this.#request = undefined;
+    this.removeAttribute('data-resolved');
     this.allowed = false;
   };
 
@@ -70,7 +71,10 @@ class ZojAdminShortcut extends HTMLElement {
     } catch {
       if (!request.signal.aborted) this.allowed = false;
     } finally {
-      if (this.#request === request) this.#request = undefined;
+      if (this.#request === request) {
+        this.#request = undefined;
+        this.setAttribute('data-resolved', '');
+      }
     }
   };
 }
