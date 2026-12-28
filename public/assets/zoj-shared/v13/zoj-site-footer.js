@@ -15,6 +15,11 @@ const serviceDestinations = [
     label: '에디터',
     href: 'https://editor.zoj.kr/problems',
   },
+  {
+    product: 'developer',
+    label: '디벨로퍼 센터',
+    href: 'https://developer.zoj.kr/',
+  },
 ];
 const serviceUrl = (id, path) =>
   new URL(
