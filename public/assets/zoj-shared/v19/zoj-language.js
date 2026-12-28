@@ -1,5 +1,5 @@
 import { connectSelect } from '../v18/zoj-select.js?v=fe16f9c82de6';
-import { translate as translateCommon } from './messages.js?v=4e489e3c0d2d';
+import { translate as translateCommon } from './messages.js?v=091cc6ccac09';
 
 const languages = {
   ko: ['한국어', '언어 변경'],
@@ -43,7 +43,7 @@ class LanguagePicker extends HTMLElement {
     const root = this.attachShadow({ mode: 'open' });
     root.innerHTML = `
       <link rel="stylesheet" href="${new URL('../v18/zoj-select.css?v=0aef7f6fd4e9', import.meta.url)}">
-      <link rel="stylesheet" href="${new URL('./zoj-language.css?v=294884fcec9f', import.meta.url)}">
+      <link rel="stylesheet" href="${new URL('./zoj-language.css?v=637e1a7dfc54', import.meta.url)}">
       <form>
         <label for="locale" id="lang-label" hidden></label>
         <select id="locale" hidden></select>

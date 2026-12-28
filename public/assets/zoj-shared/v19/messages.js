@@ -1263,7 +1263,7 @@ const messages = {
   "계속하려면 아래 필수 항목을 확인하고 동의해 주세요.": ["Review and accept the required items to continue.", "続行するには下記の必須項目を確認し、同意してください。", "请阅读并同意以下必要条款后继续。"],
   "인증번호가 만료되었습니다.": ["Your code has expired.", "認証コードが期限切れです。", "验证码已过期。"],
   "전송 중…": ["Sending…", "送信中…", "正在发送…"],
-  "새로운 브라우저 또는 IP입니다. 인증 방법을 선택해 주세요.": ["New browser or IP address detected. Choose how to verify your identity.", "新しいブラウザーまたはIPです。認証方法を選択してください。", "检测到新的浏览器或 IP，请选择验证方式。"],
+  "새로운 IP 주소입니다. 인증 방법을 선택해 주세요.": ["New IP address detected. Choose how to verify your identity.", "新しい IP アドレスです。認証方法を選択してください。", "检测到新的 IP 地址，请选择验证方式。"],
   "비밀번호를 다시 설정하려면 이메일 인증을 완료해 주세요.": ["Verify your email to reset your password.", "パスワードを再設定するにはメール認証を完了してください。", "请先验证邮箱再重置密码。"],
   "이메일로 받은 인증번호를 입력해 주세요.": ["Enter the code sent to your email.", "メールに届いた認証コードを入力してください。", "请输入邮箱收到的验证码。"],
   "등록한 이메일과 비밀번호로 로그인하세요.": ["Sign in with your email and password.", "登録したメールアドレスとパスワードでログインしてください。", "请使用已注册的邮箱和密码登录。"],

@@ -1,4 +1,5 @@
 :host { display:inline-flex; align-items:center; color:inherit; font:inherit; }
+:host(:not([sidebar], [dialog])) { color:var(--zs-dim, var(--zt-muted, inherit)); }
 form { display:flex; align-items:center; position:relative; margin:0; width:100%; }
 button.zoj-select {
   display:flex; align-items:center; justify-content:center;
