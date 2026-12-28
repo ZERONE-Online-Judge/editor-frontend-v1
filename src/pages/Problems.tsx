@@ -253,7 +253,7 @@ export default function Problems() {
           >
             <Icon name="folder" size={17} />
             <span>
-              {f.name}
+              <span translate="no">{f.name}</span>
               {!parent && f.workspace_role && (
                 <small className="folder-role-label">
                   {folderRoles[f.workspace_role]}
@@ -389,6 +389,7 @@ export default function Problems() {
                   /{' '}
                   <button
                     onClick={() => chooseFolder(f.id)}
+                    translate="no"
                     aria-current={f.id === folderId ? 'page' : undefined}
                   >
                     {f.name}
@@ -507,7 +508,7 @@ export default function Problems() {
                     >
                       <Icon name="folder" size={24} />
                       <span>
-                        <strong>{f.name}</strong>
+                        <strong translate="no">{f.name}</strong>
                         <small>
                           {catalog.navigation.folders[f.id] || 0}개 문제
                         </small>
@@ -697,13 +698,14 @@ export default function Problems() {
                                   {p.name}
                                 </Link>
                               )}
-                              <div className="subtext">
+                              <div className="subtext" translate="no">
                                 {p.slug}
                                 {p.note && ` / ${p.note}`}
                               </div>
                               {(location === 'all' || query) && p.folder_id && (
                                 <button
                                   className="problem-folder-link"
+                                  translate="no"
                                   onClick={() => chooseFolder(p.folder_id!)}
                                 >
                                   <Icon name="folder" size={12} />
@@ -1031,7 +1033,7 @@ export default function Problems() {
           }
         >
           <p>
-            <strong>{deleting.name}</strong> 폴더를 삭제합니다.{' '}
+            <strong translate="no">{deleting.name}</strong> 폴더를 삭제합니다.{' '}
             {deleting.id === deleting.workspace_id
               ? '공유 작업 폴더는 모든 하위 폴더와 문제(휴지통 포함)를 옮겨 비운 뒤 소유자만 삭제할 수 있습니다.'
               : '문제와 하위 폴더는 상위 위치로 옮겨지며, 문제 자체는 삭제되지 않습니다.'}

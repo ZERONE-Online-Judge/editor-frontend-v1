@@ -507,7 +507,7 @@ export default function ProblemWorkspace() {
               title={doc.info.name}
             />
             <div className="problem-heading-title">
-              <h1>{doc.info.name}</h1>
+              <h1 translate="no">{doc.info.name}</h1>
               <Badge tone="accent">
                 {data.problem.role === 'OWNER'
                   ? '소유자'

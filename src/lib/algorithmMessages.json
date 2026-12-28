@@ -1,0 +1,804 @@
+{
+  "메모이제이션": ["Memoization", "メモ化", "记忆化"],
+  "상향식 동적 계획법": ["Bottom-up DP", "ボトムアップDP", "自底向上动态规划"],
+  "역추적": ["Backtracking", "バックトラック", "回溯"],
+  "배낭 문제": ["Knapsack problem", "ナップサック問題", "背包问题"],
+  "개수 제한 배낭 문제": [
+    "Bounded knapsack",
+    "個数制限付きナップサック",
+    "多重背包"
+  ],
+  "무한 배낭 문제": [
+    "Unbounded knapsack",
+    "個数無制限ナップサック",
+    "完全背包"
+  ],
+  "부분집합 합": ["Subset sum", "部分和問題", "子集和"],
+  "동전 교환 문제": ["Coin change", "硬貨交換問題", "零钱兑换"],
+  "최장 증가 부분 수열": [
+    "Longest increasing subsequence",
+    "最長増加部分列",
+    "最长上升子序列"
+  ],
+  "최장 공통 부분 수열": [
+    "Longest common subsequence",
+    "最長共通部分列",
+    "最长公共子序列"
+  ],
+  "비트 집합을 이용한 LCS 최적화": [
+    "Bitset LCS optimization",
+    "ビット集合によるLCS高速化",
+    "位集优化最长公共子序列"
+  ],
+  "히르쉬버그": ["Hirschberg’s algorithm", "Hirschberg法", "Hirschberg 算法"],
+  "편집 거리": ["Edit distance", "編集距離", "编辑距离"],
+  "최대 부분 배열 합": [
+    "Maximum subarray sum",
+    "最大連続部分和",
+    "最大子数组和"
+  ],
+  "구간 동적 계획법": ["Interval DP", "区間DP", "区间动态规划"],
+  "격자 동적 계획법": ["Grid DP", "グリッドDP", "网格动态规划"],
+  "트리 동적 계획법": ["Tree DP", "木DP", "树形动态规划"],
+  "루트 바꾸기": ["Rerooting", "全方位木DP", "换根"],
+  "DAG 동적 계획법": ["DAG DP", "DAG上のDP", "有向无环图动态规划"],
+  "비트마스크 동적 계획법": ["Bitmask DP", "ビットDP", "状态压缩动态规划"],
+  "자릿수 동적 계획법": ["Digit DP", "桁DP", "数位动态规划"],
+  "외판원 순회 문제": [
+    "Traveling salesman problem",
+    "巡回セールスマン問題",
+    "旅行商问题"
+  ],
+  "프로파일 동적 계획법": ["Profile DP", "プロファイルDP", "轮廓线动态规划"],
+  "커넥션 프로파일 동적 계획법": [
+    "Connectivity profile DP",
+    "連結性プロファイルDP",
+    "插头动态规划"
+  ],
+  "부분집합 합 DP": ["Sum over subsets DP", "部分集合和DP", "高维前缀和"],
+  "확률 동적 계획법": ["Probability DP", "確率DP", "概率动态规划"],
+  "동적 계획법 최적화": ["DP optimization", "DP高速化", "动态规划优化"],
+  "덱을 이용한 동적 계획법": ["Deque DP", "両端キューDP", "双端队列动态规划"],
+  "단조 큐를 이용한 최적화": [
+    "Monotonic queue optimization",
+    "単調キュー最適化",
+    "单调队列优化"
+  ],
+  "분할 정복 최적화": [
+    "Divide and conquer optimization",
+    "分割統治最適化",
+    "分治优化"
+  ],
+  "크누스 최적화": ["Knuth optimization", "Knuth最適化", "Knuth 优化"],
+  "볼록 껍질 최적화": ["Convex hull trick", "凸包トリック", "斜率优化"],
+  "매개 변수 최적화": [
+    "Parametric optimization",
+    "パラメトリック最適化",
+    "参数优化"
+  ],
+  "슬로프 트릭": ["Slope trick", "Slope Trick", "斜率技巧"],
+  "몽주 배열": ["Monge array", "モンジュ配列", "蒙日数组"],
+  "SMAWK 알고리즘": ["SMAWK algorithm", "SMAWK法", "SMAWK 算法"],
+  "플러드 필": ["Flood fill", "塗りつぶし", "泛洪填充"],
+  "다중 시작점 BFS": ["Multi-source BFS", "多始点BFS", "多源广度优先搜索"],
+  "양방향 탐색": ["Bidirectional search", "双方向探索", "双向搜索"],
+  "반복 깊이 증가 탐색": [
+    "Iterative deepening",
+    "反復深化探索",
+    "迭代加深搜索"
+  ],
+  "연결 요소": ["Connected components", "連結成分", "连通分量"],
+  "이분 그래프": ["Bipartite graph", "二部グラフ", "二分图"],
+  "방향 비순환 그래프": [
+    "Directed acyclic graph",
+    "有向非巡回グラフ",
+    "有向无环图"
+  ],
+  "암시적 그래프": ["Implicit graph", "暗黙グラフ", "隐式图"],
+  "함수형 그래프": ["Functional graph", "関数グラフ", "基环树森林"],
+  "단절점": ["Articulation points", "関節点", "割点"],
+  "단절선": ["Bridges", "橋", "桥"],
+  "이중 연결 요소": ["Biconnected components", "二重連結成分", "双连通分量"],
+  "타잔 알고리즘": ["Tarjan’s algorithm", "Tarjan法", "Tarjan 算法"],
+  "코사라주 알고리즘": ["Kosaraju’s algorithm", "Kosaraju法", "Kosaraju 算法"],
+  "2-SAT": ["2-SAT", "2-SAT", "2-SAT"],
+  "논리식 충족 가능성": [
+    "Boolean satisfiability",
+    "充足可能性問題",
+    "布尔可满足性"
+  ],
+  "오일러 경로": ["Eulerian path", "オイラー路", "欧拉路径"],
+  "해밀턴 경로": ["Hamiltonian path", "ハミルトン路", "哈密顿路径"],
+  "추이적 폐쇄": ["Transitive closure", "推移閉包", "传递闭包"],
+  "도달 가능성": ["Reachability", "到達可能性", "可达性"],
+  "동적 연결성": ["Dynamic connectivity", "動的連結性", "动态连通性"],
+  "오프라인 동적 연결성 판정": [
+    "Offline dynamic connectivity",
+    "オフライン動的連結性",
+    "离线动态连通性"
+  ],
+  "지배자 트리": ["Dominator tree", "支配木", "支配树"],
+  "그래프 색칠": ["Graph coloring", "グラフ彩色", "图着色"],
+  "차수열": ["Degree sequence", "次数列", "度序列"],
+  "제한된 트리 너비": ["Bounded treewidth", "有界木幅", "有界树宽"],
+  "클리크": ["Clique", "クリーク", "团"],
+  "독립 집합": ["Independent set", "独立集合", "独立集"],
+  "정점 덮개": ["Vertex cover", "頂点被覆", "顶点覆盖"],
+  "평면 그래프": ["Planar graph", "平面グラフ", "平面图"],
+  "오일러의 다면체 정리": [
+    "Euler’s polyhedron formula",
+    "オイラーの多面体定理",
+    "欧拉多面体定理"
+  ],
+  "쌍대 그래프": ["Dual graph", "双対グラフ", "对偶图"],
+  "선인장 그래프": ["Cactus graph", "カクタスグラフ", "仙人掌图"],
+  "그래프 동형": ["Graph isomorphism", "グラフ同型", "图同构"],
+  "격자 그래프": ["Grid graph", "格子グラフ", "网格图"],
+  "블록 컷 트리": ["Block-cut tree", "ブロックカット木", "圆方树"],
+  "현 그래프": ["Chordal graph", "弦グラフ", "弦图"],
+  "플로이드 워셜": [
+    "Floyd–Warshall",
+    "ワーシャルフロイド法",
+    "Floyd–Warshall 算法"
+  ],
+  "벨만 포드": ["Bellman–Ford", "ベルマンフォード法", "Bellman–Ford 算法"],
+  "0-1 BFS": ["0-1 BFS", "0-1 BFS", "0-1 BFS"],
+  "SPFA 알고리즘": ["SPFA", "SPFA法", "SPFA 算法"],
+  "다이얼": ["Dial’s algorithm", "Dial法", "Dial 算法"],
+  "A* 탐색": ["A* search", "A*探索", "A* 搜索"],
+  "존슨 알고리즘": ["Johnson’s algorithm", "Johnson法", "Johnson 算法"],
+  "음수 사이클": ["Negative cycle", "負閉路", "负环"],
+  "K번째 최단 경로": ["Kth shortest path", "K番目の最短路", "第 K 短路"],
+  "차분 제약 조건": ["Difference constraints", "差分制約", "差分约束"],
+  "크루스칼 알고리즘": [
+    "Kruskal’s algorithm",
+    "クラスカル法",
+    "克鲁斯卡尔算法"
+  ],
+  "프림 알고리즘": ["Prim’s algorithm", "プリム法", "普里姆算法"],
+  "보루프카 알고리즘": ["Borůvka’s algorithm", "ボルーフカ法", "Borůvka 算法"],
+  "최소 유향 신장 트리": [
+    "Minimum spanning arborescence",
+    "最小有向全域木",
+    "最小树形图"
+  ],
+  "두 번째 최소 신장 트리": [
+    "Second-best spanning tree",
+    "二番目の最小全域木",
+    "次小生成树"
+  ],
+  "슈타이너 트리": ["Steiner tree", "シュタイナー木", "斯坦纳树"],
+  "이진 트리": ["Binary tree", "二分木", "二叉树"],
+  "트리 순회": ["Tree traversal", "木の走査", "树遍历"],
+  "트리 분할": ["Tree partitioning", "木の分割", "树的划分"],
+  "트리의 지름": ["Tree diameter", "木の直径", "树的直径"],
+  "최소 공통 조상": ["Lowest common ancestor", "最小共通祖先", "最近公共祖先"],
+  "오일러 투어 테크닉": ["Euler tour technique", "オイラーツアー", "欧拉序"],
+  "헤비 라이트 분할": ["Heavy-light decomposition", "重軽分解", "重链剖分"],
+  "트리의 무게중심": ["Tree centroid", "木の重心", "树的重心"],
+  "센트로이드 분할": ["Centroid decomposition", "重心分解", "点分治"],
+  "트리에서의 작은 집합 병합": [
+    "DSU on tree",
+    "木上のマージテク",
+    "树上启发式合并"
+  ],
+  "트리 동형": ["Tree isomorphism", "木の同型判定", "树同构"],
+  "링크 컷 트리": ["Link-cut tree", "リンクカット木", "动态树"],
+  "탑 트리": ["Top tree", "トップ木", "顶树"],
+  "가상 트리": ["Virtual tree", "虚木", "虚树"],
+  "프뤼퍼 코드": ["Prüfer code", "プリューファー符号", "普吕弗编码"],
+  "크루스칼 재구성 트리": [
+    "Kruskal reconstruction tree",
+    "クラスカル再構築木",
+    "克鲁斯卡尔重构树"
+  ],
+  "최대 유량": ["Maximum flow", "最大流", "最大流"],
+  "최소 컷": ["Minimum cut", "最小カット", "最小割"],
+  "최대 유량 최소 컷 정리": [
+    "Max-flow min-cut theorem",
+    "最大流最小カット定理",
+    "最大流最小割定理"
+  ],
+  "디닉 알고리즘": ["Dinic’s algorithm", "Dinic法", "Dinic 算法"],
+  "포드 풀커슨 알고리즘": [
+    "Ford–Fulkerson algorithm",
+    "フォード・ファルカーソン法",
+    "福特–富尔克森算法"
+  ],
+  "에드몬드 카프 알고리즘": [
+    "Edmonds–Karp algorithm",
+    "エドモンズ・カープ法",
+    "Edmonds–Karp 算法"
+  ],
+  "푸시 릴레이블 알고리즘": [
+    "Push–relabel algorithm",
+    "プッシュ・リラベル法",
+    "预流推进算法"
+  ],
+  "최소 비용 최대 유량": [
+    "Minimum-cost maximum flow",
+    "最小費用最大流",
+    "最小费用最大流"
+  ],
+  "순환 유량": ["Circulation", "循環流", "循环流"],
+  "홉크로프트 카프 알고리즘": [
+    "Hopcroft–Karp algorithm",
+    "ホップクロフト・カープ法",
+    "Hopcroft–Karp 算法"
+  ],
+  "헝가리안 알고리즘": ["Hungarian algorithm", "ハンガリー法", "匈牙利算法"],
+  "블로섬 알고리즘": ["Blossom algorithm", "花アルゴリズム", "带花树算法"],
+  "쾨니그 정리": ["Kőnig’s theorem", "ケーニグの定理", "柯尼希定理"],
+  "홀의 결혼 정리": [
+    "Hall’s marriage theorem",
+    "ホールの結婚定理",
+    "霍尔婚姻定理"
+  ],
+  "스토어 바그너 알고리즘": [
+    "Stoer–Wagner algorithm",
+    "Stoer–Wagner法",
+    "Stoer–Wagner 算法"
+  ],
+  "고모리 후 트리": ["Gomory–Hu tree", "Gomory–Hu木", "最小割树"],
+  "정규 표현식": ["Regular expressions", "正規表現", "正则表达式"],
+  "팰린드롬": ["Palindromes", "回文", "回文"],
+  "KMP 알고리즘": ["KMP algorithm", "KMP法", "KMP 算法"],
+  "라빈 카프 알고리즘": ["Rabin–Karp", "ラビン・カープ法", "Rabin–Karp 算法"],
+  "롤링 해시": ["Rolling hash", "ローリングハッシュ", "滚动哈希"],
+  "아호 코라식": ["Aho–Corasick", "エイホ・コラシック法", "AC 自动机"],
+  "Z 알고리즘": ["Z algorithm", "Zアルゴリズム", "Z 算法"],
+  "접미사 배열": ["Suffix array", "接尾辞配列", "后缀数组"],
+  "접미사 트리": ["Suffix tree", "接尾辞木", "后缀树"],
+  "접미사 자동자": ["Suffix automaton", "接尾辞オートマトン", "后缀自动机"],
+  "최장 공통 접두사": [
+    "Longest common prefix",
+    "最長共通接頭辞",
+    "最长公共前缀"
+  ],
+  "최장 공통 부분 문자열": [
+    "Longest common substring",
+    "最長共通部分文字列",
+    "最长公共子串"
+  ],
+  "매내처 알고리즘": ["Manacher’s algorithm", "Manacher法", "Manacher 算法"],
+  "팰린드롬 트리": ["Palindromic tree", "回文木", "回文树"],
+  "린든 분해": ["Lyndon factorization", "Lyndon分解", "Lyndon 分解"],
+  "최소 사전순 회전": [
+    "Lexicographically minimal rotation",
+    "辞書順最小回転",
+    "最小表示法"
+  ],
+  "유한 오토마타": ["Finite automata", "有限オートマトン", "有限自动机"],
+  "허프만 코딩": ["Huffman coding", "ハフマン符号", "哈夫曼编码"],
+  "연속 길이 부호화": ["Run-length encoding", "ランレングス圧縮", "游程编码"],
+  "문자 인코딩": ["Character encoding", "文字エンコーディング", "字符编码"],
+  "수식 계산": ["Expression evaluation", "式の評価", "表达式求值"],
+  "와일드카드 매칭": ["Wildcard matching", "ワイルドカード照合", "通配符匹配"],
+  "애너그램": ["Anagrams", "アナグラム", "字母重排"],
+  "문맥 자유 문법": ["Context-free grammar", "文脈自由文法", "上下文无关文法"],
+  "임의 정밀도 정수": [
+    "Arbitrary-precision integers",
+    "多倍長整数",
+    "高精度整数"
+  ],
+  "분수 연산": ["Fraction arithmetic", "分数演算", "分数运算"],
+  "부동 소수점": ["Floating point", "浮動小数点", "浮点数"],
+  "진법 변환": ["Base conversion", "基数変換", "进制转换"],
+  "모듈러 연산": ["Modular arithmetic", "剰余演算", "模运算"],
+  "최대공약수": ["Greatest common divisor", "最大公約数", "最大公约数"],
+  "최소공배수": ["Least common multiple", "最小公倍数", "最小公倍数"],
+  "확장 유클리드 호제법": [
+    "Extended Euclidean algorithm",
+    "拡張ユークリッドの互除法",
+    "扩展欧几里得算法"
+  ],
+  "디오판토스 방정식": [
+    "Diophantine equations",
+    "ディオファントス方程式",
+    "丢番图方程"
+  ],
+  "모듈러 역원": ["Modular inverse", "逆元", "模逆元"],
+  "이산 로그": ["Discrete logarithm", "離散対数", "离散对数"],
+  "이산 제곱근": ["Discrete square root", "離散平方根", "离散平方根"],
+  "지수승강 보조정리": [
+    "Lifting-the-exponent lemma",
+    "指数持ち上げ補題",
+    "指数提升引理"
+  ],
+  "이산 k제곱근": ["Discrete kth root", "離散k乗根", "离散 k 次根"],
+  "중국인의 나머지 정리": [
+    "Chinese remainder theorem",
+    "中国剰余定理",
+    "中国剩余定理"
+  ],
+  "분할 정복을 이용한 거듭제곱": [
+    "Binary exponentiation",
+    "繰り返し二乗法",
+    "快速幂"
+  ],
+  "소인수분해": ["Prime factorization", "素因数分解", "质因数分解"],
+  "폴라드 로": ["Pollard’s rho", "ポラードのロー法", "Pollard Rho"],
+  "밀러–라빈 소수 판별법": [
+    "Miller–Rabin primality test",
+    "ミラー・ラビン素数判定法",
+    "米勒–拉宾素性测试"
+  ],
+  "소수 판정": ["Primality testing", "素数判定", "素性测试"],
+  "에라토스테네스의 체": [
+    "Sieve of Eratosthenes",
+    "エラトステネスの篩",
+    "埃氏筛"
+  ],
+  "선형 체": ["Linear sieve", "線形篩", "线性筛"],
+  "구간 체": ["Segmented sieve", "区間篩", "分段筛"],
+  "약수": ["Divisors", "約数", "约数"],
+  "소수 개수 세기": ["Prime counting", "素数計数", "素数计数"],
+  "오일러 피 함수": ["Euler’s totient function", "オイラーのφ関数", "欧拉函数"],
+  "페르마의 소정리": [
+    "Fermat’s little theorem",
+    "フェルマーの小定理",
+    "费马小定理"
+  ],
+  "오일러 정리": ["Euler’s theorem", "オイラーの定理", "欧拉定理"],
+  "윌슨 정리": ["Wilson’s theorem", "ウィルソンの定理", "威尔逊定理"],
+  "뫼비우스 반전 공식": [
+    "Möbius inversion",
+    "メビウス反転公式",
+    "莫比乌斯反演"
+  ],
+  "곱셈적 함수": ["Multiplicative functions", "乗法的関数", "积性函数"],
+  "바닥 함수의 합": ["Floor sum", "床関数の和", "下取整求和"],
+  "조화수": ["Harmonic numbers", "調和数", "调和数"],
+  "나눗셈 구간 묶기": ["Quotient grouping", "商の区間分割", "整除分块"],
+  "연분수": ["Continued fractions", "連分数", "连分数"],
+  "패리 수열": ["Farey sequence", "ファレイ数列", "法里数列"],
+  "슈테른 브로코트 트리": [
+    "Stern–Brocot tree",
+    "シュテルン・ブロコット木",
+    "Stern–Brocot 树"
+  ],
+  "펠 방정식": ["Pell’s equation", "ペル方程式", "佩尔方程"],
+  "르장드르 공식": ["Legendre’s formula", "ルジャンドルの公式", "勒让德公式"],
+  "뤼카 정리": ["Lucas’s theorem", "リュカの定理", "卢卡斯定理"],
+  "피보나치 수": ["Fibonacci numbers", "フィボナッチ数", "斐波那契数"],
+  "피사노 주기": ["Pisano period", "ピサノ周期", "皮萨诺周期"],
+  "점화식": ["Recurrence relations", "漸化式", "递推关系"],
+  "선형 점화식": ["Linear recurrence", "線形漸化式", "线性递推"],
+  "키타마사법": ["Kitamasa method", "北政法", "Kitamasa 算法"],
+  "벌리캠프 매시 알고리즘": [
+    "Berlekamp–Massey algorithm",
+    "Berlekamp–Massey法",
+    "Berlekamp–Massey 算法"
+  ],
+  "로그": ["Logarithms", "対数", "对数"],
+  "미적분학": ["Calculus", "微積分", "微积分"],
+  "등차수열": ["Arithmetic progression", "等差数列", "等差数列"],
+  "등비수열": ["Geometric progression", "等比数列", "等比数列"],
+  "삼각함수": ["Trigonometry", "三角関数", "三角函数"],
+  "이차방정식": ["Quadratic equations", "二次方程式", "二次方程"],
+  "복소수": ["Complex numbers", "複素数", "复数"],
+  "부등식": ["Inequalities", "不等式", "不等式"],
+  "이항 계수": ["Binomial coefficients", "二項係数", "二项式系数"],
+  "파스칼 삼각형": ["Pascal’s triangle", "パスカルの三角形", "杨辉三角"],
+  "포함 배제의 원리": ["Inclusion–exclusion principle", "包除原理", "容斥原理"],
+  "린드스트롬–게셀–비엔노 보조정리": [
+    "Lindström–Gessel–Viennot lemma",
+    "LGV補題",
+    "LGV 引理"
+  ],
+  "카탈란 수": ["Catalan numbers", "カタラン数", "卡特兰数"],
+  "스털링 수": ["Stirling numbers", "スターリング数", "斯特林数"],
+  "벨 수": ["Bell numbers", "ベル数", "贝尔数"],
+  "완전 순열": ["Derangements", "完全順列", "错排"],
+  "정수 분할": ["Integer partitions", "整数分割", "整数划分"],
+  "분할 동적 계획법": ["Partition DP", "分割DP", "划分动态规划"],
+  "중복 조합": ["Combinations with repetition", "重複組合せ", "可重复组合"],
+  "번사이드 보조정리": [
+    "Burnside’s lemma",
+    "バーンサイドの補題",
+    "伯恩赛德引理"
+  ],
+  "폴리아 계수 정리": [
+    "Pólya enumeration theorem",
+    "ポリアの数え上げ定理",
+    "波利亚计数定理"
+  ],
+  "전단사 대응": ["Bijection", "全単射", "双射"],
+  "생성 함수": ["Generating functions", "母関数", "生成函数"],
+  "카드 조합": ["Card combinations", "カードの組合せ", "纸牌组合"],
+  "조건부 확률": ["Conditional probability", "条件付き確率", "条件概率"],
+  "베이즈 정리": ["Bayes’ theorem", "ベイズの定理", "贝叶斯定理"],
+  "생일 문제": ["Birthday problem", "誕生日の問題", "生日问题"],
+  "기댓값의 선형성": [
+    "Linearity of expectation",
+    "期待値の線形性",
+    "期望的线性性"
+  ],
+  "마르코프 연쇄": ["Markov chains", "マルコフ連鎖", "马尔可夫链"],
+  "통계학": ["Statistics", "統計学", "统计学"],
+  "행렬 연산": ["Matrix operations", "行列演算", "矩阵运算"],
+  "행렬의 계수": ["Matrix rank", "行列の階数", "矩阵的秩"],
+  "행렬 거듭제곱": ["Matrix exponentiation", "行列累乗", "矩阵快速幂"],
+  "가우스 소거법": ["Gaussian elimination", "ガウスの消去法", "高斯消元"],
+  "행렬식": ["Determinant", "行列式", "行列式"],
+  "XOR 기저": ["XOR basis", "XOR基底", "异或线性基"],
+  "선형 계획법": ["Linear programming", "線形計画法", "线性规划"],
+  "심플렉스 알고리즘": ["Simplex algorithm", "シンプレックス法", "单纯形法"],
+  "다항식": ["Polynomials", "多項式", "多项式"],
+  "다항식 보간법": ["Polynomial interpolation", "多項式補間", "多项式插值"],
+  "다중 대입값 계산": ["Multipoint evaluation", "多点評価", "多点求值"],
+  "형식적 거듭제곱 급수": ["Formal power series", "形式的冪級数", "形式幂级数"],
+  "합성곱": ["Convolution", "畳み込み", "卷积"],
+  "수론적 변환": ["Number theoretic transform", "数論変換", "数论变换"],
+  "고속 월시 아다마르 변환": [
+    "Fast Walsh–Hadamard transform",
+    "高速ウォルシュ・アダマール変換",
+    "快速沃尔什–哈达玛变换"
+  ],
+  "고속 웨이블릿 변환": [
+    "Fast wavelet transform",
+    "高速ウェーブレット変換",
+    "快速小波变换"
+  ],
+  "부분집합 합성곱": ["Subset convolution", "部分集合畳み込み", "子集卷积"],
+  "뉴턴 방법": ["Newton’s method", "ニュートン法", "牛顿法"],
+  "이분법": ["Bisection method", "二分法", "二分法"],
+  "수치 최적화": ["Numerical optimization", "数値最適化", "数值优化"],
+  "수치 적분": ["Numerical integration", "数値積分", "数值积分"],
+  "경사 하강법": ["Gradient descent", "勾配降下法", "梯度下降"],
+  "최소 제곱법": ["Least squares", "最小二乗法", "最小二乘法"],
+  "벡터 연산": ["Vector operations", "ベクトル演算", "向量运算"],
+  "내적": ["Dot product", "内積", "点积"],
+  "방향 판정": ["Orientation test", "向きの判定", "方向判定"],
+  "거리 계산": ["Distance calculation", "距離計算", "距离计算"],
+  "피타고라스 정리": ["Pythagorean theorem", "三平方の定理", "勾股定理"],
+  "맨해튼 거리": ["Manhattan distance", "マンハッタン距離", "曼哈顿距离"],
+  "직선 교점": ["Line intersection", "直線の交点", "直线交点"],
+  "선분 교차 판정": ["Segment intersection", "線分の交差判定", "线段相交判定"],
+  "직사각형 교집합": ["Rectangle intersection", "長方形の共通領域", "矩形交集"],
+  "원과 직선": ["Circles and lines", "円と直線", "圆与直线"],
+  "다각형 넓이": ["Polygon area", "多角形の面積", "多边形面积"],
+  "그린 정리": ["Green’s theorem", "グリーンの定理", "格林公式"],
+  "다각형 내부 판정": [
+    "Point in polygon",
+    "多角形の内外判定",
+    "点在多边形内判定"
+  ],
+  "볼록 다각형 내부의 점 판정": [
+    "Point in convex polygon",
+    "凸多角形の内外判定",
+    "点在凸多边形内判定"
+  ],
+  "오목 다각형 내부의 점 판정": [
+    "Point in concave polygon",
+    "凹多角形の内外判定",
+    "点在凹多边形内判定"
+  ],
+  "볼록 껍질": ["Convex hull", "凸包", "凸包"],
+  "그레이엄 스캔": ["Graham scan", "グラハム走査", "格雷厄姆扫描"],
+  "모노톤 체인": ["Monotone chain", "単調鎖法", "单调链"],
+  "회전하는 캘리퍼스": ["Rotating calipers", "回転キャリパー法", "旋转卡壳"],
+  "가장 가까운 두 점": ["Closest pair of points", "最近点対", "最近点对"],
+  "가장 먼 두 점": ["Farthest pair of points", "最遠点対", "最远点对"],
+  "각도 정렬": ["Polar angle sort", "偏角ソート", "极角排序"],
+  "불도저 트릭": ["Bulldozer trick", "ブルドーザートリック", "推土机技巧"],
+  "반평면 교집합": ["Half-plane intersection", "半平面交差", "半平面交"],
+  "민코프스키 합": ["Minkowski sum", "ミンコフスキー和", "闵可夫斯基和"],
+  "최소 외접원": ["Minimum enclosing circle", "最小包含円", "最小覆盖圆"],
+  "보로노이 다이어그램": ["Voronoi diagram", "ボロノイ図", "沃罗诺伊图"],
+  "델로네 삼각분할": [
+    "Delaunay triangulation",
+    "ドロネー三角形分割",
+    "德洛内三角剖分"
+  ],
+  "다각형 삼각분할": [
+    "Polygon triangulation",
+    "多角形の三角形分割",
+    "多边形三角剖分"
+  ],
+  "픽의 정리": ["Pick’s theorem", "ピックの定理", "皮克定理"],
+  "격자점": ["Lattice points", "格子点", "格点"],
+  "3차원 기하학": ["3D geometry", "三次元幾何", "三维几何"],
+  "4차원 이상의 기하학": [
+    "Higher-dimensional geometry",
+    "四次元以上の幾何",
+    "四维及更高维几何"
+  ],
+  "구면 기하학": ["Spherical geometry", "球面幾何", "球面几何"],
+  "기하 변환": ["Geometric transformations", "幾何変換", "几何变换"],
+  "쌍대성": ["Duality", "双対性", "对偶性"],
+  "다각형 클리핑": ["Polygon clipping", "多角形の切り抜き", "多边形裁剪"],
+  "도형에서의 불 연산": [
+    "Boolean operations on shapes",
+    "図形のブール演算",
+    "图形布尔运算"
+  ],
+  "직사각형 합집합의 넓이": [
+    "Area of a union of rectangles",
+    "長方形の和集合の面積",
+    "矩形面积并"
+  ],
+  "님 게임": ["Nim", "ニム", "尼姆游戏"],
+  "하켄부시 게임": ["Hackenbush", "ハッケンブッシュ", "删边游戏"],
+  "스프라그 그런디 정리": [
+    "Sprague–Grundy theorem",
+    "スプレイグ・グランディの定理",
+    "斯普拉格–格伦迪定理"
+  ],
+  "미니맥스": ["Minimax", "ミニマックス法", "极小化极大"],
+  "알파 베타 가지치기": ["Alpha–beta pruning", "αβ枝刈り", "α–β 剪枝"],
+  "전략 훔치기": ["Strategy stealing", "戦略盗用", "策略窃取"],
+  "조합 게임 이론": [
+    "Combinatorial game theory",
+    "組合せゲーム理論",
+    "组合博弈论"
+  ],
+  "역행 분석": ["Retrograde analysis", "後退解析", "逆向分析"],
+  "논리학": ["Logic", "論理学", "逻辑学"],
+  "물리학": ["Physics", "物理学", "物理学"],
+  "차분 공격": ["Differential cryptanalysis", "差分解読", "差分分析"],
+  "불 대수": ["Boolean algebra", "ブール代数", "布尔代数"],
+  "프랙털": ["Fractals", "フラクタル", "分形"],
+  "날짜와 시간": ["Dates and times", "日付と時刻", "日期与时间"],
+  "단위 변환": ["Unit conversion", "単位変換", "单位转换"],
+  "아스키 코드": ["ASCII", "ASCIIコード", "ASCII 码"],
+  "유니코드": ["Unicode", "Unicode", "统一码"],
+  "입출력": ["Input and output", "入出力", "输入输出"],
+  "스택 머신": ["Stack machine", "スタックマシン", "栈式机"],
+  "인터프리터": ["Interpreter", "インタープリター", "解释器"],
+  "컴파일러": ["Compiler", "コンパイラー", "编译器"],
+  "상태 전이 시뮬레이션": [
+    "State transition simulation",
+    "状態遷移シミュレーション",
+    "状态转移模拟"
+  ],
+  "기계 학습": ["Machine learning", "機械学習", "机器学习"],
+  "데이터 압축": ["Data compression", "データ圧縮", "数据压缩"],
+  "표기법 변환": ["Notation conversion", "記法変換", "记法转换"],
+  "인터랙티브": ["Interactive", "インタラクティブ", "交互"],
+  "출력 전용": ["Output only", "出力のみ", "仅提交输出"],
+  "파싱": ["Parsing", "構文解析", "解析"],
+  "완전 탐색": ["Brute force", "全探索", "暴力枚举"],
+  "그리디": ["Greedy algorithms", "貪欲法", "贪心"],
+  "다이나믹 프로그래밍": ["Dynamic programming", "動的計画法", "动态规划"],
+  "투 포인터": ["Two pointers", "尺取り法", "双指针"],
+  "스위핑": ["Sweep line", "走査線法", "扫描线"],
+  "확률과 기댓값": [
+    "Probability and expectation",
+    "確率と期待値",
+    "概率与期望"
+  ],
+  "선형대수": ["Linear algebra", "線形代数", "线性代数"],
+  "수치해석": ["Numerical analysis", "数値解析", "数值分析"],
+  "게임 이론": ["Game theory", "ゲーム理論", "博弈论"],
+  "구성적 알고리즘": ["Constructive algorithms", "構築問題", "构造算法"],
+  "해시": ["Hashing", "ハッシュ", "哈希"],
+  "큐와 덱": ["Queues and deques", "キューと両端キュー", "队列与双端队列"],
+  "분리 집합": ["Disjoint sets", "素集合データ構造", "并查集"],
+  "펜윅 트리": ["Fenwick tree", "フェニック木", "树状数组"],
+  "트라이": ["Trie", "トライ木", "字典树"],
+  "그래프": ["Graphs", "グラフ", "图论"],
+  "다익스트라": ["Dijkstra’s algorithm", "ダイクストラ法", "迪杰斯特拉算法"],
+  "최소 스패닝 트리": ["Minimum spanning tree", "最小全域木", "最小生成树"],
+  "위상 정렬": ["Topological sort", "トポロジカルソート", "拓扑排序"],
+  "강한 연결 요소": [
+    "Strongly connected components",
+    "強連結成分",
+    "强连通分量"
+  ],
+  "이분 매칭": ["Bipartite matching", "二部マッチング", "二分图匹配"],
+  "네트워크 플로우": ["Network flow", "ネットワークフロー", "网络流"],
+  "문자열 매칭": ["String matching", "文字列照合", "字符串匹配"],
+  "고속 푸리에 변환": [
+    "Fast Fourier transform",
+    "高速フーリエ変換",
+    "快速傅里叶变换"
+  ],
+  "경우 나누기": ["Case analysis", "場合分け", "分类讨论"],
+  "불변량": ["Invariants", "不変量", "不变量"],
+  "홀짝성": ["Parity", "偶奇性", "奇偶性"],
+  "비둘기집 원리": ["Pigeonhole principle", "鳩ノ巣原理", "鸽巢原理"],
+  "수학적 귀납법": ["Mathematical induction", "数学的帰納法", "数学归纳法"],
+  "귀류법": ["Proof by contradiction", "背理法", "反证法"],
+  "교환 논증": ["Exchange argument", "交換法", "交换论证"],
+  "매트로이드": ["Matroid", "マトロイド", "拟阵"],
+  "역방향 사고": ["Working backwards", "逆から考える", "逆向思维"],
+  "전처리": ["Preprocessing", "前処理", "预处理"],
+  "룩업 테이블": ["Lookup table", "参照テーブル", "查找表"],
+  "누적 XOR": ["Prefix XOR", "累積 XOR", "前缀异或"],
+  "좌표 압축": ["Coordinate compression", "座標圧縮", "坐标压缩"],
+  "차분 배열": ["Difference array", "差分配列", "差分数组"],
+  "2차원 누적 합": ["2D prefix sums", "二次元累積和", "二维前缀和"],
+  "슬라이딩 윈도우": ["Sliding window", "スライディングウィンドウ", "滑动窗口"],
+  "중간에서 만나기": ["Meet in the middle", "半分全列挙", "折半搜索"],
+  "삼분 탐색": ["Ternary search", "三分探索", "三分查找"],
+  "매개 변수 탐색": ["Parametric search", "パラメトリックサーチ", "参数搜索"],
+  "병렬 이분 탐색": ["Parallel binary search", "並列二分探索", "整体二分"],
+  "지수 탐색": ["Exponential search", "指数探索", "指数搜索"],
+  "이진 점프": ["Binary lifting", "ダブリング", "倍增"],
+  "제곱근 분할법": ["Square root decomposition", "平方分割", "分块"],
+  "모스 알고리즘": ["Mo’s algorithm", "Moのアルゴリズム", "莫队算法"],
+  "변경 쿼리가 있는 모스 알고리즘": [
+    "Mo’s algorithm with updates",
+    "更新付きMo法",
+    "带修莫队"
+  ],
+  "오프라인 쿼리": ["Offline queries", "オフラインクエリ", "离线查询"],
+  "온라인 쿼리": ["Online queries", "オンラインクエリ", "在线查询"],
+  "시간 축 분할 정복": [
+    "Divide and conquer over time",
+    "時間軸分割統治",
+    "时间分治"
+  ],
+  "CDQ 분할 정복": ["CDQ divide and conquer", "CDQ分割統治", "CDQ 分治"],
+  "무작위 알고리즘": ["Randomized algorithms", "乱択アルゴリズム", "随机算法"],
+  "몬테카를로 방법": ["Monte Carlo method", "モンテカルロ法", "蒙特卡洛方法"],
+  "라스베이거스 알고리즘": [
+    "Las Vegas algorithm",
+    "ラスベガス法",
+    "拉斯维加斯算法"
+  ],
+  "저수지 샘플링": ["Reservoir sampling", "リザーバサンプリング", "蓄水池抽样"],
+  "담금질 기법": ["Simulated annealing", "焼きなまし法", "模拟退火"],
+  "언덕 오르기": ["Hill climbing", "山登り法", "爬山算法"],
+  "휴리스틱": ["Heuristics", "ヒューリスティック", "启发式算法"],
+  "근사 알고리즘": ["Approximation algorithms", "近似アルゴリズム", "近似算法"],
+  "유전 알고리즘": ["Genetic algorithms", "遺伝的アルゴリズム", "遗传算法"],
+  "분기 한정법": ["Branch and bound", "分枝限定法", "分支限界法"],
+  "댄싱 링크": ["Dancing links", "ダンシングリンク", "舞蹈链"],
+  "비트 연산": ["Bitwise operations", "ビット演算", "位运算"],
+  "비트셋": ["Bitset", "ビット集合", "位集"],
+  "부분 마스크 열거": ["Submask enumeration", "部分マスク列挙", "枚举子掩码"],
+  "그레이 코드": ["Gray code", "グレイコード", "格雷码"],
+  "사이클 탐지": ["Cycle detection", "閉路検出", "环检测"],
+  "분할 상환 분석": ["Amortized analysis", "償却解析", "均摊分析"],
+  "작은 집합을 큰 집합에 합치기": [
+    "Small-to-large merging",
+    "マージテク",
+    "启发式合并"
+  ],
+  "빈도수 세기": ["Frequency counting", "頻度集計", "频次统计"],
+  "보이어–무어 다수결 투표": [
+    "Boyer–Moore majority vote",
+    "Boyer–Moore多数決法",
+    "摩尔投票法"
+  ],
+  "구간 스케줄링": ["Interval scheduling", "区間スケジューリング", "区间调度"],
+  "스케줄링": ["Scheduling", "スケジューリング", "调度"],
+  "안정 결혼 문제": ["Stable marriage", "安定結婚問題", "稳定婚姻问题"],
+  "버블 정렬": ["Bubble sort", "バブルソート", "冒泡排序"],
+  "삽입 정렬": ["Insertion sort", "挿入ソート", "插入排序"],
+  "선택 정렬": ["Selection sort", "選択ソート", "选择排序"],
+  "퀵 정렬": ["Quicksort", "クイックソート", "快速排序"],
+  "병합 정렬": ["Merge sort", "マージソート", "归并排序"],
+  "힙 정렬": ["Heapsort", "ヒープソート", "堆排序"],
+  "계수 정렬": ["Counting sort", "計数ソート", "计数排序"],
+  "기수 정렬": ["Radix sort", "基数ソート", "基数排序"],
+  "버킷 정렬": ["Bucket sort", "バケットソート", "桶排序"],
+  "퀵 셀렉트": ["Quickselect", "クイックセレクト", "快速选择"],
+  "중앙값의 중앙값": ["Median of medians", "中央値の中央値", "中位数的中位数"],
+  "역순 쌍 세기": ["Inversion counting", "転倒数", "逆序对计数"],
+  "순열": ["Permutations", "順列", "排列"],
+  "다음 순열": ["Next permutation", "次の順列", "下一个排列"],
+  "순열 사이클 분해": [
+    "Permutation cycles",
+    "順列の巡回置換分解",
+    "排列的循环分解"
+  ],
+  "순열의 순위": ["Permutation rank", "順列の順位", "排列排名"],
+  "무작위 섞기": ["Random shuffle", "ランダムシャッフル", "随机洗牌"],
+  "배열": ["Arrays", "配列", "数组"],
+  "연결 리스트": ["Linked lists", "連結リスト", "链表"],
+  "집합": ["Sets", "集合", "集合"],
+  "맵": ["Maps", "連想配列", "映射"],
+  "정렬 집합": ["Ordered sets", "順序付き集合", "有序集合"],
+  "정렬 맵": ["Ordered maps", "順序付き連想配列", "有序映射"],
+  "다중 집합": ["Multisets", "多重集合", "多重集合"],
+  "단조 스택": ["Monotonic stack", "単調スタック", "单调栈"],
+  "단조 큐": ["Monotonic queue", "単調キュー", "单调队列"],
+  "덱을 이용한 구간 최댓값 트릭": [
+    "Range maxima with a deque",
+    "両端キューによる区間最大値",
+    "双端队列求区间最大值"
+  ],
+  "원형 큐": ["Circular queue", "循環キュー", "循环队列"],
+  "이중 우선순위 큐": [
+    "Double-ended priority queue",
+    "両端優先度付きキュー",
+    "双端优先队列"
+  ],
+  "슬라이딩 윈도우 중앙값": [
+    "Sliding window median",
+    "移動中央値",
+    "滑动窗口中位数"
+  ],
+  "분리 희소 테이블": [
+    "Disjoint sparse table",
+    "Disjoint Sparse Table",
+    "不相交稀疏表"
+  ],
+  "희소 테이블": ["Sparse table", "スパーステーブル", "稀疏表"],
+  "구간 최솟값 쿼리": [
+    "Range minimum query",
+    "区間最小値クエリ",
+    "区间最小值查询"
+  ],
+  "느리게 갱신되는 세그먼트 트리": [
+    "Lazy segment tree",
+    "遅延セグメント木",
+    "懒标记线段树"
+  ],
+  "세그먼트 트리 비츠": [
+    "Segment tree beats",
+    "Segment Tree Beats",
+    "势能线段树"
+  ],
+  "동적 세그먼트 트리": [
+    "Dynamic segment tree",
+    "動的セグメント木",
+    "动态线段树"
+  ],
+  "퍼시스턴트 세그먼트 트리": [
+    "Persistent segment tree",
+    "永続セグメント木",
+    "可持久化线段树"
+  ],
+  "2차원 세그먼트 트리": [
+    "2D segment tree",
+    "二次元セグメント木",
+    "二维线段树"
+  ],
+  "다차원 세그먼트 트리": [
+    "Multidimensional segment tree",
+    "多次元セグメント木",
+    "多维线段树"
+  ],
+  "키네틱 세그먼트 트리": [
+    "Kinetic segment tree",
+    "キネティックセグメント木",
+    "动态几何线段树"
+  ],
+  "2차원 펜윅 트리": ["2D Fenwick tree", "二次元フェニック木", "二维树状数组"],
+  "머지 소트 트리": ["Merge sort tree", "マージソート木", "归并树"],
+  "웨이블릿 트리": ["Wavelet tree", "ウェーブレット木", "小波树"],
+  "리 차오 트리": ["Li Chao tree", "Li Chao木", "李超线段树"],
+  "이진 탐색 트리": ["Binary search tree", "二分探索木", "二叉搜索树"],
+  "균형 이진 탐색 트리": [
+    "Balanced binary search tree",
+    "平衡二分探索木",
+    "平衡二叉搜索树"
+  ],
+  "AVL 트리": ["AVL tree", "AVL木", "AVL 树"],
+  "레드 블랙 트리": ["Red-black tree", "赤黒木", "红黑树"],
+  "스플레이 트리": ["Splay tree", "スプレー木", "伸展树"],
+  "트립": ["Treap", "Treap", "树堆"],
+  "데카르트 트리": ["Cartesian tree", "直積木", "笛卡尔树"],
+  "암시적 트립": ["Implicit treap", "暗黙Treap", "隐式树堆"],
+  "순서 통계 트리": ["Order statistic tree", "順序統計木", "顺序统计树"],
+  "k-d 트리": ["k-d tree", "k-d木", "k-d 树"],
+  "쿼드 트리": ["Quadtree", "四分木", "四叉树"],
+  "옥트리": ["Octree", "八分木", "八叉树"],
+  "로프 자료 구조": ["Rope", "ロープ", "绳索结构"],
+  "영속 자료 구조": [
+    "Persistent data structures",
+    "永続データ構造",
+    "可持久化数据结构"
+  ],
+  "롤백 분리 집합": [
+    "Rollback disjoint sets",
+    "巻き戻し可能なUnion-Find",
+    "可撤销并查集"
+  ],
+  "가중치 분리 집합": [
+    "Weighted disjoint sets",
+    "重み付きUnion-Find",
+    "带权并查集"
+  ],
+  "이진 트라이": ["Binary trie", "二分トライ木", "二进制字典树"],
+  "좌편향 트리": ["Leftist tree", "左偏木", "左偏树"],
+  "페어링 힙": ["Pairing heap", "ペアリングヒープ", "配对堆"],
+  "피보나치 힙": ["Fibonacci heap", "フィボナッチヒープ", "斐波那契堆"],
+  "스킵 리스트": ["Skip list", "スキップリスト", "跳表"],
+  "B 트리": ["B-tree", "B木", "B 树"],
+  "블룸 필터": ["Bloom filter", "ブルームフィルター", "布隆过滤器"]
+}

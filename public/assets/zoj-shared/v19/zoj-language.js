@@ -1,5 +1,5 @@
 import { connectSelect } from '../v18/zoj-select.js?v=fe16f9c82de6';
-import { translate } from './messages.js?v=6b054a73b89c';
+import { translate as translateCommon } from './messages.js?v=6b054a73b89c';
 
 const languages = {
   ko: ['한국어', '언어 변경'],
@@ -93,7 +93,7 @@ customElements.define('zoj-language', LanguagePicker);
 // Keep the source for every changed node so switching languages preserves DOM
 // identity, input state, and subsequent updates from the rendering framework.
 const excluded = [
-  'script','style','template','noscript','textarea','[contenteditable]:not([contenteditable=false])',
+  'script','style','template','noscript','[contenteditable]:not([contenteditable=false])',
   'pre','code','kbd','samp','math','.katex','.monaco-editor','.cm-editor','.view-lines',
   '[translate=no]','[data-no-i18n]','zoj-language','option:not([value])','[dir=auto]',
   '.zoj-statement','.prose','.markdown-body','.notice-body','.notice-content','.practice-user-text',
@@ -109,6 +109,17 @@ const excluded = [
   '[data-user-content]', '.cm-content', '.CodeMirror', '.ql-editor',
 ].join(',');
 const attributes = ['placeholder', 'aria-label', 'title', 'alt', 'aria-description', 'data-label'];
+// Service modules register their own UI copy without shipping it to other apps.
+let translateService;
+window.zojRegisterTranslations = translator => {
+  if (typeof translator !== 'function') return;
+  translateService = translator;
+  if (locale !== 'ko') render();
+};
+function translate(label, language, count) {
+  if (language === 'ko') return label;
+  return translateService?.(label, language, count) ?? translateCommon(label, language);
+}
 const sources = new WeakMap();
 function update(node, attr = '') {
   const text = attr ? node.getAttribute(attr) : node.data;
@@ -125,7 +136,7 @@ function update(node, attr = '') {
   const count = previous?.nodeType === 3 && previous.data.trim();
   const value = label === '문제' && count && /^[0-9,]+$/.test(count)
     ? translate(count + label, locale).slice(count.length)
-    : translate(label, locale);
+    : translate(label, locale, count || undefined);
   const output = label === value ? raw : raw.replace(raw.trim(), () => value);
   if (output === text && text === prev?.output) return;
   if (output !== raw) {
@@ -143,12 +154,13 @@ const observer = new window.MutationObserver(records => {
   for (const record of records) {
     const target = record.target.nodeType === 3 ? record.target.parentElement : record.target;
     if (!target || target.closest?.(excluded)) continue;
+    if (record.type !== 'attributes' && target.localName === 'textarea') continue;
     if (record.attributeName === 'data-no-i18n') visit(target);
     else if (record.type === 'attributes') update(target, record.attributeName);
     else if (record.type === 'characterData') {
       update(record.target);
       const unit = record.target.nextSibling;
-      if (sources.get(unit)?.['']?.raw === '문제') update(unit);
+      if (sources.get(unit)?.['']) update(unit);
     }
     else for (const node of record.addedNodes) if (node.isConnected) visit(node);
   }
@@ -160,6 +172,8 @@ function visit(node) {
   }
   if (node.nodeType !== 1 || node.matches(excluded)) return;
   for (const attr of attributes) if (node.hasAttribute(attr)) update(node, attr);
+  // Translate the field hint, never the text a user typed or its default value.
+  if (node.localName === 'textarea') return;
   if (node.shadowRoot) observe(node.shadowRoot);
   for (let child = node.firstChild; child; child = child.nextSibling) visit(child);
 }

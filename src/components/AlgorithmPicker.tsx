@@ -1,4 +1,4 @@
-import { useId, useMemo, useRef, useState } from 'react';
+import { useId, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import {
   indexAlgorithms,
   matchingAlgorithms,
@@ -10,6 +10,14 @@ import Select from './Select';
 import './AlgorithmPicker.css';
 
 const limit = 30;
+
+function subscribeLanguage(refresh: () => void) {
+  window.addEventListener('zoj:languagechange', refresh);
+  return () => window.removeEventListener('zoj:languagechange', refresh);
+}
+function language() {
+  return document.documentElement.lang || 'ko';
+}
 
 export default function AlgorithmPicker({
   tags,
@@ -29,14 +37,33 @@ export default function AlgorithmPicker({
   const list = useRef<HTMLDivElement>(null);
   const panelId = useId();
   const lookup = useMemo(() => indexAlgorithms(items ?? []), [items]);
+  // Localized labels are search aliases only. Selection, deduplication and
+  // the working copy always use the canonical catalogue, including legacy tags.
+  const locale = useSyncExternalStore(subscribeLanguage, language, () => 'ko');
+  const searchable = useMemo(() => {
+    if (locale === 'ko' || !items) return items ?? [];
+    return items.map((item) => {
+      const display = window.zojTranslate?.(item.label);
+      return display && display !== item.label
+        ? { ...item, aliases: [...item.aliases, display] }
+        : item;
+    });
+  }, [items, locale]);
   const selected = selectedTags(tags, lookup);
   const groups = Array.from(new Set(items?.map((a) => a.group)));
   const term = normalizedTag(query);
-  const alreadySelected = selected.includes(lookup.get(term)?.label ?? '');
+  const alreadySelected =
+    selected.includes(lookup.get(term)?.label ?? '') ||
+    Boolean(
+      term &&
+      selected.some(
+        (name) => normalizedTag(window.zojTranslate?.(name) ?? name) === term,
+      ),
+    );
   const choices =
     !open || alreadySelected
       ? []
-      : matchingAlgorithms(items ?? [], query, group).filter(
+      : matchingAlgorithms(searchable, query, group).filter(
           (a) => !selected.includes(a.label),
         );
   const unknown = selected.filter(
@@ -92,7 +119,11 @@ export default function AlgorithmPicker({
                 setActive(0);
               }}
             >
-              {name}
+              {unknown.includes(name) ? (
+                <span translate="no">{name}</span>
+              ) : (
+                name
+              )}
               {!disabled && <span aria-hidden="true">×</span>}
             </button>
           ))}
@@ -201,9 +232,14 @@ export default function AlgorithmPicker({
                 >
                   {choices.map(({ id, label, aliases }, index) => {
                     const hint =
-                      term && !normalizedTag(label).includes(term)
-                        ? [id, ...aliases].find((x) =>
-                            normalizedTag(x).includes(term),
+                      term &&
+                      !normalizedTag(
+                        window.zojTranslate?.(label) ?? label,
+                      ).includes(term)
+                        ? [id, ...aliases].find(
+                            (x) =>
+                              normalizedTag(x).includes(term) &&
+                              (locale === 'ko' || !/[가-힣]/.test(x)),
                           )
                         : undefined;
                     return (

@@ -63,6 +63,7 @@ function BreadcrumbPath({ folderId, title }: Omit<Props, 'problemId'>) {
             <span aria-hidden="true">›</span>
             <Link
               to={`/problems?folder=${encodeURIComponent(folder.id)}`}
+              translate="no"
               title={folder.name}
             >
               {folder.name}
@@ -71,7 +72,7 @@ function BreadcrumbPath({ folderId, title }: Omit<Props, 'problemId'>) {
         ))}
         <li>
           <span aria-hidden="true">›</span>
-          <span aria-current="page" title={title}>
+          <span translate="no" aria-current="page" title={title}>
             {title}
           </span>
         </li>
