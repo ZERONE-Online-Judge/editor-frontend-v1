@@ -169,6 +169,10 @@ header.zoj-header:has(zoj-site-nav) .zoj-header__actions {
     width: 92px;
     padding-inline: 5px;
   }
+  header.zoj-header zoj-header-account > a.zoj-header__account {
+    justify-content: flex-start;
+    padding-inline: 10px 0;
+  }
 }
 header.zoj-header:has(zoj-site-nav) .zoj-header__actions:has(
   zoj-header-account:is([state="checking"], [hidden]),
@@ -197,6 +201,17 @@ header.zoj-header zoj-admin-shortcut .zoj-header__action {
 header.zoj-header .zoj-header__actions:has(zoj-header-account[state="signed-in"]) zoj-inbox {
   min-width: var(--zs-tool-size);
   justify-content: center;
+}
+header.zoj-header zoj-header-account > a.zoj-header__account {
+  gap: 6px;
+  color: var(--zs-dim);
+  font: 600 14px/1.5 Pretendard, 'Pretendard Variable', system-ui, sans-serif;
+  letter-spacing: -0.33px;
+}
+header.zoj-header .zoj-header__account > svg {
+  width: 20px;
+  height: 20px;
+  stroke-width: 1.8;
 }
 zoj-site-nav .zs-support {
   font-size: 14px;
