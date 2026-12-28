@@ -428,7 +428,7 @@ header.zoj-header .zs-photo:not([hidden]) {
     gap: 5px;
   }
 }
-@media (max-width: 865px) {
+@media (max-width: 940px) {
   :root {
     --zs-inset: clamp(20px, 3.6vw, 32px);
   }
@@ -456,6 +456,7 @@ header.zoj-header .zs-photo:not([hidden]) {
 @media (max-width: 420px) {
   header:has(zoj-site-nav:defined) :is(.zoj-header__inner, .site-header-inner) {
     --zs-tool-gap: 2px;
+    --zs-tool-size: 34px;
   }
   header:has(zoj-site-nav:defined) .site-return-link {
     padding-inline: 7px;
@@ -470,6 +471,9 @@ header.zoj-header .zs-photo:not([hidden]) {
   }
 }
 @media (max-width: 360px) {
+  header:has(zoj-site-nav:defined) :is(.zoj-header__name, .site-brand-name) {
+    display: none;
+  }
   header.zoj-header:has(zoj-admin-shortcut:not([hidden])) {
     --zs-inset: 8px;
   }

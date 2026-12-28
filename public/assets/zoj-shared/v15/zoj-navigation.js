@@ -12,6 +12,10 @@ const products = [
   ['contest', '대회', '/contests'],
   ['editor', '에디터', '/problems'],
 ];
+const catalogViews = [
+  ['단계별로 풀기', '/problems/steps'],
+  ['알고리즘별로 풀기', '/problems/algorithms'],
+];
 // Desktop tabs and the mobile groups are built from the same destinations.
 // The mobile service icons already lead to each product's landing page.
 const sections = {
@@ -19,12 +23,12 @@ const sections = {
   problems: [
     ['문제집 홈', '/'],
     ['문제 목록', '/problems', '문제 풀이'],
-    ['단계별로 풀기', '/problems/steps', '문제 풀이'],
-    ['알고리즘별로 풀기', '/problems/algorithms', '문제 풀이'],
     ['문제셋', '/problems/workbooks', '문제 풀이'],
     ['제출 현황', '/problems/status', '활동'],
+    ['랭킹', '/problems/rankings', '활동'],
     ['그룹', '/problems/groups', '활동'],
     ['커뮤니티', '/problems/community', '활동'],
+    ['코드 입력기', '/problems/editor', '활동'],
     ['문제 제안', '/problems/publish', '활동'],
     ['티어 안내', '/problems/tiers', '이용 안내'],
     ['지원 언어', '/judge-status', '이용 안내'],
@@ -86,14 +90,35 @@ function link([title, href], active = false) {
   return a;
 }
 class SiteNavigation extends HTMLElement {
-  static observedAttributes = ['data-group-count', 'data-invitation-count'];
+  static observedAttributes = [
+    'data-workbook-count',
+    'data-group-count',
+    'data-invitation-count',
+    'data-community-new',
+  ];
   attributeChangedCallback() {
-    this.updateGroupCounts();
+    this.updateBadges();
   }
-  updateGroupCounts() {
+  updateBadges() {
     if (this.getAttribute('product') !== 'problems') return;
+    const community = url('problems', '/problems/community');
+    for (const link of this.querySelectorAll('a[href="' + community + '"]')) {
+      const existing = link.querySelector('.community-new');
+      if (this.getAttribute('data-community-new') !== 'true')
+        existing?.remove();
+      else if (!existing) {
+        const badge = document.createElement('span');
+        badge.className = 'community-new';
+        badge.setAttribute('aria-label', '새 글 있음');
+        badge.textContent = 'NEW';
+        link.append(badge);
+      }
+    }
     const href = url('problems', '/problems/groups');
-    for (const link of this.querySelectorAll('a[href="' + href + '"]')) {
+    const workbooks = url('problems', '/problems/workbooks');
+    for (const link of this.querySelectorAll(
+      'a[href="' + href + '"], a[href="' + workbooks + '"]',
+    )) {
       for (const badge of link.querySelectorAll('.group-nav-count'))
         badge.remove();
       const add = (value, label, invite = false) => {
@@ -105,6 +130,11 @@ class SiteNavigation extends HTMLElement {
         badge.textContent = invite ? '초대 ' + value : value;
         link.append(badge);
       };
+      if (link.getAttribute('href') === workbooks) {
+        const count = this.getAttribute('data-workbook-count');
+        add(count, '공개 및 내 문제셋 ' + count + '개');
+        continue;
+      }
       const count = this.getAttribute('data-group-count');
       const invitations = this.getAttribute('data-invitation-count');
       add(count, '내 그룹 ' + count + '개');
@@ -127,6 +157,7 @@ class SiteNavigation extends HTMLElement {
     <div class="zs-tools"><nav class="zs-support" aria-label="지원"></nav>
       <button type="button" aria-label="검색" aria-haspopup="dialog">${icon('M19 10.5a8 8 0 1 1-16 0 8 8 0 1 1 16 0 M16.4 16.4 L21 21')}</button>
       <zoj-theme-toggle></zoj-theme-toggle>
+      <zoj-language></zoj-language>
       <button type="button" class="zs-toggle" aria-label="메뉴" aria-haspopup="dialog" aria-expanded="false">${icon('M3 6h18M3 12h18M3 18h18')}</button>
     </div>
     <nav class="zs-tabs" aria-label="서비스 메뉴"></nav>
@@ -154,6 +185,9 @@ class SiteNavigation extends HTMLElement {
         const active =
           current === path ||
           (product === 'problems' &&
+            path === '/problems' &&
+            catalogViews.some(([, destination]) => current === destination)) ||
+          (product === 'problems' &&
             path.startsWith('/problems/') &&
             current.startsWith(path + '/')) ||
           (path === '/problems/status' &&
@@ -169,7 +203,7 @@ class SiteNavigation extends HTMLElement {
         (product === 'problems' && /^\/problems\/\d+\/?$/.test(prevPath)) ||
         (product === 'editor' && /^\/problems\/[^/]+/.test(prevPath));
       tabs.replaceChildren(...(compact ? [] : local()));
-      this.updateGroupCounts();
+      this.updateBadges();
       const active = tabs.querySelector('[aria-current]');
       if (active)
         window.requestAnimationFrame(() => {
@@ -228,7 +262,7 @@ class SiteNavigation extends HTMLElement {
         '고객 지원',
         support.map((item) => link(item)),
       );
-      this.updateGroupCounts();
+      this.updateBadges();
     };
     const matches = () => {
       const q = field.value.trim().toLowerCase();
@@ -236,6 +270,10 @@ class SiteNavigation extends HTMLElement {
         ...paths,
         ...support,
         ...homeInfo,
+        ...catalogViews.map(([title, path]) => [
+          '문제집 / 문제 목록 / ' + title,
+          url('problems', path),
+        ]),
         ['계정 관리', url('sso', '/account')],
         ['개인정보처리방침', url('home', '/support/privacy/')],
       ];
@@ -243,7 +281,11 @@ class SiteNavigation extends HTMLElement {
         for (const [title, path] of sections[id])
           items.push([label + ' / ' + title, url(id, path)]);
       const filtered = items
-        .filter(([label]) => label.toLowerCase().includes(q))
+        .filter(
+          ([label]) =>
+            label.toLowerCase().includes(q) ||
+            window.zojTranslate?.(label).toLowerCase().includes(q),
+        )
         .map((item) => link(item));
       if (q)
         filtered.unshift(
@@ -256,7 +298,7 @@ class SiteNavigation extends HTMLElement {
           ]),
         );
       results.replaceChildren(...filtered);
-      this.updateGroupCounts();
+      this.updateBadges();
     };
     const open = (isSearch) => {
       const title = isSearch ? '검색' : '전체 메뉴';
@@ -277,7 +319,7 @@ class SiteNavigation extends HTMLElement {
       mobile.setAttribute('aria-expanded', 'false');
       search.setAttribute('aria-expanded', 'false');
     };
-    const narrow = window.matchMedia?.('(max-width: 865px)');
+    const narrow = window.matchMedia?.('(max-width: 940px)');
     narrow?.addEventListener?.(
       'change',
       () => {
