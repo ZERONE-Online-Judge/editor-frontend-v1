@@ -1996,5 +1996,942 @@
     "Unexpected verdict",
     "期待判定と不一致",
     "与预期结果不符"
+  ],
+  "서비스 마스터 전용 화면입니다.": [
+    "Only service masters can access this page.",
+    "サービスマスター専用の画面です。",
+    "此页面仅限服务主管访问。"
+  ],
+  "내 문제로 이동": ["Go to my problems", "自分の問題へ", "前往我的题目"],
+  "전송 정보가 없습니다. 문제를 선택한 화면에서 다시 열어 주세요.": [
+    "No transfer details. Reopen this page from the problem selection screen.",
+    "転送情報がありません。問題を選んだ画面から開き直してください。",
+    "缺少发送信息。请从选择题目的页面重新打开。"
+  ],
+  "언어별 지문과 해설을 작성합니다. 예제 입출력은 테스트에서 추가하고 ‘지문 예제’를 선택하세요.": [
+    "Write the statement and editorial in each language. Add sample data under Tests and mark it as a statement example.",
+    "各言語で問題文と解説を作成します。入出力例はテストで追加し、問題文のサンプルに指定してください。",
+    "为每种语言编写题面和题解。请在测试中添加输入输出样例并标为题面样例。"
+  ],
+  "예제 입출력 추가하기": [
+    "Add sample input and output",
+    "入出力例の追加",
+    "添加输入输出样例"
+  ],
+  "편집만 보기": ["Editor only", "編集のみ", "仅编辑"],
+  "HTML · PDF 렌더링": [
+    "Render HTML or PDF",
+    "HTML・PDF の生成",
+    "渲染 HTML 或 PDF"
+  ],
+  "공통 설명·해설 · 모든 언어에 적용": [
+    "Shared statement and editorial · All languages",
+    "共通の問題文と解説・全言語に適用",
+    "共用题面和题解 · 适用于所有语言"
+  ],
+  "수식·증명·코드·복잡도 표를 공통으로 작성하고 언어별 문장만 별도 관리합니다. 공통 해설도 검수용 해설 영역에만 포함됩니다.": [
+    "Share formulas, proofs, code and complexity tables across languages. Write the text separately. The shared editorial appears only in the review area.",
+    "数式、証明、コード、計算量の表を共有し、文章のみ言語別に管理します。共通解説はレビュー用の解説欄だけに表示されます。",
+    "共用公式、证明、代码和复杂度表，按语言分别管理文字。共用题解仅显示在审核用题解区域。"
+  ],
+  "공통 설명": ["Shared description", "共通の説明", "共用说明"],
+  "이미지 추가·관리": [
+    "Add and manage images",
+    "画像の追加と管理",
+    "添加与管理图片"
+  ],
+  "이미지를 끌어 놓거나 붙여넣기 · 정렬과 크기 조절": [
+    "Drop or paste images, then adjust alignment and size",
+    "画像をドロップまたは貼り付け、配置とサイズを調整",
+    "拖入或粘贴图片，调整对齐方式和大小"
+  ],
+  "공통 내용을 작성하면 모든 언어의 미리보기와 내보내기에 반영됩니다.": [
+    "Shared content appears in previews and exports for all languages.",
+    "共通の内容は全言語のプレビューと出力に反映されます。",
+    "共用内容将应用于所有语言的预览和导出。"
+  ],
+  "공통 해설 · 검수용": [
+    "Shared editorial · Review only",
+    "共通解説・レビュー用",
+    "共用题解 · 仅供审核"
+  ],
+  "번역 기준 원문": ["Translation source", "翻訳元の原文", "翻译原文"],
+  "기준 미지정": ["No source selected", "翻訳元未指定", "未指定原文"],
+  "현재 언어 번역을 최신 원문 기준으로 검토 완료": [
+    "Translation reviewed against the latest source",
+    "最新の原文に基づく翻訳レビュー完了",
+    "已根据最新原文审核当前语言的翻译"
+  ],
+  "자동 번역 정확도를 보증하는 표시가 아닙니다. 직접 검토한 번역을 기록하며 원문 내용이 바뀌면 다시 안내합니다.": [
+    "This records your review. It does not certify machine translation accuracy. You’ll be notified when the source changes.",
+    "手動レビューの記録です。機械翻訳の精度は保証されません。原文が変わると再度お知らせします。",
+    "此标记记录人工审核情况，不能保证机器翻译的准确性。原文更改时将再次提醒。"
+  ],
+  "추가할 지문 언어": [
+    "Statement language to add",
+    "追加する問題文の言語",
+    "要添加的题面语言"
+  ],
+  "언어 추가": ["Add language", "言語を追加", "添加语言"],
+  "이 언어의 문제 제목": [
+    "Title in this language",
+    "この言語での問題名",
+    "此语言的题目标题"
+  ],
+  "문제 검수 화면에 표시": [
+    "Show in problem review",
+    "問題レビュー画面に表示",
+    "在题目审核页面显示"
+  ],
+  "입력 형식": ["Input format", "入力形式", "输入格式"],
+  "입력 형식 · LaTeX": [
+    "Input format · LaTeX",
+    "入力形式・LaTeX",
+    "输入格式 · LaTeX"
+  ],
+  "부분 점수 안내": ["Partial scoring", "部分点の説明", "部分分说明"],
+  "부분 점수 안내 · LaTeX": [
+    "Partial scoring · LaTeX",
+    "部分点の説明・LaTeX",
+    "部分分说明 · LaTeX"
+  ],
+  "수식은": ["Write formulas with", "数式には", "公式请使用"],
+  "또는": ["or", "または", "或"],
+  "로 작성합니다. 이미지 추가·관리에서 왼쪽·가운데·오른쪽 정렬과 너비를 바꿀 수 있습니다. 자동 크기는 본문 폭에 맞춰 최대 70~100%로 표시합니다.": [
+    ". In image settings, adjust width and align left, center or right. Automatic sizing uses up to 70–100% of the text width.",
+    "を使います。画像設定で左・中央・右揃えと幅を指定できます。自動サイズの上限は本文幅の 70～100% です。",
+    "。可在图片设置中调整宽度并选择左对齐、居中或右对齐。自动大小的上限为正文宽度的 70%～100%。"
+  ],
+  "기록을 누르면 해당 작업의 실행 결과로 이동합니다.": [
+    "Select a run to see its results.",
+    "履歴を選ぶと実行結果が開きます。",
+    "选择记录以查看对应运行结果。"
+  ],
+  "전체 기록 보기": ["View all runs", "全履歴を表示", "查看全部运行记录"],
+  "아직 실행 기록이 없습니다.": [
+    "No runs yet.",
+    "実行履歴はまだありません。",
+    "暂无运行记录。"
+  ],
+  "풀이·생성기·checker·validator 소스와 지문 이미지, 보조 리소스를 함께 관리합니다.": [
+    "Manage solutions, generators, checker and validator source files, statement images and other resources.",
+    "解答、生成器、Checker、Validator のソース、問題文の画像と補助資料を管理します。",
+    "管理解法、生成器、Checker 和 Validator 源码、题面图片及辅助资源。"
+  ],
+  "파일을 끌어 놓으세요": [
+    "Drop files here",
+    "ここにファイルをドロップ",
+    "将文件拖放到这里"
+  ],
+  "소스 코드, 지문 이미지와 보조 자료를 여러 개 추가할 수 있습니다.": [
+    "Add multiple source files, images and supporting materials.",
+    "ソース、問題文の画像、補助資料をまとめて追加できます。",
+    "可一次添加多个源文件、题面图片和辅助资料。"
+  ],
+  "공용 라이브러리가 컴파일에 자동 포함됩니다. 직접 추가할 필요가 없습니다.": [
+    "The shared library is automatically included at compile time.",
+    "共通ライブラリはコンパイル時に自動的に含まれます。",
+    "编译时自动包含公共库，无需手动添加。"
+  ],
+  "공용 · 원본 고정": [
+    "Shared · Read-only",
+    "共通・原本固定",
+    "共用 · 原件只读"
+  ],
+  "선택 다운로드": [
+    "Download selected",
+    "選択したファイルを取得",
+    "下载所选文件"
+  ],
+  "전체 다운로드": ["Download all", "すべてダウンロード", "全部下载"],
+  "체크박스로 파일을 선택해 ZIP으로 받으세요. 풀이와 나머지 자료는 폴더를 나누고 원래 파일 이름을 유지합니다.": [
+    "Select files to download a ZIP. Solutions and other materials are stored separately with their original names.",
+    "ファイルを選んで ZIP で取得します。解答と他の資料は別フォルダに分け、元の名前を保持します。",
+    "勾选文件并下载 ZIP。解法与其他资料分文件夹存放，保留原文件名。"
+  ],
+  "파일 분류 보기": ["View categories", "ファイル分類を表示", "查看文件分类"],
+  "아직 등록한 파일이 없습니다.": [
+    "No files yet.",
+    "ファイルはまだありません。",
+    "暂无文件。"
+  ],
+  "C/C++·Python·Java 소스 또는 이미지·보조 파일을 올릴 수 있습니다.": [
+    "Upload C/C++, Python or Java source code, images or supporting files.",
+    "C/C++、Python、Java のソース、画像、補助ファイルを追加できます。",
+    "可上传 C/C++、Python、Java 源码、图片或辅助文件。"
+  ],
+  "새 파일 만들기": ["Create file", "ファイルを作成", "新建文件"],
+  "Main 풀이로 기대 출력을 생성하고, 정답과 의도한 오답 풀이로 테스트를 검증합니다.": [
+    "Generate expected outputs with Main and verify tests with correct and intentionally incorrect solutions.",
+    "Main で正解出力を生成し、正解と意図的な誤答でテストを検証します。",
+    "使用 Main 生成标准输出，并通过正确和故意写错的解法验证测试。"
+  ],
+  "전체 검증으로 이동": [
+    "Go to full verification",
+    "全体検証へ",
+    "前往完整验证"
+  ],
+  "풀이 파일을 끌어 놓으세요": [
+    "Drop solution files here",
+    "解答ファイルをドロップ",
+    "将解题文件拖到这里"
+  ],
+  "여러 풀이 소스를 한 번에 추가할 수 있습니다.": [
+    "Add multiple solutions at once.",
+    "複数の解答をまとめて追加できます。",
+    "可一次添加多份解题代码。"
+  ],
+  "풀이 파일을 추가하세요.": [
+    "Add a solution file.",
+    "解答ファイルを追加してください。",
+    "请添加解题文件。"
+  ],
+  "기준 정답은 Main, 검증용 오답은 WA·TL·ML 등의 태그를 지정하세요.": [
+    "Tag the reference solution as Main and incorrect solutions as WA, TL, ML or another expected verdict.",
+    "基準解には Main、検証用の誤答には WA、TL、ML などを指定します。",
+    "标准解法标记为 Main，验证用的错误解法标记为 WA、TL、ML 等。"
+  ],
+  "WA·TL·ML 태그는 전체 테스트 중 해당 판정이 실제로 나오는지 확인합니다. 정답을 통과한 오답 풀이는 테스트 보강이 필요합니다.": [
+    "WA, TL and ML must occur on at least one test. Strengthen the tests if an incorrect solution passes.",
+    "WA、TL、ML は該当する判定が一つ以上あるか確認します。誤答が通る場合はテストを補強してください。",
+    "WA、TL、ML 至少应在一个测试中出现。若错误解法通过，请加强测试。"
+  ],
+  "검증 결과 보기": [
+    "View verification results",
+    "検証結果を表示",
+    "查看验证结果"
+  ],
+  "커밋된 리비전의 기존 패키지를 재사용하고, 없거나 내보내기 조건이 바뀐 경우 새로 생성합니다.": [
+    "Reuse an existing package for the committed revision. Build a new one if missing or if export settings change.",
+    "コミット済みのパッケージを再利用します。未作成または出力条件が変わった場合は新規作成します。",
+    "复用已提交版本的题目包。如不存在或导出条件变更，将重新生成。"
+  ],
+  "실행 결과에서 기록 보기": [
+    "View run history",
+    "実行履歴を確認",
+    "查看运行记录"
+  ],
+  "서버의 실행 한도를 확인하고 있습니다.": [
+    "Checking server limits…",
+    "サーバーの実行上限を確認中…",
+    "正在检查服务器运行限制…"
+  ],
+  "시간·메모리 제한": [
+    "Time and memory limits",
+    "時間・メモリ制限",
+    "时间与内存限制"
+  ],
+  "풀이 검증과 Main 정답 생성에는 개요의 기본 정보에서 설정한 제한을 적용합니다. 언어별 제한을 비워 두면 자동 보정을 사용합니다. 자동 보정을 끄면 기본 제한을 적용합니다.": [
+    "Verification and Main use the limits in Overview. Empty language limits use automatic adjustments. Turning these off applies the base limits.",
+    "検証と Main の実行には概要の制限を使います。言語別の指定がなければ自動補正し、補正を切ると基本値を使います。",
+    "解法验证和 Main 生成答案时使用概览中的限制。语言限制留空时自动调整，关闭自动调整后使用默认限制。"
+  ],
+  "채점 안내 (새 탭)": [
+    "Judging guide (new tab)",
+    "採点ガイド（新しいタブ）",
+    "评测指南（新标签页）"
+  ],
+  "기존 패키지는 채점기 연결 없이도 재사용할 수 있습니다. 새 검증이 필요하면 ZOJ 채점기 연결 설정을 관리자에게 문의하세요.": [
+    "You can reuse packages offline. For new verification, ask an administrator to configure the ZOJ judge connection.",
+    "採点サーバー未接続でも既存パッケージを再利用できます。新規検証には管理者に接続設定を依頼してください。",
+    "未连接评测机时仍可复用题目包。如需重新验证，请联系管理员配置 ZOJ 评测机连接。"
+  ],
+  "같은 리비전·형식·테스트 범위의 기존 패키지를 먼저 사용합니다. 검증이 필요하면 기존 검증 결과도 재사용합니다.": [
+    "Reuse packages with matching revisions, formats and test ranges, including verification results if required.",
+    "同じ版、形式、テスト範囲のパッケージを優先し、必要に応じて検証結果も再利用します。",
+    "优先复用相同版本、格式和测试范围的题目包，需要验证时也复用已有结果。"
+  ],
+  "ZOJ 기본 지문 언어": [
+    "Default statement language for ZOJ",
+    "ZOJ の既定の問題文言語",
+    "ZOJ 默认题面语言"
+  ],
+  "ZOJ에서 사용할 테스트 세트": [
+    "Test sets for ZOJ",
+    "ZOJ 用テストセット",
+    "ZOJ 使用的测试集"
+  ],
+  "ZOJ에서 사용할 테스트 세트 선택 해제": [
+    "Clear test set selection for ZOJ",
+    "ZOJ 用テストセットの選択を解除",
+    "取消选择 ZOJ 测试集"
+  ],
+  "개 등록": ["registered", "件登録済み", "项已登记"],
+  "선택한 세트의 입력·정답을 하나의 활성 채점 데이터로 합칩니다. 예제·번역 지문·검증 코드·checker·validator와 원본 Editor 자료를 함께 보관합니다. 서브태스크 배점은 합계 100점으로 내보내며 ZOJ의 IOI 점수제 대회에서 사용합니다. Checker 백분율 점수 등 지원하지 않는 설정은 생성 전에 안내합니다.": [
+    "Combine inputs and answers into one active judging dataset. Keep samples, translations, verification code, checker, validator and original files. Subtasks total 100 points for ZOJ IOI contests. Unsupported settings such as checker percentages are flagged before packaging.",
+    "選択セットの入力と正解を一つの採点データにまとめます。サンプル、翻訳、検証コード、Checker、Validator と原本も保存します。サブタスクは合計 100 点で ZOJ の IOI 方式に対応します。Checker の百分率など未対応の設定は生成前に通知します。",
+    "将所选测试集的输入和答案合并为一套评测数据。保留样例、译文、验证代码、Checker、Validator 和原始资料。子任务总分为 100，适用于 ZOJ 的 IOI 赛制。打包前会提示 Checker 百分比等不支持的设置。"
+  ],
+  "내 작업 사본을 먼저 커밋하세요. 새 패키지가 필요한 경우 검증을 선택하면 입력·정답을 준비하고 풀이 기대 판정과 checker·validator 자체 테스트를 확인합니다. 선택을 해제하면 저장된 자료를 새 검증 없이 내보냅니다.": [
+    "Commit first. For new packages, enable verification to prepare inputs and answers and check verdicts and checker and validator self-tests. Otherwise export the saved files without new verification.",
+    "先にコミットしてください。新規作成時に検証を選ぶと入力と正解を用意し、想定判定と Checker・Validator の単体テストを確認します。オフなら保存済みの資料をそのまま出力します。",
+    "请先提交工作副本。新建题目包时启用验证可准备输入和答案，检查预期判定及 Checker、Validator 自测。取消勾选则直接导出已保存资料。"
+  ],
+  "현재 작업 사본의 지문과 예제를 참가자 화면처럼 확인합니다.": [
+    "Preview your current statement and examples as a contestant.",
+    "作業コピーの問題文とサンプルを参加者の視点で確認します。",
+    "以选手视角预览工作副本中的题面和样例。"
+  ],
+  "미리보기 언어": ["Preview language", "プレビュー言語", "预览语言"],
+  "인쇄": ["Print", "印刷", "打印"],
+  "· 출력": ["· Output", "・出力", "· 输出"],
+  "허용할 기능을 선택하세요. 권한 변경은 커밋 없이 즉시 적용됩니다.": [
+    "Choose allowed actions. Permission changes take effect immediately without a commit.",
+    "許可する操作を選びます。権限変更はコミット不要で即時反映されます。",
+    "选择允许的功能。权限变更立即生效，无需提交。"
+  ],
+  "협업자 추가": ["Add collaborator", "共同作業者を追加", "添加协作者"],
+  "자료·실행 결과 읽기는 기본입니다. 편집이 허용된 항목은 저장·커밋할 수 있습니다.": [
+    "Everyone can read materials and results. Editors can save and commit changes to authorized items.",
+    "資料と実行結果の閲覧は基本権限です。編集可能な項目は保存とコミットができます。",
+    "默认允许查看资料和运行结果。有编辑权限的内容可以保存并提交。"
+  ],
+  "권한 추가": ["Grant access", "権限の追加", "添加权限"],
+  "문제에 직접 공유한 구성원": [
+    "Direct collaborators",
+    "問題を直接共有したメンバー",
+    "直接共享此题目的成员"
+  ],
+  "파일 선택": ["Select file", "ファイルを選択", "选择文件"],
+  "기존 파일에서 선택": [
+    "Choose existing file",
+    "既存のファイルから選択",
+    "选择已有文件"
+  ],
+  "풀이 파일 선택": [
+    "Choose solution file",
+    "解答ファイルを選択",
+    "选择解题文件"
+  ],
+  "전체 선택": ["Select all", "すべて選択", "全选"],
+  "ZOJ에서 사용할 테스트 세트 전체 선택": [
+    "Select all test sets for ZOJ",
+    "ZOJ 用の全テストセットを選択",
+    "全选 ZOJ 测试集"
+  ],
+  "빠른 선택": ["Quick select", "クイック選択", "快速选择"],
+  "초 · 메모리 제한": [" s · Memory limit", "秒・メモリ制限", "秒 · 内存限制"],
+  "내 문제 열기": ["Open my problems", "自分の問題を開く", "打开我的题目"],
+  "입출력 파일 선택": [
+    "Choose input and output files",
+    "入出力ファイルを選択",
+    "选择输入输出文件"
+  ],
+  "실행 기록을 불러오는 중입니다.": [
+    "Loading runs…",
+    "実行履歴を読み込み中…",
+    "正在加载运行记录…"
+  ],
+  "참가자 출력과 기대 출력을 비교해 정답 여부를 판정합니다.": [
+    "Compare the contestant’s output with the expected output to judge correctness.",
+    "参加者の出力と正解出力を比較して判定します。",
+    "比较选手输出与标准输出来判定正误。"
+  ],
+  "사용할": ["Choose the", "使用する", "选择要使用的"],
+  "프로그램": ["program", "プログラム", "程序"],
+  "소스 파일 관리": ["Manage source files", "ソースファイル管理", "管理源文件"],
+  "역할을 지정한 소스만 표시합니다. 기존에 연결한 프로그램은 그대로 표시됩니다.": [
+    "only sources assigned this role are shown. Previously linked programs remain visible.",
+    "の役割を指定したソースのみ表示します。連携済みのプログラムは引き続き表示します。",
+    "仅显示已指定该角色的源码。此前关联的程序仍会显示。"
+  ],
+  "자체 테스트": ["Self-tests", "単体テスト", "自测"],
+  "저장·실행 시 LF로 자동 보정합니다. 마지막 줄바꿈은 추가하지 않습니다.": [
+    "Line endings are converted to LF on save and run. No trailing newline is added.",
+    "保存・実行時に LF に変換します。末尾の改行は追加しません。",
+    "保存和运行时自动转换为 LF，不添加末尾换行。"
+  ],
+  "테스트 실행": ["Run tests", "テスト実行", "运行测试"],
+  "전체 LF 변환": ["Convert all to LF", "すべて LF に変換", "全部转换为 LF"],
+  "테스트 추가": ["Add test", "テストを追加", "添加测试"],
+  "자체 테스트를 추가하세요.": [
+    "Add a self-test.",
+    "単体テストを追加してください。",
+    "请添加自测。"
+  ],
+  "같은 입력에 올바른 출력과 틀린 출력을 넣어 검사하세요.": [
+    "Try both correct and incorrect outputs for the same input.",
+    "同じ入力に対して正しい出力と誤った出力を試します。",
+    "对同一输入分别测试正确和错误输出。"
+  ],
+  "테스트 입력이 문제의 조건과 형식에 맞는지 검사합니다.": [
+    "Check that the input meets the problem constraints and format.",
+    "入力が問題の制約と形式に合うか検査します。",
+    "检查输入是否符合题目约束和格式。"
+  ],
+  "추가 Validator": ["Additional validators", "追加 Validator", "附加验证器"],
+  "기본 validator에 더해 모두 통과해야 유효한 테스트가 됩니다.": [
+    "Inputs must pass the default validator and all additional validators.",
+    "既定の Validator と追加の全てに合格する必要があります。",
+    "输入必须通过默认及全部附加验证器。"
+  ],
+  "조건에 맞는 입력과 조건을 벗어나는 입력을 모두 준비하세요.": [
+    "Include valid inputs and inputs that violate constraints.",
+    "制約を満たす入力と違反する入力の両方を用意してください。",
+    "请准备符合约束和违反约束的两类输入。"
+  ],
+  "채점 프로그램과 풀이 사이의 양방향 대화를 처리합니다.": [
+    "Handle two-way communication between the judge and the solution.",
+    "採点プログラムと解答の双方向通信を処理します。",
+    "处理评测程序与解题程序的双向通信。"
+  ],
+  "Interactor와 풀이를 별도 사용자 권한으로 실행하고 표준 입력·출력 파이프를 연결합니다. 대화가 종료된 후 checker로 기록을 확인합니다.": [
+    "Run Interactor and the solution as separate users and connect their standard streams. The checker inspects the transcript afterward.",
+    "Interactor と解答を別ユーザーで実行し、標準入出力をパイプで接続します。対話終了後に Checker が記録を検査します。",
+    "用不同用户运行 Interactor 和解题程序，通过管道连接标准输入输出。交互结束后由 Checker 检查记录。"
+  ],
+  "요청한 작업의 진행 상태와 결과를 확인하세요.": [
+    "Check progress and results for your jobs.",
+    "依頼した作業の進捗と結果を確認します。",
+    "查看已请求任务的进度和结果。"
+  ],
+  "실행 자료 기준": ["Source version", "実行対象の版", "运行版本"],
+  "전체 기록": ["All runs", "全履歴", "所有记录"],
+  "작업 종류": ["Job type", "ジョブの種類", "任务类型"],
+  "기록 작업 종류": [
+    "Filter runs by job type",
+    "ジョブの種類で絞り込み",
+    "按任务类型筛选记录"
+  ],
+  "저장된 실행 기록": ["Saved runs", "保存済み実行履歴", "已保存的运行记录"],
+  "실행 기록이 없습니다.": [
+    "No runs found.",
+    "実行履歴はありません。",
+    "暂无运行记录。"
+  ],
+  "작업을 요청하면 여기에 기록됩니다.": [
+    "Requested jobs will appear here.",
+    "作業を依頼するとここに表示されます。",
+    "发起任务后会在这里显示。"
+  ],
+  "기록을 선택하세요.": [
+    "Select a run.",
+    "実行履歴を選択してください。",
+    "请选择运行记录。"
+  ],
+  "기록을 선택하면 저장된 결과를 표시합니다.": [
+    "Select a run to see its saved results.",
+    "履歴を選択すると保存済みの結果が表示されます。",
+    "选择记录以查看已保存的结果。"
+  ],
+  "풀이와 테스트 범위를 선택해 검증을 요청합니다. 진행 상황과 기록은 실행 결과에서 확인합니다.": [
+    "Choose solutions and tests to verify. Follow progress and history in Results.",
+    "解答とテスト範囲を選んで検証します。進捗と履歴は実行結果で確認できます。",
+    "选择解法和测试范围进行验证。在运行结果中查看进度和记录。"
+  ],
+  "전체 검증 실행": ["Run full verification", "全体検証を実行", "运行完整验证"],
+  "ZOJ 채점기 연결이 설정되지 않았습니다. 관리자에게 문의하세요.": [
+    "The ZOJ judge connection is not configured. Contact an administrator.",
+    "ZOJ 採点サーバーへの接続が未設定です。管理者にお問い合わせください。",
+    "尚未配置 ZOJ 评测机连接。请联系管理员。"
+  ],
+  "풀이 검증 실행": ["Verify solutions", "解答を検証", "验证解法"],
+  "실행할 자료와 범위를 지정합니다. 기존 풀이의 기대 판정은 저장된 태그를 사용합니다. NR 풀이는 실행하지 않습니다.": [
+    "Select a version and range. Saved tags determine expected verdicts. NR solutions are skipped.",
+    "実行対象と範囲を選びます。想定判定には保存済みタグを使います。NR は実行しません。",
+    "选择运行版本和范围。预期判定采用已保存的标签，跳过 NR 解法。"
+  ],
+  "실행 이름": ["Run name", "実行名", "运行名称"],
+  "예: 정렬 경계 검수": [
+    "e.g. Sorting boundary cases",
+    "例 ソートの境界値確認",
+    "例如排序边界检查"
+  ],
+  "실행할 자료": ["Version to run", "実行する版", "运行版本"],
+  "검증 테스트 세트": [
+    "Verification test sets",
+    "検証用テストセット",
+    "验证测试集"
+  ],
+  "검증 테스트 세트 선택 해제": [
+    "Clear verification test sets",
+    "検証用セットの選択を解除",
+    "取消选择验证测试集"
+  ],
+  "대상 풀이": ["Solutions to verify", "対象の解答", "待验证的解法"],
+  "테스트 범위": ["Test range", "テスト範囲", "测试范围"],
+  "테스트 준비 옵션": ["Test preparation", "テスト準備の設定", "测试准备选项"],
+  "변경되지 않은 입력·정답과 검사 결과는 자동으로 재사용합니다. 풀이의 판정·시간·메모리는 매번 실제 채점으로 확인합니다.": [
+    "Reuse unchanged inputs, answers and checks. Verdicts, time and memory are measured again for each run.",
+    "変更のない入力、正解、検査結果を再利用します。判定、時間、メモリは毎回採点して確認します。",
+    "复用未更改的输入、答案和检查结果。每次重新评测判定、时间和内存。"
+  ],
+  "준비 결과를 재사용하지 않고 다시 실행": [
+    "Rerun preparation from scratch",
+    "準備結果を使わず再実行",
+    "重新运行准备步骤"
+  ],
+  "실행 메모": ["Run notes", "実行メモ", "运行备注"],
+  "검수 목적과 확인할 부분을 기록하세요.": [
+    "Describe the purpose and items to review.",
+    "レビューの目的と確認事項を記入してください。",
+    "记录审核目的和检查项。"
+  ],
+  "전체 풀이 검증 시작": [
+    "Verify all solutions",
+    "全解答の検証を開始",
+    "开始验证全部解法"
+  ],
+  "코드를 직접 입력하거나 파일을 불러와 선택한 테스트에서 풀이 하나를 검증합니다.": [
+    "Type or load one solution and run it on selected tests.",
+    "コードを入力または読み込み、選択したテストで一つの解答を検証します。",
+    "输入代码或加载文件，在所选测试上验证一份解法。"
+  ],
+  "단일 코드 검증 실행": [
+    "Verify a single program",
+    "単一コードを検証",
+    "验证单份代码"
+  ],
+  "단일 검증 안내": [
+    "Single verification guide",
+    "単体検証の案内",
+    "单独验证说明"
+  ],
+  "테스트 준비에는 선택한 자료의 생성기·Main 정답·검사기를 사용합니다. 검증한 코드는 실행 기록에 보관됩니다.": [
+    "Tests use the selected generator, Main and validators. The verified code is saved in the run history.",
+    "選択した資料の生成器、Main、検証器でテストを準備します。コードは実行履歴に残ります。",
+    "使用所选版本的生成器、Main 和验证器准备测试。代码将保存在运行记录中。"
+  ],
+  "코드 파일 불러오기": [
+    "Load source file",
+    "コードファイルを読み込む",
+    "加载源文件"
+  ],
+  "파일을 끌어다 놓으세요. 지원 언어 목록에서 실행할 언어와 버전을 선택합니다.": [
+    "Drop a file and select a supported language and version.",
+    "ファイルをドロップし、対応言語とバージョンを選びます。",
+    "拖入文件并选择支持的语言和版本。"
+  ],
+  "단일 검증 파일명": [
+    "Single verification filename",
+    "単体検証のファイル名",
+    "单独验证文件名"
+  ],
+  "예: review 또는 Main": [
+    "e.g. review or Main",
+    "例 review または Main",
+    "例如 review 或 Main"
+  ],
+  "단일 검증 언어": [
+    "Language for single verification",
+    "単体検証の言語",
+    "单独验证语言"
+  ],
+  "단일 검증 기대 판정": [
+    "Expected verdict for single verification",
+    "単体検証の想定判定",
+    "单独验证预期判定"
+  ],
+  "실행 파일명": ["Execution filename", "実行ファイル名", "运行文件名"],
+  "확장자는 언어에 맞춰 자동으로 붙습니다. Java 코드가": [
+    "The extension follows the language. For Java code such as",
+    "拡張子は言語に合わせて付きます。Java コードが",
+    "扩展名根据语言自动添加。若 Java 代码为"
+  ],
+  "이면 파일명을": [
+    "use the filename",
+    "の場合、ファイル名は",
+    "，请将文件名设为"
+  ],
+  "으로 입력하세요.": [".", "と入力します。", "。"],
+  "검증할 코드": ["Code to verify", "検証するコード", "要验证的代码"],
+  "검증 자료와 테스트 범위": [
+    "Version and test range",
+    "検証対象とテスト範囲",
+    "验证版本与测试范围"
+  ],
+  "단일 검증 자료": [
+    "Version for single verification",
+    "単体検証の対象",
+    "单独验证版本"
+  ],
+  "단일 검증 테스트 범위": [
+    "Single verification test range",
+    "単体検証のテスト範囲",
+    "单独验证测试范围"
+  ],
+  "단일 검증 테스트 세트": [
+    "Single verification test sets",
+    "単体検証用テストセット",
+    "单独验证测试集"
+  ],
+  "단일 검증 테스트 세트 선택 해제": [
+    "Clear single verification test sets",
+    "単体検証用セットの選択を解除",
+    "取消选择单独验证测试集"
+  ],
+  "테스트 준비 결과를 재사용하지 않고 다시 실행": [
+    "Regenerate test data",
+    "テストの準備をやり直す",
+    "重新准备测试数据"
+  ],
+  "ZOJ 채점 환경을 확인하고 있습니다.": [
+    "Checking the ZOJ judging environment…",
+    "ZOJ の採点環境を確認中…",
+    "正在检查 ZOJ 评测环境…"
+  ],
+  "이 코드만 검증": [
+    "Verify only this code",
+    "このコードだけを検証",
+    "仅验证此代码"
+  ],
+  "생성기와 기준 풀이를 사용해 비교할 풀이의 유효한 반례를 찾습니다.": [
+    "Use a generator and reference solution to find valid counterexamples.",
+    "生成器と基準解で比較対象の有効な反例を探します。",
+    "使用生成器和参考解法查找待测解法的有效反例。"
+  ],
+  "생성기 명령": ["Generator command", "生成コマンド", "生成器命令"],
+  "는 반복 시드로 치환하며, 생략하면 마지막 인자로 추가합니다.": [
+    "is replaced by the iteration seed. If omitted, the seed is appended.",
+    "は反復シードに置換され、省略時は末尾の引数として追加されます。",
+    "会替换为本轮种子，省略时将追加到参数末尾。"
+  ],
+  "기준 풀이": ["Reference solution", "基準解", "参考解法"],
+  "테스트 세트": ["Test set", "テストセット", "测试集"],
+  "비교할 풀이 ·": ["Compare solutions ·", "比較対象・", "待比较的解法 ·"],
+  "Main 이외 전체": [
+    "All except Main",
+    "Main 以外すべて",
+    "除 Main 外的全部解法"
+  ],
+  "같은 입력을 모든 선택 풀이에 실행합니다. 기대 판정은 저장된 태그를 사용하며 변경하지 않습니다.": [
+    "Run all selected solutions on the same input. Keep their saved verdict tags.",
+    "全ての選択した解答に同じ入力を使います。保存済みの想定判定タグは変更しません。",
+    "用同一输入运行所有选中解法，保留已保存的预期判定标签。"
+  ],
+  "실행 기준": ["Run settings", "実行条件", "运行条件"],
+  "최대 반복 횟수": ["Maximum iterations", "最大反復回数", "最大重复次数"],
+  "반례 발견 후": [
+    "After finding a counterexample",
+    "反例発見後",
+    "找到反例后"
+  ],
+  "수집할 판정": ["Verdicts to collect", "収集する判定", "收集的判定"],
+  "응답 대기 초과": ["Response timeout", "応答待ち時間超過", "响应超时"],
+  "부분 점수": ["Partial score", "部分点", "部分分"],
+  "와 반례 종료 조건 중 먼저 도달한 조건에서 멈춥니다. 경과 시간에는 컴파일과 채점 대기도 포함됩니다. 중복 입력은 다시 비교하지 않습니다.": [
+    "or the counterexample limit, whichever comes first. Elapsed time includes compilation and queueing. Duplicate inputs are skipped.",
+    "と反例の終了条件のうち先に達した方で停止します。経過時間にはコンパイルと待機も含み、重複入力は再比較しません。",
+    "与反例停止条件中先达到的条件决定停止时间。耗时包括编译和排队，重复输入不再比较。"
+  ],
+  "스트레스 테스트 시작": [
+    "Start stress test",
+    "ストレステスト開始",
+    "开始压力测试"
+  ],
+  "문제 이슈": ["Problem issues", "問題の課題", "题目议题"],
+  "오류 보고와 개선 의견, 검수 논의를 문제와 함께 보관합니다.": [
+    "Keep bug reports, suggestions and review discussions with the problem.",
+    "不具合報告、改善案、レビューの議論を問題と一緒に保管します。",
+    "保存与该题有关的错误报告、改进意见和审核讨论。"
+  ],
+  "새 이슈": ["New issue", "新しい課題", "新建议题"],
+  "등록된 이슈가 없습니다.": [
+    "No issues yet.",
+    "課題はまだありません。",
+    "暂无议题。"
+  ],
+  "검수 중 찾은 문제와 수정 논의를 남겨 주세요.": [
+    "Report problems and discuss fixes here.",
+    "レビューで見つけた問題や修正案を記録してください。",
+    "请记录审核中发现的问题和修复讨论。"
+  ],
+  "커밋 내용과 변경된 자료를 확인합니다. 긴 메시지는 ‘자료 확인’에서 전체를 볼 수 있습니다.": [
+    "Review commits and changes. Open details to read long messages in full.",
+    "コミットと変更資料を確認します。長いメッセージは資料確認で全文を読めます。",
+    "查看提交和变更资料。点击查看资料可阅读完整的长消息。"
+  ],
+  "시각": ["Time", "時刻", "时间"],
+  "자료 확인": ["Inspect changes", "資料を確認", "查看资料"],
+  "지문·해설과 함께 제공할 파일, 풀이, 테스트 자료를 묶습니다. 패키지에 별도 ZIP으로 포함됩니다.": [
+    "Bundle files, solutions and tests with the statement or editorial. They are included as a separate ZIP.",
+    "問題文や解説に添付するファイル、解答、テストをまとめ、別の ZIP として同梱します。",
+    "将题面或题解附带的文件、解法和测试打包，作为独立 ZIP 加入题目包。"
+  ],
+  "자료 묶음 추가": ["Add file bundle", "資料セットを追加", "添加资料包"],
+  "공개 자료가 없습니다.": [
+    "No public materials.",
+    "公開資料はありません。",
+    "暂无公开资料。"
+  ],
+  "첨부 자료를 선택하고 지문 또는 해설 공개 시점을 지정하세요.": [
+    "Select attachments and choose whether to release them with the statement or editorial.",
+    "添付資料を選択し、問題文または解説の公開に合わせて公開時点を指定します。",
+    "选择附件，指定随题面或题解公开。"
+  ],
+  "파일 · 리소스에서": [
+    "In Files and resources,",
+    "ファイルとリソースで",
+    "在文件与资源中，"
+  ],
+  "검증 테스트 세트 전체 선택": [
+    "Select all verification test sets",
+    "検証用の全セットを選択",
+    "全选验证测试集"
+  ],
+  "단일 검증 코드 파일 선택": [
+    "Choose code file for single verification",
+    "単体検証のファイルを選択",
+    "选择单独验证代码文件"
+  ],
+  "파일명 · 확장자 제외": [
+    "File name without extension",
+    "ファイル名（拡張子を除く）",
+    "文件名（不含扩展名）"
+  ],
+  "단일 검증 테스트 세트 전체 선택": [
+    "Select all single verification test sets",
+    "単体検証用の全セットを選択",
+    "全选单独验证测试集"
+  ],
+  "테스트 세트를 선택하고 생성 규칙을 작성한 뒤, 입력 검사나 정답 생성을 실행하세요. 입력·정답과 표시용 예제는 저장·실행 시 LF로 자동 보정합니다.": [
+    "Choose a test set, write the generation rules and check inputs or generate answers. Inputs, answers and displayed examples use LF on save and run.",
+    "セットを選び、生成規則を書いて入力検査または正解生成を実行します。入出力と表示用サンプルは保存・実行時に LF に変換します。",
+    "选择测试集并编写生成规则，然后检查输入或生成答案。保存和运行时会将输入、答案和展示样例转换为 LF。"
+  ],
+  "세트마다 생성 스크립트와 등록 테스트를 따로 관리합니다.": [
+    "Each set has its own generation script and saved tests.",
+    "セットごとに生成スクリプトとテストを管理します。",
+    "分别管理每个测试集的生成脚本和测试。"
+  ],
+  "새 세트": ["New set", "新規セット", "新测试集"],
+  "새 테스트 세트 이름": [
+    "New test set name",
+    "新しいセット名",
+    "新测试集名称"
+  ],
+  "세트 추가": ["Add set", "セットを追加", "添加测试集"],
+  "세트 삭제": ["Delete set", "セットを削除", "删除测试集"],
+  "마지막 테스트 세트는 삭제할 수 없습니다.": [
+    "You cannot delete the last test set.",
+    "最後のテストセットは削除できません。",
+    "不能删除最后一个测试集。"
+  ],
+  "편집할 테스트 세트": [
+    "Test set to edit",
+    "編集するセット",
+    "要编辑的测试集"
+  ],
+  "생성 스크립트 편집": [
+    "Edit generation script",
+    "生成スクリプトを編集",
+    "编辑生成脚本"
+  ],
+  "생성 스크립트": ["Generation script", "生成スクリプト", "生成脚本"],
+  "세트의 테스트 생성 규칙을 작성합니다.": [
+    "Define test generation rules for this set.",
+    "このセットの生成規則を書きます。",
+    "编写本测试集的生成规则。"
+  ],
+  "시드 범위로 생성 규칙 추가": [
+    "Add a rule for a range of seeds",
+    "シード範囲で規則を追加",
+    "按种子范围添加生成规则"
+  ],
+  "반복할 생성 명령": [
+    "Command to repeat",
+    "繰り返す生成コマンド",
+    "要重复的生成命令"
+  ],
+  "시작 시드": ["First seed", "開始シード", "起始种子"],
+  "마지막 시드": ["Last seed", "終了シード", "结束种子"],
+  "시드 증가량": ["Seed increment", "シード増分", "种子增量"],
+  "생성 테스트 그룹": [
+    "Generated test group",
+    "生成先グループ",
+    "生成测试分组"
+  ],
+  "생성 명령": ["Generator command", "生成コマンド", "生成命令"],
+  "개를 추가합니다. 기존 수동 테스트 번호는 건너뜁니다. 실제 실행은 입력·정답 생성에서 시작합니다.": [
+    "commands will be added, skipping manual test numbers. Start generation with Generate inputs and answers.",
+    "件追加します。手動テストの番号は飛ばします。実行は入力と正解の生成から開始します。",
+    "条命令将被添加，跳过手动测试编号。点击生成输入和答案开始运行。"
+  ],
+  "추가할 반복 스크립트": [
+    "Loop script to append",
+    "追加する反復スクリプト",
+    "要添加的循环脚本"
+  ],
+  "생성 스크립트에 추가": [
+    "Append to generation script",
+    "生成スクリプトに追加",
+    "追加到生成脚本"
+  ],
+  "작성 방법과 예시": ["Syntax and examples", "書き方と例", "写法和示例"],
+  "번호를 지정해 생성": [
+    "Generate by number",
+    "番号を指定して生成",
+    "按编号生成"
+  ],
+  "1번 테스트를 생성합니다.": [
+    "Generate test 1.",
+    "テスト 1 を生成します。",
+    "生成测试 1。"
+  ],
+  "빈 번호에 이어서 생성": [
+    "Use the next free number",
+    "空き番号に生成",
+    "按空闲编号生成"
+  ],
+  "다음 빈 테스트 번호를 사용합니다.": [
+    "Use the next available test number.",
+    "次の空き番号を使います。",
+    "使用下一个可用的测试编号。"
+  ],
+  "여러 시드를 반복": [
+    "Loop over seeds",
+    "複数シードで反復",
+    "循环使用多个种子"
+  ],
+  "‘파일’에 등록한 생성기를 사용하세요.": [
+    "Use a generator registered in Files.",
+    "ファイルに登録した生成器を使います。",
+    "使用已在文件中登记的生成器。"
+  ],
+  "으로 생성할 그룹을 지정할 수 있습니다.": [
+    "specifies the destination group.",
+    "で生成先グループを指定できます。",
+    "可指定生成目标分组。"
+  ],
+  "테스트 실행 설정": ["Test run settings", "テスト実行設定", "测试运行设置"],
+  "범위와 실행할 작업을 선택하세요.": [
+    "Choose the range and action.",
+    "範囲と作業を選択します。",
+    "请选择范围和操作。"
+  ],
+  "실행 범위": ["Run range", "実行範囲", "运行范围"],
+  "세트에만 적용합니다.": [
+    "set only.",
+    "セットだけに適用します。",
+    "测试集生效。"
+  ],
+  "입력을 검사하고 Main 풀이로 정답까지 생성합니다.": [
+    "Check the inputs and run Main to generate answers.",
+    "入力を検査し、Main で正解を生成します。",
+    "检查输入后用 Main 生成答案。"
+  ],
+  "성공하면 내 작업 사본에 자동 반영": [
+    "Apply successful results to my working copy",
+    "成功時に作業コピーに自動反映",
+    "成功后自动应用到工作副本"
+  ],
+  "입력·정답 생성에만 적용합니다. 실행 이후 저장 자료가 바뀌면 반영하지 않습니다.": [
+    "Only for input and answer generation. Changes after the run prevent automatic application.",
+    "入力と正解の生成時のみ有効です。実行後に保存内容が変わった場合は反映しません。",
+    "仅适用于生成输入和答案。运行后如已保存的资料有变，将不会自动应用。"
+  ],
+  "전체 테스트 검사": ["Validate all tests", "全テストを検査", "检查全部测试"],
+  "등록 입력과 스크립트 생성 입력을 Validator로 검사합니다. 정답 생성과 자동 반영 없이 입력만 확인합니다.": [
+    "Validate saved and generated inputs without generating answers or applying changes.",
+    "登録済みの入力と生成入力を Validator で検査します。正解生成や自動反映は行いません。",
+    "使用 Validator 检查已有和脚本生成的输入，不生成答案或自动应用。"
+  ],
+  "실행하면 결과 화면으로 바로 이동합니다.": [
+    "Starting a run opens its results.",
+    "実行すると結果画面に移ります。",
+    "开始运行后会打开结果页面。"
+  ],
+  "각 테스트의 ‘입력·출력 보기’ 버튼에서 내용을 확인할 수 있습니다.": [
+    "Use View input and output on each test to inspect its contents.",
+    "各テストの入出力表示ボタンで内容を確認できます。",
+    "点击各测试的查看输入输出按钮来检查内容。"
+  ],
+  "입력·출력을 등록한 뒤 ‘지문 예제’를 선택하면 문제 지문에 예제 입출력으로 표시됩니다.": [
+    "Save the input and output, then mark the test as an example to show it in the statement.",
+    "入出力を保存し、問題文のサンプルに指定すると問題文に表示されます。",
+    "保存输入输出后，勾选题面样例即可显示在题面中。"
+  ],
+  "문제 미리보기에서 확인": [
+    "Check in preview",
+    "問題プレビューで確認",
+    "在题目预览中查看"
+  ],
+  "순서 변경": ["Reorder", "並べ替え", "调整顺序"],
+  "그룹 관리": ["Manage groups", "グループ管理", "管理分组"],
+  "· 서브태스크": ["· Subtasks", "・サブタスク", "· 子任务"],
+  "입출력 파일을 끌어 놓으세요": [
+    "Drop input and output files here",
+    "入出力ファイルをドロップ",
+    "拖入输入输出文件"
+  ],
+  "같은 이름의 .in 입력과 .out 또는 .a 출력을 현재 테스트 세트에 추가합니다.": [
+    "Add matching .in and .out or .a files to this test set.",
+    "同名の .in と .out または .a をこのセットに追加します。",
+    "将同名的 .in 和 .out 或 .a 文件添加到此测试集。"
+  ],
+  "이 세트 전체 다운로드": [
+    "Download this entire set",
+    "このセット全体を取得",
+    "下载整个测试集"
+  ],
+  "실제 채점용 입력(.in)과 기대 출력(.out)을 번호별로 묶습니다. 아직 생성되지 않은 파일과 지문 표시용 값은 포함하지 않습니다.": [
+    "Download numbered judge inputs (.in) and expected outputs (.out). Missing files and display-only samples are excluded.",
+    "採点用入力 (.in) と正解出力 (.out) を番号別にまとめます。未生成ファイルや表示専用の値は含みません。",
+    "按编号打包评测输入 (.in) 和标准输出 (.out)，不包含尚未生成的文件和仅供展示的样例。"
+  ],
+  "일괄 작업": ["Bulk actions", "一括操作", "批量操作"],
+  "적용할 그룹": ["Group to apply", "適用するグループ", "目标分组"],
+  "선택 테스트에 적용": [
+    "Apply to selection",
+    "選択したテストに適用",
+    "应用到所选测试"
+  ],
+  "전체 번호 다시 정렬": ["Renumber all", "全番号を振り直す", "全部重新编号"],
+  "선택 테스트 입력·정답 재생성": [
+    "Regenerate selected inputs and answers",
+    "選択した入力と正解を再生成",
+    "重新生成所选输入和答案"
+  ],
+  "선택 입력만 재생성": [
+    "Regenerate selected inputs only",
+    "選択した入力のみ再生成",
+    "仅重新生成所选输入"
+  ],
+  "선택 입력 Validator 검사": [
+    "Validate selected inputs",
+    "選択した入力を検査",
+    "验证所选输入"
+  ],
+  "선택 정답만 재생성": [
+    "Regenerate selected answers only",
+    "選択した正解のみ再生成",
+    "仅重新生成所选答案"
+  ],
+  "입력만 재생성해 내용이 바뀌면 기존 정답을 비웁니다. 정답만 재생성할 때는 저장된 입력을 검사하고 Main을 실행합니다. 실행 결과는 확인 후 반영하세요.": [
+    "Changing only the input clears its old answer. To regenerate answers only, validate saved inputs and run Main. Review the results before applying them.",
+    "入力だけを再生成して内容が変わると元の正解は消えます。正解だけを再生成する場合は保存済み入力を検査し Main を実行します。結果を確認してから反映してください。",
+    "仅重新生成输入且内容有变化时会清空旧答案。仅重新生成答案时会验证已保存的输入并运行 Main。请检查结果后再应用。"
+  ],
+  "테스트 내용": ["Test details", "テスト内容", "测试内容"],
+  "지문 예제": ["Statement example", "問題文のサンプル", "题面样例"],
+  "테스트 세트 선택": ["Select a test set", "テストセットを選択", "选择测试集"],
+  "등록 테스트": ["Saved tests", "登録済みテスト", "已登记测试"],
+  "현재 페이지 테스트 전체 선택": [
+    "Select all tests on this page",
+    "このページの全テストを選択",
+    "全选本页测试"
+  ],
+  "선택한 테스트": ["Selected tests", "選択したテスト", "所选测试"],
+  "입력·출력 보기": ["View input and output", "入出力を表示", "查看输入输出"],
+  "입력 다운로드": ["Download input", "入力を取得", "下载输入"],
+  "기대 출력 다운로드": [
+    "Download expected output",
+    "正解出力を取得",
+    "下载标准输出"
+  ],
+  "아직 생성된 파일이 없습니다.": [
+    "No files generated yet.",
+    "まだファイルが生成されていません。",
+    "暂无已生成文件。"
+  ],
+  "지문 예제로 표시": [
+    "Show as statement example",
+    "サンプルとして表示",
+    "显示为题面样例"
+  ],
+  "화면을 불러오지 못했습니다": [
+    "Could not load the page",
+    "画面を読み込めませんでした",
+    "无法加载页面"
   ]
 }

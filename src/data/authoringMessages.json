@@ -1,0 +1,1288 @@
+{
+  "주고받는 데이터의 순서와 형식, 질의 한도, 종료 조건을 인터랙션 프로토콜에 적습니다.": [
+    "Describe the order and format of messages, query limit and termination conditions.",
+    "通信の順序、データ形式、質問回数の上限、終了条件を記載します。",
+    "说明交互数据的顺序、格式、询问次数上限及终止条件。"
+  ],
+  "대화와 판정 검증": [
+    "Verify interaction and judging",
+    "対話と判定の検証",
+    "验证交互与判定"
+  ],
+  "Interactor는 인수로 비공개 입력 파일, 대화 기록 파일, 정답 파일을 순서대로 받습니다. 풀이와는 표준 입출력으로 통신하고 매 응답 직후 버퍼를 비우세요. 정상 종료하면 Checker가 대화 기록과 정답을 검사합니다. Interactor가 직접 판정하면 정답과 기록을 비워 두고 기본 Checker를 사용할 수 있습니다.": [
+    "Interactor receives the private input, transcript and answer files in that order. Use standard I/O and flush after every reply. On normal exit, Checker compares the transcript and answer. If Interactor decides the verdict, you can leave both files empty and use the default checker.",
+    "Interactor の引数は非公開入力、対話記録、正解の各ファイルの順です。解答とは標準入出力で通信し、応答ごとにフラッシュします。正常終了後に Checker が記録と正解を検査します。Interactor が直接判定する場合は両ファイルを空にして既定の Checker を使えます。",
+    "Interactor 依次接收私有输入、交互记录和答案文件。通过标准输入输出与解题程序通信，每次回复后刷新缓冲区。正常退出后由 Checker 检查记录和答案。若 Interactor 直接判定，可留空答案和记录并使用默认 Checker。"
+  ],
+  "테스트와 서브태스크": [
+    "Tests and subtasks",
+    "テストとサブタスク",
+    "测试与子任务"
+  ],
+  "입력, 기대 출력과 배점 준비": [
+    "Prepare inputs, expected outputs and scores",
+    "入力、正解出力、配点の準備",
+    "准备输入、标准输出和分值"
+  ],
+  "테스트 · 생성 스크립트 탭에서 세트와 그룹을 만들고, 실제 입력과 정답을 준비합니다.": [
+    "In Tests and generation scripts, create sets and groups and prepare inputs and answers.",
+    "テストと生成スクリプトでセットやグループを作り、入力と正解を用意します。",
+    "在测试与生成脚本中创建测试集和分组，准备输入和答案。"
+  ],
+  "테스트 세트 · 직접 입력 · 예제 지정": [
+    "Test sets, manual input and examples",
+    "テストセット・手入力・サンプル指定",
+    "测试集、手动输入与样例"
+  ],
+  "테스트를 등록하고 입출력·순서·그룹·지문 노출을 관리합니다.": [
+    "Manage test data, order, groups and visibility in the statement.",
+    "テストの入出力、順番、グループ、問題文への掲載を管理します。",
+    "管理测试的输入输出、顺序、分组和题面可见性。"
+  ],
+  "새 세트 · 세트 추가": [
+    "New set or add set",
+    "セットの作成と追加",
+    "新建或添加测试集"
+  ],
+  "기본 세트와 별도로 목적별 테스트 세트를 만듭니다. 세트마다 스크립트와 등록 테스트가 분리됩니다.": [
+    "Create separate sets for different purposes. Each has its own script and tests.",
+    "目的に応じて既定以外のセットを作れます。スクリプトとテストはセットごとに独立しています。",
+    "按用途创建额外测试集。各测试集的脚本和测试相互独立。"
+  ],
+  "직접 입력 · 파일 선택": [
+    "Enter data or choose files",
+    "手入力とファイル選択",
+    "手动输入或选择文件"
+  ],
+  "입력과 기대 출력 텍스트를 직접 입력하거나, 같은 이름의 .in과 .out 또는 .a 파일을 선택해 가져옵니다.": [
+    "Enter the input and expected output or import matching .in and .out or .a files.",
+    "入力と正解出力を直接記述するか、同名の .in と .out または .a を読み込みます。",
+    "输入数据和标准输出，或导入同名的 .in 与 .out 或 .a 文件。"
+  ],
+  "입력·출력 · 순서 변경": [
+    "Edit data or reorder tests",
+    "入出力の編集と並べ替え",
+    "编辑输入输出与调整顺序"
+  ],
+  "테스트 번호의 입출력 버튼으로 내용을 확인·수정합니다. 순서 변경에서 순서를 옮기고 저장합니다.": [
+    "Use the buttons next to each test number to edit input and output. Reorder tests and save.",
+    "テスト番号の横で入出力を確認・編集します。並べ替えで順序を変更し、保存します。",
+    "通过测试编号旁的按钮查看和修改输入输出。调整测试顺序后保存。"
+  ],
+  "지문 예제": ["Statement example", "問題文のサンプル", "题面样例"],
+  "보여 줄 테스트를 지문 예제로 지정합니다. 공개할 예제 입력·출력만 표시했는지 문제 미리보기에서 확인합니다.": [
+    "Mark the tests to show. In the preview, check that only public examples are visible.",
+    "掲載するテストをサンプルに指定し、プレビューで公開用の入出力だけが見えることを確認します。",
+    "将要展示的测试标为样例，预览并确认只有公开样例的输入输出可见。"
+  ],
+  "생성 스크립트 · 입력·정답 생성": [
+    "Scripts and input and answer generation",
+    "生成スクリプトと入力・正解の生成",
+    "脚本与输入答案生成"
+  ],
+  "시드를 넣어 재현 가능한 입력을 만들고 Validator와 Main으로 확인합니다.": [
+    "Use seeds for reproducible inputs and check them with Validator and Main.",
+    "シードを指定して再現可能な入力を作り、Validator と Main で確認します。",
+    "用种子生成可复现的输入，并通过 Validator 和 Main 检查。"
+  ],
+  "생성 스크립트": ["Generation script", "生成スクリプト", "生成脚本"],
+  "파일 · 리소스에 등록한 생성기를 호출합니다. > 뒤 숫자는 테스트 번호이고, $는 다음 빈 번호입니다. repeat로 여러 시드를, group으로 그룹을 선택합니다.": [
+    "Call a generator registered in Files and resources. A number after > is the test ID. Use $ for the next free number, repeat for multiple seeds and group to select a group.",
+    "登録済みの生成器を呼び出します。> の後の数字はテスト番号で、$ は次の空き番号です。repeat で複数のシードを、group でグループを指定します。",
+    "调用已在文件与资源中登记的生成器。> 后的数字是测试编号，$ 表示下一个空闲编号。用 repeat 指定多个种子，用 group 选择分组。"
+  ],
+  "입력·정답 생성": [
+    "Generate inputs and answers",
+    "入力と正解を生成",
+    "生成输入和答案"
+  ],
+  "선택한 세트의 입력을 만들고 Validator로 검사한 뒤 Main 풀이를 실행해 기대 출력을 생성합니다.": [
+    "Generate inputs for the selected set, validate them and run Main to produce expected outputs.",
+    "選択したセットの入力を生成し、Validator で検査して Main で正解出力を作ります。",
+    "生成所选测试集的输入，用 Validator 检查，再运行 Main 生成标准输出。"
+  ],
+  "전체 테스트 검사": ["Validate all tests", "全テストを検査", "检查全部测试"],
+  "선택한 범위의 등록 입력과 생성 입력을 Validator로 검사합니다. 입력 제약만 점검할 때 사용합니다.": [
+    "Run the validator on saved and generated inputs in the selected range to check only input constraints.",
+    "入力制約のみを確認するときは、選択範囲の登録済み入力と生成入力を Validator で検査します。",
+    "如只需检查输入约束，用 Validator 检查所选范围内已登记和生成的输入。"
+  ],
+  "작업 사본에 반영": [
+    "Apply to working copy",
+    "作業コピーに反映",
+    "应用到工作副本"
+  ],
+  "실행 결과에서 미반영 결과를 적용합니다. 자동 반영을 켜면 성공한 생성 결과가 작업 사본에 들어갑니다. 실행 이후 작업 자료가 바뀌었다면 최신 자료로 다시 실행하세요.": [
+    "Apply pending results from Runs or enable automatic application after successful generation. Rerun with the latest files if they have changed since the run.",
+    "実行結果から未反映の結果を適用します。自動反映を有効にすると生成成功時に反映されます。実行後に資料が変わった場合は最新の内容で再実行します。",
+    "在运行结果中应用待处理结果，或启用自动应用以在生成成功后写入工作副本。如运行后资料有变，请用最新资料重新运行。"
+  ],
+  "그룹 관리 · 서브태스크와 부분 점수": [
+    "Groups, subtasks and partial scores",
+    "グループ・サブタスク・部分点",
+    "分组、子任务与部分分"
+  ],
+  "조건별로 테스트를 묶고 배점과 의도한 판정을 검증합니다.": [
+    "Group tests by condition and verify scores and expected verdicts.",
+    "条件別にテストをまとめ、配点と想定判定を検証します。",
+    "按条件将测试分组，验证分值和预期判定。"
+  ],
+  "그룹 관리 · 서브태스크": [
+    "Manage groups and subtasks",
+    "グループ管理とサブタスク",
+    "管理分组与子任务"
+  ],
+  "문제 개요에서 부분 점수를 켜고, 테스트의 그룹 관리에서 서브태스크와 배점을 등록합니다.": [
+    "Enable partial scoring in Overview and assign subtasks and scores in test group settings.",
+    "概要で部分点を有効にし、テストのグループ管理でサブタスクと配点を登録します。",
+    "在概览中启用部分分，并在测试的分组管理中添加子任务和分值。"
+  ],
+  "테스트에 그룹 지정": [
+    "Assign groups to tests",
+    "テストにグループを指定",
+    "为测试分配分组"
+  ],
+  "각 테스트에 그룹을 배정합니다. 생성 스크립트의 group 지정과 직접 등록 테스트의 그룹을 함께 확인합니다.": [
+    "Assign each test to a group. Check both script group directives and manually assigned groups.",
+    "各テストにグループを割り当て、スクリプトの group 指定と手動登録したグループを確認します。",
+    "为每个测试分配分组。核对脚本中的 group 指令和手动指定的分组。"
+  ],
+  "부분 점수 안내 · 전체 검증": [
+    "Partial scoring and full verification",
+    "部分点の説明と全体検証",
+    "部分分说明与完整验证"
+  ],
+  "서브태스크 조건과 배점을 지문에 작성합니다. 전체 검증에서 풀이별 그룹 판정과 점수가 설계대로 나오는지 확인합니다.": [
+    "Document subtask constraints and points. Run full verification to check each solution’s group verdicts and scores.",
+    "問題文にサブタスクの条件と配点を書き、全体検証で解答ごとのグループ判定と得点を確認します。",
+    "在题面中写明子任务条件和分值。通过完整验证检查各解法的分组判定和分数。"
+  ],
+  "풀이 검증과 실행 결과": [
+    "Verification and results",
+    "解答の検証と実行結果",
+    "解法验证与运行结果"
+  ],
+  "풀이를 검증하고 반례 찾기": [
+    "Verify solutions and find counterexamples",
+    "解答の検証と反例探し",
+    "验证解法并寻找反例"
+  ],
+  "풀이, 단일 검증, 전체 검증, 실행 결과, 스트레스 테스트의 사용법입니다.": [
+    "Learn how to use solutions, single and full verification, run results and stress testing.",
+    "解答、単体検証、全体検証、実行結果、ストレステストの使い方を紹介します。",
+    "了解解题代码、单独验证、完整验证、运行结果和压力测试的用法。"
+  ],
+  "풀이 · Main과 기대 판정 태그": [
+    "Solutions · Main and expected verdict tags",
+    "解答・Main と想定判定タグ",
+    "解法 · Main 与预期判定标签"
+  ],
+  "정답 기준과 실패해야 할 풀이를 등록합니다.": [
+    "Add a reference solution and solutions that should fail.",
+    "基準解と失敗するはずの解答を登録します。",
+    "添加标准解法和预期失败的解法。"
+  ],
+  "새 파일 · 기존 파일에서 선택": [
+    "New file or existing file",
+    "新規ファイルと既存ファイル",
+    "新建文件或选择已有文件"
+  ],
+  "풀이를 새로 작성하거나 업로드합니다. 파일 · 리소스에 이미 올린 소스는 기존 파일에서 선택할 수 있습니다.": [
+    "Write or upload a solution, or select source code already in Files and resources.",
+    "解答を作成、アップロード、またはファイルとリソースにあるソースから選択します。",
+    "编写或上传解题代码，也可以选择文件与资源中已有的源码。"
+  ],
+  "MA는 기대 출력 생성에 사용할 기준 정답입니다. OK 풀이에는 검증 범위의 정답 통과를 기대합니다.": [
+    "MA generates expected outputs. OK solutions should pass every selected test.",
+    "MA は正解出力を生成する基準解です。OK は検証範囲の全テストに通る想定です。",
+    "MA 是生成标准输出的参考解法。OK 应通过所选范围内的所有测试。"
+  ],
+  "오답·시간 초과·메모리 초과·런타임 오류·출력 형식 오류를 기대하는 풀이에 지정합니다. 검증 화면에서 기대 판정과 실제 판정을 비교합니다.": [
+    "Tag solutions expected to give a wrong answer, exceed time or memory, crash or produce malformed output. Compare expected and actual verdicts during verification.",
+    "誤答、時間超過、メモリ超過、実行時エラー、出力形式エラーを想定する解答に指定します。検証画面で想定と実際の判定を比較します。",
+    "为预期答案错误、超时、超内存、运行错误或输出格式错误的解法设置标签。在验证页面对比预期和实际判定。"
+  ],
+  "RJ는 정답 외 판정, TO는 정답 또는 시간 초과, TM은 시간 또는 메모리 초과를 허용합니다. NR은 실행에서 제외하고 소스만 보관합니다.": [
+    "RJ allows any non-accepted verdict, TO accepts a pass or timeout and TM accepts time or memory limit exceeded. NR keeps the source without running it.",
+    "RJ は正解以外、TO は正解または時間超過、TM は時間またはメモリ超過を許容します。NR は実行せずソースのみ保存します。",
+    "RJ 允许通过以外的判定，TO 允许通过或超时，TM 允许超时或超内存。NR 仅保留源码，不执行。"
+  ],
+  "그룹별 기대 판정": [
+    "Expected verdicts by group",
+    "グループ別の想定判定",
+    "分组预期判定"
+  ],
+  "특정 세트나 그룹에서 다른 판정이 나와야 하면 기대 판정 조건을 추가합니다. 예를 들어 작은 서브태스크만 정답인 풀이를 구분할 수 있습니다.": [
+    "Add a condition if a set or group should get a different verdict, for example when a solution passes only small subtasks.",
+    "小さいサブタスクだけに通る解答など、特定のセットやグループで判定が異なる場合は条件を追加します。",
+    "若特定测试集或分组应有不同判定，请添加条件，例如仅能通过小规模子任务的解法。"
+  ],
+  "단일 검증 · 임시 코드 하나만 실행": [
+    "Single verification · Run one draft",
+    "単体検証・仮のコードを実行",
+    "单独验证 · 运行一份临时代码"
+  ],
+  "등록한 풀이를 건드리지 않고 코드 한 개를 확인한 뒤 결과에서 보관을 결정합니다.": [
+    "Try one program without changing saved solutions. Decide whether to keep it after seeing the results.",
+    "登録済みの解答を変えずにコードを一つ試し、結果を見て保存するか決めます。",
+    "在不改动已有解法的情况下测试一份代码，根据结果决定是否保留。"
+  ],
+  "코드 파일 불러오기 · 파일명 · 언어": [
+    "Load code, filename and language",
+    "ソースの読み込み・ファイル名・言語",
+    "加载代码、文件名与语言"
+  ],
+  "파일을 끌어 놓거나 코드를 붙여넣습니다. 불러온 파일의 이름·확장자를 확인하고 지원되는 채점 언어를 선택합니다. .py는 Python 또는 PyPy, .java는 Java 8 호환·17·21·25, .cpp는 C++ 표준을 선택합니다. JavaScript·TypeScript·C#·Go·Rust도 지원합니다.": [
+    "Drop a file or paste code. Check the name and extension. Choose Python or PyPy for .py, Java 8 compatibility, 17, 21 or 25 for .java and a C++ standard for .cpp. JavaScript, TypeScript, C#, Go and Rust are also supported.",
+    "ファイルをドロップするかコードを貼り付け、名前と拡張子を確認します。.py は Python か PyPy、.java は Java 8 互換・17・21・25、.cpp は C++ 規格を選びます。JavaScript、TypeScript、C#、Go、Rust にも対応しています。",
+    "拖入文件或粘贴代码，检查文件名和扩展名。.py 选择 Python 或 PyPy，.java 选择 Java 8 兼容版、17、21 或 25，.cpp 选择 C++ 标准。也支持 JavaScript、TypeScript、C#、Go 和 Rust。"
+  ],
+  "Java · Kotlin 확인": [
+    "Check Java and Kotlin",
+    "Java と Kotlin の確認",
+    "检查 Java 和 Kotlin"
+  ],
+  "Java의 공개 클래스와 파일명은 일치시킵니다. Kotlin은 최상위 main 함수를 작성합니다. 화면의 실행 파일명과 선택한 언어를 확인하세요.": [
+    "Match the public Java class to the filename. Use a top-level main in Kotlin. Check the displayed executable name and language.",
+    "Java の公開クラス名とファイル名を一致させます。Kotlin はトップレベルの main を記述します。実行ファイル名と言語を確認します。",
+    "Java 公共类名须与文件名一致。Kotlin 请编写顶层 main 函数。确认页面显示的可执行文件名和语言。"
+  ],
+  "검증 자료와 테스트 범위": [
+    "Revision and test range",
+    "検証対象とテスト範囲",
+    "验证版本与测试范围"
+  ],
+  "내 작업 사본 또는 커밋된 리비전을 고릅니다. 한 세트만 선택한 때는 테스트 번호나 범위를 지정할 수 있습니다.": [
+    "Choose your working copy or a committed revision. With one set you can specify test numbers or ranges.",
+    "作業コピーかコミット済みリビジョンを選びます。単一セットならテスト番号や範囲を指定できます。",
+    "选择工作副本或已提交的版本。只选一个测试集时可指定测试编号或范围。"
+  ],
+  "이 코드만 검증": [
+    "Verify only this code",
+    "このコードだけを検証",
+    "仅验证此代码"
+  ],
+  "기대 판정을 선택해 실행합니다. 기대 판정과 일치한 결과는 실행 결과에서 내 풀이에 추가하거나 버릴 수 있고, 공유하려면 커밋합니다.": [
+    "Choose the expected verdict and run. When it matches, add the code to your solutions or discard it from Results. Commit to share it.",
+    "想定判定を選んで実行します。一致した場合は実行結果から解答に追加または破棄できます。共有するにはコミットします。",
+    "选择预期判定并运行。符合预期后，可在结果页面添加到我的解法或丢弃。提交更改即可共享。"
+  ],
+  "전체 검증 · 등록 풀이와 테스트 선택": [
+    "Full verification · Select solutions and tests",
+    "全体検証・解答とテストの選択",
+    "完整验证 · 选择解法与测试"
+  ],
+  "정답과 의도된 오답을 같은 테스트로 실행해 준비 상태를 확인합니다.": [
+    "Run correct and intentionally incorrect solutions on the same tests to check readiness.",
+    "正解と意図的な誤答を同じテストで実行して準備状況を確認します。",
+    "使用同一批测试运行正确和故意写错的解法，检查准备情况。"
+  ],
+  "실행할 자료 · 풀이 · 테스트 세트": [
+    "Revision, solutions and test sets",
+    "実行対象・解答・テストセット",
+    "运行版本、解法与测试集"
+  ],
+  "검증할 작업 사본이나 커밋된 리비전과 등록 풀이를 고릅니다. 여러 세트 전체 또는 한 세트의 번호 범위를 선택합니다.": [
+    "Choose the working copy or a committed revision and saved solutions. Run whole sets or a range within one set.",
+    "作業コピーまたはコミット済みリビジョンと登録解答を選びます。複数セット全体か、単一セットの番号範囲を選択できます。",
+    "选择工作副本或已提交版本和已有解法。可选择多个完整测试集，或单个测试集中的编号范围。"
+  ],
+  "전체 풀이 검증 시작 · 선택 범위 검증 시작": [
+    "Verify all solutions or the selection",
+    "全解答または選択範囲を検証",
+    "验证全部解法或所选范围"
+  ],
+  "공유 폴더에서 문제를 선택해 일괄 내보낼 수 있습니다. 개별 문제의 패키지 권한과 준비 상태를 확인하세요.": [
+    "Select problems in a shared folder for bulk export. Check packaging permission and readiness for each problem.",
+    "共有フォルダの問題を選び一括出力できます。各問題のパッケージ権限と準備状況を確認します。",
+    "选择共享文件夹中的题目批量导出。请逐题检查打包权限和准备状态。"
+  ],
+  "패키지와 대회 등록": [
+    "Packages and contest registration",
+    "パッケージとコンテスト登録",
+    "打包与添加到比赛"
+  ],
+  "참가 자료를 공개하고 문제 전달하기": [
+    "Publish files and send a problem",
+    "資料の公開と問題の送信",
+    "公开资料并发送题目"
+  ],
+  "공개 자료와 패키지 메뉴에서 참가자에게 공개할 파일과 대회에 전달할 버전을 결정합니다.": [
+    "Choose which files contestants can access in Public materials and which revision to send in Packages.",
+    "公開資料で参加者向けのファイルを、パッケージでコンテストに送る版を選びます。",
+    "在公开资料中选择选手可见的文件，在题目包中决定发送到比赛的版本。"
+  ],
+  "공개 자료 · 참가자용 파일 묶음": [
+    "Public materials · Files for contestants",
+    "公開資料・参加者向けファイル",
+    "公开资料 · 选手文件包"
+  ],
+  "스타터 코드, 예제 파일처럼 참가자에게 배포할 자료를 관리합니다.": [
+    "Manage starter code, sample files and other downloads for contestants.",
+    "参加者に配布するひな形コードやサンプルファイルを管理します。",
+    "管理发给选手的初始代码、样例文件等资料。"
+  ],
+  "자료 묶음 추가": ["Add a file bundle", "資料セットの追加", "添加资料包"],
+  "파일 · 리소스에 먼저 자료를 올리고 공개 자료에서 자료 묶음 이름과 공개 시점을 정합니다.": [
+    "Upload files under Files and resources, then set the bundle name and release time under Public materials.",
+    "ファイルとリソースにアップロードし、公開資料でセット名と公開時刻を設定します。",
+    "先在文件与资源中上传文件，再在公开资料中设置资料包名称和公开时间。"
+  ],
+  "포함 파일 선택": ["Select files", "ファイルを選択", "选择包含的文件"],
+  "참가자에게 전달할 파일을 선택합니다. 원본 테스트나 내부 풀이가 함께 포함됐는지 저장 전에 검토합니다.": [
+    "Select files for contestants. Before saving, check that private tests and internal solutions are excluded.",
+    "配布ファイルを選び、保存前に非公開テストや内部解答が含まれていないか確認します。",
+    "选择发给选手的文件。保存前请确认未误选原始测试或内部解法。"
+  ],
+  "작업 사본 저장 · 커밋": [
+    "Save and commit",
+    "保存とコミット",
+    "保存工作副本并提交"
+  ],
+  "공개 자료 구성을 공유 리비전에 반영하고 패키지를 갱신합니다.": [
+    "Commit the public file settings to a shared revision and update the package.",
+    "公開資料の設定を共有リビジョンに反映し、パッケージを更新します。",
+    "将公开资料配置提交到共享版本并更新题目包。"
+  ],
+  "패키지 · 검증 · ZIP 다운로드": [
+    "Packages · Verification and ZIP download",
+    "パッケージ・検証と ZIP の取得",
+    "题目包 · 验证与下载 ZIP"
+  ],
+  "확정한 공유 리비전을 ZOJ나 Polygon 호환 패키지로 묶습니다.": [
+    "Package a finalized shared revision in ZOJ or Polygon-compatible format.",
+    "確定した共有リビジョンを ZOJ 形式または Polygon 互換形式でまとめます。",
+    "将确定的共享版本打包成 ZOJ 或兼容 Polygon 的格式。"
+  ],
+  "형식, 지문 언어와 테스트 범위": [
+    "Format, statement language and test range",
+    "形式・問題文の言語・テスト範囲",
+    "格式、题面语言与测试范围"
+  ],
+  "커밋을 마친 뒤 패키지에서 내보낼 형식과 범위를 고릅니다. ZOJ 형식은 선택한 테스트 세트와 지문 언어를 사용합니다.": [
+    "After committing, select the export format and scope in Packages. ZOJ uses the selected test sets and statement languages.",
+    "コミット後にパッケージで出力形式と範囲を選びます。ZOJ 形式では選択したテストセットと問題文の言語を使います。",
+    "提交后在题目包中选择导出格式和范围。ZOJ 格式使用所选测试集和题面语言。"
+  ],
+  "패키지 준비": ["Prepare package", "パッケージ準備", "准备题目包"],
+  "같은 리비전과 조건의 기존 패키지가 있으면 재사용하고, 필요하면 새로 생성합니다.": [
+    "Reuse a package with the same revision and settings or generate one if needed.",
+    "同じリビジョンと条件のパッケージがあれば再利用し、必要なら新しく生成します。",
+    "如已有相同版本和设置的题目包则复用，必要时新建。"
+  ],
+  "패키지 생성 전 검증 · 다시 생성": [
+    "Verify before packaging or regenerate",
+    "生成前の検証と再生成",
+    "打包前验证与重新生成"
+  ],
+  "검증 옵션을 켜서 풀이·구성요소를 확인합니다. 재사용 대신 새 결과물을 만들려면 다시 생성 옵션을 선택합니다.": [
+    "Enable verification to check solutions and components. Choose regeneration for a fresh build.",
+    "検証を有効にして解答と構成要素を確認します。新しく作り直す場合は再生成を選びます。",
+    "启用验证以检查解法和组件。如需全新生成，请选择重新生成。"
+  ],
+  "완료된 패키지 작업을 선택하고 상단의 패키지 결과물에서 ZIP을 내려받습니다. 다른 채점 환경으로 전달할 때는 호환성 안내와 가져오기 결과를 확인합니다.": [
+    "Select a completed packaging job and download the ZIP from the results at the top. For other judges, check compatibility notes and import results.",
+    "完了したジョブを選択し、上部の成果物から ZIP を取得します。他の採点環境に送る場合は互換性の注意点と読み込み結果を確認します。",
+    "选择已完成的打包任务，从上方的产物中下载 ZIP。转到其他评测环境时，请查看兼容性提示和导入结果。"
+  ],
+  "문제집 공개 검토 요청": [
+    "Request publication in Problems",
+    "問題集への公開審査を申請",
+    "申请发布到题库"
+  ],
+  "현재 커밋을 검증한 ZOJ 형식 패키지를 실행 결과에서 엽니다. ZIP 결과물 아래에서 공개 검토를 요청하고, 내 공개 요청에서 승인 여부와 검토 의견을 확인합니다.": [
+    "Open the verified ZOJ package for the current commit in Results. Request review below the ZIP and check approval and comments under My requests.",
+    "実行結果から現コミットの検証済み ZOJ パッケージを開きます。ZIP の下で公開審査を申請し、自分の公開申請から承認状況とコメントを確認します。",
+    "在运行结果中打开当前提交已验证的 ZOJ 题目包。在 ZIP 下方申请公开审核，到我的公开申请查看审批情况和意见。"
+  ],
+  "대회 등록 · 기존 문제 업데이트": [
+    "Add or update a contest problem",
+    "コンテストへの登録と既存問題の更新",
+    "添加或更新比赛题目"
+  ],
+  "검증을 마친 ZOJ 패키지를 등록하거나 대회 문제의 버전을 갱신합니다.": [
+    "Register a verified ZOJ package or update an existing contest problem.",
+    "検証済み ZOJ パッケージを登録するか、既存のコンテスト問題を更新します。",
+    "添加已验证的 ZOJ 题目包，或更新已有比赛题目。"
+  ],
+  "대회 등록 · 업데이트": ["Register or update", "登録と更新", "添加与更新"],
+  "패키지 화면에서 검증이 완료된 ZOJ 형식 결과를 선택합니다. 이 작업에는 에디터의 ZOJ 전송 권한과 대상 대회의 문제 등록 권한이 필요합니다.": [
+    "Select a verified ZOJ package. You need ZOJ transfer permission in Editor and permission to add problems to the target contest.",
+    "検証済みの ZOJ パッケージを選びます。エディタの ZOJ 送信権限と対象コンテストの問題登録権限が必要です。",
+    "选择已验证的 ZOJ 题目包。需要编辑器中的 ZOJ 发送权限和目标比赛的添加题目权限。"
+  ],
+  "등록할 대회와 등록 방식": [
+    "Contest and registration mode",
+    "対象コンテストと登録方法",
+    "目标比赛与添加方式"
+  ],
+  "대상 대회를 고른 뒤 새 문제 등록 또는 기존 문제 업데이트를 선택합니다. 참가 유형과 문제 번호, 공개 범위 등 대회 설정을 확인합니다.": [
+    "Choose a contest and add a new problem or update an existing one. Check participation mode, problem number and visibility.",
+    "対象コンテストと新規登録または更新を選び、参加形式、問題番号、公開範囲を確認します。",
+    "选择目标比赛，再选择新增或更新已有题目。检查参赛方式、题号和可见范围。"
+  ],
+  "ZOJ 전송 기록 · 새 패키지로 업데이트": [
+    "Transfer history and package updates",
+    "ZOJ 送信履歴とパッケージ更新",
+    "ZOJ 发送记录与题目包更新"
+  ],
+  "어느 패키지를 전송했는지 확인합니다. 새 리비전 패키지로 대회 문제를 갱신할 때는 반영 항목과 영향 범위를 확인합니다.": [
+    "Check which package was sent. Before updating to a new revision, review what will change and who will be affected.",
+    "送信済みのパッケージを確認し、新しい版で更新するときは反映項目と影響範囲を確認します。",
+    "检查已发送的题目包。用新版本更新比赛题目时，先确认变更项和影响范围。"
+  ],
+  "문제 해결": ["Troubleshooting", "トラブルシューティング", "疑难解答"],
+  "막혔을 때 확인할 항목": [
+    "What to check when you get stuck",
+    "困ったときの確認事項",
+    "遇到问题时的检查项"
+  ],
+  "권한, 작업 자료, 판정과 패키지 문제를 점검하고 문의에 필요한 정보를 확인합니다.": [
+    "Check permissions, working files, verdicts and packages. Find out what to include in a support request.",
+    "権限、作業資料、判定、パッケージを確認し、問い合わせに必要な情報を整理します。",
+    "检查权限、工作资料、评测结果和题目包，了解联系支持时需要提供的信息。"
+  ],
+  "버튼이 비활성화되거나 메뉴가 다를 때": [
+    "Disabled buttons or missing menus",
+    "ボタンが無効・メニューが異なる場合",
+    "按钮不可用或菜单不一致"
+  ],
+  "협업 권한과 실행에 필요한 자료를 차례로 확인합니다.": [
+    "Check access first, then the files required for the operation.",
+    "共同作業権限と実行に必要な資料を順に確認します。",
+    "依次检查协作权限和运行所需资料。"
+  ],
+  "협업 권한 확인": [
+    "Check collaboration permissions",
+    "共同作業権限の確認",
+    "检查协作权限"
+  ],
+  "실행·반영·전송·구성원 관리의 권한은 각각 별도입니다. 문제 소유자나 폴더 구성원 관리자에게 필요한 권한을 요청합니다.": [
+    "Running, applying results, sending and managing members require separate permissions. Ask the problem owner or folder administrator for access.",
+    "実行、反映、送信、メンバー管理には個別の権限があります。問題の所有者かフォルダの管理者に依頼してください。",
+    "运行、应用结果、发送和成员管理权限相互独立。请向题目所有者或文件夹管理员申请所需权限。"
+  ],
+  "현재 자료와 구성요소 확인": [
+    "Check current files and components",
+    "現在の資料と構成要素の確認",
+    "检查当前资料与组件"
+  ],
+  "개요의 필수 준비 항목, Main 풀이와 Validator 지정, 테스트 범위, 커밋한 리비전을 확인합니다. 실행 화면에 표시된 안내를 먼저 해결합니다.": [
+    "Check required items in Overview, Main, Validator, the test range and the committed revision. Address messages on the run screen first.",
+    "概要の必須項目、Main と Validator の指定、テスト範囲、コミット済みの版を確認します。実行画面の指摘から対応してください。",
+    "检查概览中的必备项、Main 和 Validator 设置、测试范围与已提交版本。优先处理运行页面的提示。"
+  ],
+  "채점 결과가 예상과 다를 때": [
+    "Unexpected verdicts",
+    "判定が想定と異なる場合",
+    "判定不符合预期"
+  ],
+  "오류가 난 단계와 테스트를 찾아 비교합니다.": [
+    "Locate the failing step and test and compare the results.",
+    "失敗した段階とテストを特定し、結果を比較します。",
+    "找到出错的步骤和测试并对比结果。"
+  ],
+  "실행 자료와 언어": [
+    "Revision and language",
+    "実行資料と言語",
+    "运行资料与语言"
+  ],
+  "어느 리비전이나 작업 사본을 어떤 언어로 검증했는지 확인합니다. Java 클래스명, Kotlin main, C/C++ 표준 헤더의 대소문자도 점검합니다.": [
+    "Check the revision or working copy and language used. Check Java class names, Kotlin main and capitalization of C/C++ standard headers.",
+    "検証した版または作業コピーと言語を確認します。Java のクラス名、Kotlin の main、C/C++ 標準ヘッダーの大文字小文字も確認します。",
+    "确认验证所用的版本或工作副本及语言。检查 Java 类名、Kotlin 的 main 和 C/C++ 标准头文件的大小写。"
+  ],
+  "테스트별 증거": ["Test details", "テストごとの詳細", "各测试详情"],
+  "오류가 난 테스트의 입력·기대 출력·실제 출력과 CPU·메모리 값을 확인합니다. 컴파일 오류는 해당 실행의 컴파일 메시지에서 시작합니다.": [
+    "Inspect input, expected and actual output, CPU time and memory on the failed test. For compile errors, start with the compiler messages.",
+    "失敗したテストの入力、正解出力、実際の出力、CPU 時間、メモリを調べます。コンパイルエラーはコンパイラのメッセージから確認します。",
+    "检查失败测试的输入、标准输出、实际输出、CPU 时间和内存。编译错误请先查看编译信息。"
+  ],
+  "문제를 보완하고 다시 검증": [
+    "Improve and verify again",
+    "問題の修正と再検証",
+    "完善题目并重新验证"
+  ],
+  "입력 제약과 기대 판정을 확인하고 필요한 반례를 추가합니다. 제출 대상의 실행 환경에서 최종 제한을 함께 확인하세요.": [
+    "Review input constraints and expected verdicts. Add counterexamples and confirm final limits in the target environment.",
+    "入力制約と想定判定を確認し、反例を追加します。提出先の実行環境でも最終的な制限を確認します。",
+    "检查输入约束和预期判定，补充反例，并核对目标运行环境的最终限制。"
+  ],
+  "에디터 문의에 필요한 정보": [
+    "Contacting Editor support",
+    "エディタへの問い合わせに必要な情報",
+    "联系编辑器支持所需的信息"
+  ],
+  "문제 화면과 실행 조건을 남겨 확인할 수 있게 합니다.": [
+    "Include the problem page and run settings so support can investigate.",
+    "調査できるように問題の画面と実行条件を伝えます。",
+    "提供题目页面和运行条件，便于排查。"
+  ],
+  "문제 주소와 메뉴": [
+    "Problem link and menu",
+    "問題の URL とメニュー",
+    "题目链接与菜单"
+  ],
+  "문제 이름 또는 주소, 작업 탭, 실행 자료와 리비전을 적습니다.": [
+    "Include the name or URL, work tab, files used and revision.",
+    "問題名または URL、作業タブ、実行資料、リビジョンを記載します。",
+    "注明题目名称或链接、工作选项卡、运行资料及版本。"
+  ],
+  "실행 기록과 재현 순서": [
+    "Run ID and steps to reproduce",
+    "実行番号と再現手順",
+    "运行编号与复现步骤"
+  ],
+  "실행 기록 번호, 결과 메시지, 수행한 순서를 전달합니다. 패키지 문제라면 형식과 내보내기 조건도 적습니다.": [
+    "Share the run ID, result message and steps taken. For package issues, include the format and export settings.",
+    "実行番号、結果メッセージ、操作手順を伝えます。パッケージの問題なら形式と出力条件も記載します。",
+    "提供运行编号、结果信息和操作步骤。若涉及题目包，还请附上格式和导出设置。"
+  ],
+  "제작 순서": ["Workflow", "作問の流れ", "出题流程"],
+  "처음부터 대회 등록까지": [
+    "From the first draft to a contest",
+    "作問からコンテストへの登録まで",
+    "从创建题目到加入比赛"
+  ],
+  "새 문제를 만들거나 기존 패키지를 가져온 뒤, 이 순서로 문제를 완성하세요.": [
+    "Create a problem or import a package, then follow these steps.",
+    "問題を新規作成するか既存のパッケージを読み込み、次の手順で仕上げます。",
+    "新建题目或导入已有的题目包，然后按以下步骤完成出题。"
+  ],
+  "문제 제작 흐름": [
+    "How to prepare a problem",
+    "問題ができるまで",
+    "如何准备一道题"
+  ],
+  "지문과 채점 기준을 정하고, 입력과 풀이를 검증한 뒤 공유 리비전으로 내보냅니다.": [
+    "Write the statement, set the judging rules, verify inputs and solutions, then export a shared revision.",
+    "問題文と採点基準を決め、入力と解答を検証して、共有リビジョンから出力します。",
+    "编写题面，设置评测规则，验证输入和题解代码，再导出共享版本。"
+  ],
+  "개요와 지문": ["Overview and statement", "概要と問題文", "概览与题面"],
+  "문제 이름·시간·메모리 제한을 정하고 언어별 지문, 입력 형식, 출력 형식을 작성합니다.": [
+    "Set the name and time and memory limits. Write the statement and input and output formats in each language.",
+    "問題名、時間制限、メモリ制限を設定し、各言語で問題文と入出力形式を記述します。",
+    "设置题目名称、时间限制和内存限制，为每种语言编写题面及输入输出格式。"
+  ],
+  "파일과 풀이": ["Files and solutions", "ファイルと解答", "文件与解题代码"],
+  "Validator와 생성기를 준비합니다. 필요하면 Checker를 지정하고, 풀이에서 기대 출력을 만들 Main과 검증에 사용할 정답·오답 풀이를 등록합니다.": [
+    "Prepare a validator and generator. Set a checker if needed. Under Solutions, add Main to produce expected outputs and add correct and incorrect solutions for testing.",
+    "Validator と生成器を用意し、必要に応じて Checker を指定します。解答には、正解出力を作る Main と検証用の正解・誤答を登録します。",
+    "准备输入验证器和生成器，按需指定检查器。在解题代码中添加用于生成标准输出的 Main，以及用于验证的正确和错误解法。"
+  ],
+  "테스트 · 생성 스크립트": [
+    "Tests and generation scripts",
+    "テストと生成スクリプト",
+    "测试与生成脚本"
+  ],
+  "예제, 경계값, 최대 크기, 놓치기 쉬운 반례를 등록합니다. 입력·정답 생성을 실행해 결과를 작업 사본에 반영합니다.": [
+    "Add examples, boundary cases, maximum sizes and tricky counterexamples. Generate inputs and answers and apply them to your working copy.",
+    "サンプル、境界値、最大サイズ、見落としやすい反例を登録します。入力と正解を生成し、作業コピーに反映します。",
+    "添加样例、边界值、最大规模数据和容易遗漏的反例。生成输入和答案并应用到工作副本。"
+  ],
+  "전체 검증과 문제 미리보기": [
+    "Full verification and preview",
+    "全体検証と問題プレビュー",
+    "完整验证与题目预览"
+  ],
+  "테스트마다 정답 풀이가 통과하고 의도한 오답 풀이가 기대한 판정을 받는지 확인합니다. 참가자 화면에서 지문·예제·그림을 읽어 봅니다.": [
+    "Check that correct solutions pass every test and wrong ones get the expected verdicts. Preview the statement, examples and figures as a contestant.",
+    "正解が全テストを通り、意図的な誤答が想定どおりに判定されることを確認します。参加者画面で問題文、サンプル、図も確認します。",
+    "检查正确解法能否通过所有测试，错误解法的评测结果是否符合预期。以选手身份预览题面、样例和图片。"
+  ],
+  "커밋과 패키지": [
+    "Commit and package",
+    "コミットとパッケージ",
+    "提交更改与打包"
+  ],
+  "완성한 자료를 커밋하고 패키지에서 형식과 검증 여부를 선택합니다. 검증된 ZOJ 패키지를 대회에 전송하거나 문제집 공개를 요청할 수 있습니다.": [
+    "Commit your changes. In Packages, choose a format and whether to verify. You can send a verified ZOJ package to a contest or request publication in Problems.",
+    "変更をコミットし、パッケージ画面で形式と検証の有無を選択します。検証済みの ZOJ パッケージはコンテストに送信するか、問題集への公開を申請できます。",
+    "提交更改，在题目包页面选择格式和是否验证。验证后的 ZOJ 题目包可发送到比赛，或申请发布到题库。"
+  ],
+  "내 문제 · 새 문제 · 패키지 가져오기": [
+    "My problems · New problem · Import package",
+    "自分の問題・新しい問題・パッケージの読み込み",
+    "我的题目 · 新题目 · 导入题目包"
+  ],
+  "문제를 만들고 폴더로 정리하거나, 기존 패키지에서 작업을 시작합니다.": [
+    "Create problems and organize them in folders, or start from an existing package.",
+    "問題を作ってフォルダに整理するか、既存のパッケージを読み込んで始めます。",
+    "创建题目并用文件夹整理，也可以从已有的题目包开始。"
+  ],
+  "새 문제": ["New problem", "新しい問題", "新题目"],
+  "내 문제에서 이름과 기본 지문 언어를 정해 만듭니다. 공유 폴더를 선택했다면 그 폴더에 문제를 추가할 권한이 필요합니다.": [
+    "In My problems, choose a name and default statement language. You need permission to add problems to a shared folder.",
+    "「自分の問題」で名前と問題文の既定言語を選びます。共有フォルダに作成する場合は追加権限が必要です。",
+    "在“我的题目”中设置名称和默认题面语言。将题目添加到共享文件夹需要相应权限。"
+  ],
+  "패키지 가져오기": ["Import package", "パッケージの読み込み", "导入题目包"],
+  "문제 패키지 ZIP을 선택하거나 끌어다 놓습니다. 가져오기 결과에서 읽어 온 지문·테스트·파일과 확인이 필요한 항목을 점검합니다.": [
+    "Select or drop a ZIP file. Review the imported statements, tests and files and any items flagged for review.",
+    "ZIP ファイルを選択するかドロップします。読み込まれた問題文、テスト、ファイルと要確認の項目を確認します。",
+    "选择或拖入 ZIP 文件。检查已导入的题面、测试、文件以及待确认项。"
+  ],
+  "문제 검색 · 폴더 이동": [
+    "Find and move problems",
+    "問題の検索と移動",
+    "查找与移动题目"
+  ],
+  "검색창과 문제 분류로 목록을 좁힙니다. 문제 행의 폴더 이동 메뉴로 소속을 변경합니다.": [
+    "Narrow the list by keyword and category. Use the folder menu in a problem row to move it.",
+    "検索と分類で一覧を絞り込み、問題の行にあるフォルダ移動メニューで移動します。",
+    "按关键词和分类筛选，使用题目所在行的文件夹菜单移动题目。"
+  ],
+  "휴지통": ["Trash", "ゴミ箱", "回收站"],
+  "소유한 문제는 문제 개요에서 휴지통으로 이동할 수 있습니다. 내 문제의 휴지통에서 복원하거나, 선택한 문제를 영구 삭제할 수 있습니다. 휴지통 비우기는 검색 조건이나 페이지와 관계없이 내가 소유한 모든 휴지통 문제에 적용됩니다. 대회 전송 이력이 있거나 작업 중인 문제는 남습니다. 영구 삭제한 문제와 수정 이력은 복구할 수 없습니다.": [
+    "Move problems you own to Trash from Overview. In My problems, restore or permanently delete selected items. Emptying Trash affects all your deleted problems across pages and filters, except those sent to contests or still in use. Permanent deletion also removes revision history and cannot be undone.",
+    "所有する問題は概要からゴミ箱に移せます。「自分の問題」のゴミ箱で選択して復元または完全に削除できます。ゴミ箱を空にすると、検索条件やページを問わず自分の全削除済み問題が対象になります。コンテストに送信済みの問題や作業中の問題は残ります。完全に削除した問題と変更履歴は復元できません。",
+    "可在概览中将自己的题目移到回收站。在“我的题目”的回收站中可恢复或永久删除所选题目。清空回收站会处理自己在所有页面及筛选条件下的全部已删除题目，已发送到比赛或仍在处理中的题目除外。永久删除后，题目和修改历史均无法恢复。"
+  ],
+  "작업 사본 저장 · 커밋 · 업데이트": [
+    "Save, commit and update",
+    "作業コピーの保存・コミット・更新",
+    "保存工作副本、提交更改与更新"
+  ],
+  "내 작업과 팀이 공유하는 자료를 구분하고 새 변경을 가져옵니다.": [
+    "Keep your working copy separate from shared revisions and pull in team changes.",
+    "自分の作業とチームの共有内容を区別し、最新の変更を取り込みます。",
+    "区分个人工作副本与团队共享版本，并拉取最新更改。"
+  ],
+  "작업 사본 저장": ["Save working copy", "作業コピーの保存", "保存工作副本"],
+  "현재 화면의 변경을 개인 작업 사본에 저장합니다. 상단의 ‘저장하지 않은 변경’과 ‘커밋하지 않은 변경’으로 상태를 구분합니다.": [
+    "Save edits on this screen to your working copy. The header distinguishes unsaved changes from uncommitted ones.",
+    "この画面の変更を自分の作業コピーに保存します。上部で未保存の変更と未コミットの変更を区別できます。",
+    "将当前页面的修改保存到个人工作副本。顶部会区分未保存和未提交的修改。"
+  ],
+  "커밋": ["Commit", "コミット", "提交更改"],
+  "변경 내역을 확인하고 메시지를 작성해 공유 리비전에 반영합니다. 팀원은 이 리비전을 업데이트로 가져올 수 있습니다.": [
+    "Review the changes and enter a message to create a shared revision. Teammates can get it with Update.",
+    "変更を確認し、メッセージを入力して共有リビジョンに反映します。チームメンバーは更新操作で取り込めます。",
+    "检查修改并填写说明，生成共享版本。队友可通过更新获取该版本。"
+  ],
+  "업데이트": ["Update", "更新", "更新"],
+  "공유 최신 리비전을 가져옵니다. 같은 항목을 서로 바꿨다면 충돌 해결 화면에서 반영할 값을 선택합니다.": [
+    "Get the latest shared revision. If you both changed the same item, choose which value to keep in conflict resolution.",
+    "最新の共有リビジョンを取得します。同じ項目を複数人が変更した場合は、競合解決画面で採用する値を選びます。",
+    "获取最新共享版本。多人修改了同一项时，在冲突解决页面选择要保留的值。"
+  ],
+  "작업 사본 되돌리기": [
+    "Reset working copy",
+    "作業コピーを元に戻す",
+    "重置工作副本"
+  ],
+  "작업 메뉴 하단에서 확인 후 개인 작업 사본을 초기화합니다. 보관할 변경은 먼저 저장하고 커밋하세요.": [
+    "Confirm the reset at the bottom of the work menu. Save and commit any changes you want to keep first.",
+    "作業メニュー下部で確認して作業コピーを初期化します。残したい変更は先に保存してコミットしてください。",
+    "在工作菜单底部确认重置个人工作副本。请先保存并提交要保留的更改。"
+  ],
+  "문제 작성": ["Write a problem", "問題を作成", "编写题目"],
+  "문제 설정, 지문과 채점 구성요소": [
+    "Problem settings, statement and judging components",
+    "問題設定、問題文と採点用プログラム",
+    "题目设置、题面与评测组件"
+  ],
+  "작업 메뉴의 개요, 지문, 파일 · 리소스, Checker, Validator와 Interactor를 살펴봅니다.": [
+    "Explore Overview, Statement, Files and resources, Checker, Validator and Interactor.",
+    "作業メニューの概要、問題文、ファイルとリソース、Checker、Validator、Interactor を確認します。",
+    "了解概览、题面、文件与资源、Checker、Validator 和 Interactor。"
+  ],
+  "개요 · 시간·메모리 제한과 준비 상태": [
+    "Overview · Limits and readiness",
+    "概要・時間とメモリの制限、準備状況",
+    "概览 · 时空限制与准备状态"
+  ],
+  "채점 기준을 정하고, 패키지 준비 목록과 지문 제약 비교를 읽습니다.": [
+    "Set judging rules, review the package checklist and compare constraints with the statement.",
+    "採点基準を設定し、パッケージの準備項目と問題文の制約を確認します。",
+    "设置评测规则，查看打包清单并核对题面约束。"
+  ],
+  "기본 정보": ["Basic information", "基本情報", "基本信息"],
+  "문제 이름과 공통 시간·메모리 제한을 입력합니다. 부분 점수와 특별 채점 방식은 문제 설정에서 켭니다.": [
+    "Enter a name and default time and memory limits. Enable partial scoring and special judging in problem settings.",
+    "問題名と共通の時間・メモリ制限を入力します。部分点や特殊採点は問題設定で有効にします。",
+    "输入题目名称和默认时空限制。在题目设置中启用部分分和特殊评测。"
+  ],
+  "언어별 시간·메모리 제한": [
+    "Limits by language",
+    "言語別の時間・メモリ制限",
+    "分语言设置时空限制"
+  ],
+  "언어 행에서 바꾼 항목은 해당 언어의 모든 버전에 적용됩니다. Python에는 PyPy도 포함됩니다. 특정 버전만 바꾸려면 ‘버전별 설정’을 펼칩니다. 시간이 자동 보정되는 언어는 ‘자동 보정 끄기’를 먼저 선택합니다.": [
+    "A language row affects every version, including PyPy for Python. Expand version settings to edit a single version. Turn off automatic adjustment first if enabled.",
+    "言語行の設定は全バージョンに適用され、Python には PyPy も含まれます。個別に変更するにはバージョン別設定を開きます。自動補正が有効な場合は先に解除します。",
+    "语言行的设置适用于全部版本，Python 还包括 PyPy。只改一个版本时展开版本设置。如已启用自动调整，请先关闭。"
+  ],
+  "패키지 준비 상태": [
+    "Package readiness",
+    "パッケージの準備状況",
+    "打包准备状态"
+  ],
+  "필수 항목부터 해결합니다. 지문, Main, Validator와 테스트 등 빠진 항목은 연결된 작업 탭으로 이동해 채웁니다.": [
+    "Start with required items. Follow the links to add missing statements, Main, validators or tests.",
+    "必須項目から対応し、リンク先のタブで不足している問題文、Main、Validator、テストなどを追加します。",
+    "先处理必填项。通过链接前往对应选项卡补齐题面、Main、Validator 和测试等。"
+  ],
+  "문제 메모 · 제약 비교": [
+    "Notes and constraint comparison",
+    "問題メモと制約の比較",
+    "题目备注与约束对比"
+  ],
+  "제작 중 논의할 사항은 문제 메모에 저장합니다. 제약 비교 보고서에서는 지문 수식과 Validator 범위를 대조하고 수동 확인 항목의 원문을 엽니다.": [
+    "Save discussion points in Notes. Compare formulas in the statement with validator ranges in the report. Open the source for items requiring manual review.",
+    "相談事項は問題メモに保存します。比較レポートで問題文の数式と Validator の範囲を照合し、手動確認が必要な項目は原文を開きます。",
+    "将待讨论事项记入题目备注。在对比报告中核对题面公式和 Validator 的范围，打开需手动确认的原文。"
+  ],
+  "지문 · 번역 · 수식과 이미지": [
+    "Statements, translations, formulas and images",
+    "問題文・翻訳・数式・画像",
+    "题面、翻译、公式与图片"
+  ],
+  "언어별 지문을 쓰고 표시 형태를 확인합니다.": [
+    "Write and preview each language version.",
+    "各言語で問題文を作成し、表示を確認します。",
+    "编写并预览各语言版本的题面。"
+  ],
+  "언어 추가 · 공통 지문": [
+    "Add a language or link a shared statement",
+    "言語の追加と共通問題文",
+    "添加语言与共用题面"
+  ],
+  "언어별 제목, 본문, 입출력, 부분 점수, 노트와 해설을 작성합니다. 공통 지문을 연결하고 번역 기준 언어를 정할 수 있습니다.": [
+    "Write the title, text, input, output, partial scoring, notes and editorial for each language. Link a shared statement and choose a source language for translations.",
+    "各言語で題名、本文、入出力、部分点、注記、解説を記述します。共通問題文のリンクや翻訳元言語の指定もできます。",
+    "为各语言填写标题、正文、输入输出、部分分、提示与题解。可关联共用题面并指定翻译源语言。"
+  ],
+  "편집만 보기 · 미리보기 함께 보기": [
+    "Editor only or side-by-side preview",
+    "編集のみ・プレビュー併用",
+    "仅编辑或并排预览"
+  ],
+  "편집 화면과 렌더링 결과를 전환합니다. Markdown 표와 LaTeX 수식은 미리보기에서 읽어 보세요.": [
+    "Switch views and check Markdown tables and LaTeX formulas in the preview.",
+    "表示を切り替え、プレビューで Markdown の表や LaTeX 数式を確認します。",
+    "切换视图，在预览中检查 Markdown 表格和 LaTeX 公式。"
+  ],
+  "이미지 삽입": ["Insert an image", "画像の挿入", "插入图片"],
+  "이미지를 편집기에 끌어 놓거나 붙여넣습니다. 이미지 옵션에서 가로 크기와 왼쪽·가운데·오른쪽 정렬을 지정합니다.": [
+    "Drop or paste an image into the editor. Set its width and align it left, center or right in image options.",
+    "画像をドロップまたは貼り付け、画像設定で幅と左・中央・右揃えを指定します。",
+    "将图片拖入或粘贴到编辑器，在图片选项中设置宽度和左对齐、居中或右对齐。"
+  ],
+  "예제 입출력 추가하기": [
+    "Add sample input and output",
+    "入出力例の追加",
+    "添加输入输出样例"
+  ],
+  "테스트 화면으로 이동합니다. 해당 테스트에 ‘지문 예제’를 표시하면 지문 예제로 노출됩니다.": [
+    "In Tests, mark a test as a statement example to show it in the statement.",
+    "テスト画面で「問題文のサンプル」に指定すると問題文に表示されます。",
+    "在测试页面将对应测试标为题面样例，即可显示在题面中。"
+  ],
+  "HTML · PDF 렌더링": [
+    "Render HTML or PDF",
+    "HTML・PDF の生成",
+    "渲染 HTML 或 PDF"
+  ],
+  "현재 자료로 렌더링을 요청하고 실행 결과에서 생성된 파일을 내려받습니다.": [
+    "Render the current content and download the generated file from the run results.",
+    "現在の内容で生成し、実行結果からファイルを取得します。",
+    "用当前内容发起渲染，从运行结果下载生成的文件。"
+  ],
+  "파일 · 리소스 · 생성기와 공용 헤더": [
+    "Files, resources, generators and shared headers",
+    "ファイル・リソース・生成器・共通ヘッダー",
+    "文件、资源、生成器与公共头文件"
+  ],
+  "소스, 지문 이미지와 보조 파일을 추가하고 역할을 지정합니다.": [
+    "Add source files, statement images and supporting files. Assign their roles.",
+    "ソース、問題文の画像、補助ファイルを追加し、役割を指定します。",
+    "添加源文件、题面图片和辅助文件，并指定用途。"
+  ],
+  "새 파일 · 파일 선택": [
+    "New file or choose files",
+    "新規ファイル・ファイル選択",
+    "新建或选择文件"
+  ],
+  "직접 소스를 작성하거나 파일을 선택합니다. 여러 파일은 업로드 영역에 함께 끌어 놓을 수 있습니다.": [
+    "Write code or choose a file. Drop multiple files into the upload area together.",
+    "コードを記述するかファイルを選びます。複数のファイルをまとめてドロップできます。",
+    "直接编写代码或选择文件，也可以一次拖入多个文件。"
+  ],
+  "파일 설정": ["File settings", "ファイル設定", "文件设置"],
+  "파일을 열어 이름·언어·소스를 편집하고 생성기 등에서 사용할 역할을 지정합니다. 테스트 생성 명령의 첫 토큰은 등록한 생성기 이름입니다.": [
+    "Open a file to edit its name, language and source and assign a role such as generator. Start each generation command with the registered generator name.",
+    "ファイルを開き、名前、言語、ソースと生成器などの役割を設定します。生成コマンドの先頭には登録した生成器名を記述します。",
+    "打开文件编辑名称、语言和源码，指定生成器等用途。生成命令的首项应为已登记的生成器名称。"
+  ],
+  "다운로드 · 제거": ["Download or remove", "ダウンロードと削除", "下载或移除"],
+  "원본 파일을 받고, 필요 없는 파일은 작업 사본에서 제거합니다. 제거 전 지문과 공개 자료에서 사용하는지 확인하세요.": [
+    "Download originals or remove files from your working copy. First check whether the statement or public materials use them.",
+    "原本を取得するか作業コピーから削除します。削除前に問題文や公開資料で使っていないか確認してください。",
+    "下载原文件或从工作副本中移除文件。移除前请确认题面和公开资料是否仍在使用。"
+  ],
+  "공용 testlib.h는 컴파일 환경에 자동으로 포함됩니다. 문제 자료에 별도 헤더가 필요한 경우 파일 목록에서 관리합니다.": [
+    "The compiler includes the shared testlib.h automatically. Manage any extra headers in Files.",
+    "共通の testlib.h はコンパイル環境に含まれます。追加ヘッダーはファイル一覧で管理します。",
+    "编译环境自动包含公共 testlib.h。额外的头文件可在文件列表管理。"
+  ],
+  "Validator · 입력 제약과 자체 테스트": [
+    "Validator · Input constraints and self-tests",
+    "Validator・入力制約と単体テスト",
+    "Validator · 输入约束与自测"
+  ],
+  "허용하는 입력과 거부해야 하는 입력을 각각 검증합니다.": [
+    "Test inputs that should be accepted and inputs that should be rejected.",
+    "受理すべき入力と拒否すべき入力をそれぞれ確認します。",
+    "分别验证应接受和应拒绝的输入。"
+  ],
+  "Validator 지정": ["Set a validator", "Validator の指定", "指定 Validator"],
+  "입력 제약을 검사하는 소스를 올리거나 선택합니다. 지문에 적은 범위와 입력 형식을 코드에서도 확인하세요.": [
+    "Upload or select the validation source. Check that the code enforces the ranges and format in the statement.",
+    "入力検証用のソースをアップロードまたは選択します。問題文の範囲と形式をコードでも検査してください。",
+    "上传或选择输入验证代码，确保代码检查题面规定的范围和格式。"
+  ],
+  "테스트 추가": ["Add tests", "テストの追加", "添加测试"],
+  "정상 입력과 규칙을 위반한 입력을 각각 추가하고 기대 결과를 지정합니다.": [
+    "Add valid and invalid inputs and set the expected result for each.",
+    "正しい入力と規則に違反する入力を追加し、それぞれの期待結果を設定します。",
+    "添加合法和违规输入，逐一指定预期结果。"
+  ],
+  "테스트 실행": ["Run tests", "テストの実行", "运行测试"],
+  "등록한 자체 테스트가 기대한 허용·거부 결과를 받는지 확인합니다. 실제 문제 입력 전체는 테스트 · 생성 스크립트에서 검사합니다.": [
+    "Check that each self-test accepts or rejects as expected. Validate all actual inputs under Tests and generation scripts.",
+    "単体テストで期待どおりに受理・拒否されるか確認します。全入力の検査はテストと生成スクリプトで行います。",
+    "检查自测是否按预期接受或拒绝输入。到测试与生成脚本页面检查全部实际输入。"
+  ],
+  "전체 LF 변환": ["Convert all to LF", "すべて LF に変換", "全部转换为 LF"],
+  "원본 유지가 꺼진 자체 테스트의 CRLF·CR을 LF로 변환합니다. 마지막 줄바꿈 유무는 별도로 확인합니다.": [
+    "Convert CRLF and CR to LF in self-tests where original formatting is disabled. Check trailing newlines separately.",
+    "原文保持がオフの単体テストで CRLF と CR を LF に変換します。末尾の改行は別に確認します。",
+    "对未启用保留原文的自测，将 CRLF 和 CR 转换为 LF。单独检查末尾换行。"
+  ],
+  "Checker · 출력 비교와 자체 테스트": [
+    "Checker · Output comparison and self-tests",
+    "Checker・出力比較と単体テスト",
+    "Checker · 输出比较与自测"
+  ],
+  "정답 비교 규칙, 허용 오차와 복수 정답을 검증합니다.": [
+    "Verify comparison rules, tolerances and support for multiple answers.",
+    "比較規則、許容誤差、複数の正解を検証します。",
+    "验证比较规则、容差和多解情况。"
+  ],
+  "Checker 지정": ["Set a checker", "Checker の指定", "指定 Checker"],
+  "문제에 맞는 비교 방식을 선택합니다. 출력 허용 오차나 여러 정답을 검사해야 하면 해당 규칙을 구현한 Checker를 지정합니다.": [
+    "Choose how to compare outputs. For tolerances or multiple correct outputs, select a checker that implements those rules.",
+    "出力の比較方法を選びます。誤差や複数解を認める場合は、その規則を実装した Checker を指定します。",
+    "选择输出比较方式。如需允许误差或多种正确输出，请指定实现这些规则的 Checker。"
+  ],
+  "문제 입력, 기대 출력, 참가자 출력을 넣고 기대 판정을 고릅니다. 경계 오차와 잘못된 출력 형식도 추가합니다.": [
+    "Enter the input, expected output and contestant output. Choose the expected verdict. Include tolerance boundaries and malformed output.",
+    "入力、正解出力、参加者出力を入力し、期待する判定を選びます。許容誤差の境界や書式違反も加えます。",
+    "填入输入、标准输出和选手输出，选择预期判定。加入误差边界和格式错误的情况。"
+  ],
+  "Checker가 각 출력에 기대한 판정을 반환하는지 확인합니다.": [
+    "Check that the checker returns the expected verdict for each output.",
+    "各出力に対して Checker が期待どおりに判定するか確認します。",
+    "检查 Checker 对各输出的判定是否符合预期。"
+  ],
+  "Interactor · 상호작용 설정": [
+    "Interactor · Interaction settings",
+    "Interactor・対話設定",
+    "Interactor · 交互设置"
+  ],
+  "참가자 프로그램과 통신하는 구성요소와 프로토콜을 준비합니다.": [
+    "Prepare the component and protocol that communicate with the contestant program.",
+    "参加者のプログラムと通信するプログラムとプロトコルを用意します。",
+    "准备与选手程序通信的组件和协议。"
+  ],
+  "개요 설정 · Interactor 지정": [
+    "Overview settings and interactor",
+    "概要設定と Interactor の指定",
+    "概览设置与指定 Interactor"
+  ],
+  "상호작용이 필요한 문제는 개요에서 인터랙티브 설정을 확인하고 Interactor 탭에서 사용할 소스를 지정합니다.": [
+    "Enable interactive mode in Overview, then choose the source in the Interactor tab.",
+    "概要で対話型の設定を確認し、Interactor タブでソースを指定します。",
+    "在概览中确认交互模式，然后在 Interactor 选项卡中指定源码。"
+  ],
+  "지문에 프로토콜 작성": [
+    "Document the protocol in the statement",
+    "問題文にプロトコルを記載",
+    "在题面中说明协议"
+  ],
+  "선택한 범위의 입력과 기대 출력을 준비하고 풀이를 실행합니다. 입력을 다시 만들 필요가 있으면 준비 자료를 재생성하는 옵션을 사용합니다.": [
+    "Prepare inputs and expected outputs for the selection and run the solutions. Choose regeneration if you need fresh inputs.",
+    "選択範囲の入力と正解出力を用意して解答を実行します。入力を作り直す場合は再生成を選びます。",
+    "准备所选范围的输入和标准输出并运行解法。需要重新生成输入时勾选重新生成选项。"
+  ],
+  "실행 결과에서 기록 보기": [
+    "View run history",
+    "実行履歴を確認",
+    "查看运行记录"
+  ],
+  "진행률과 풀이별 결과를 확인합니다. 정답 풀이가 전체 통과하고 오답 풀이가 기대대로 실패하도록 테스트와 기대 조건을 보완합니다.": [
+    "Review progress and results per solution. Refine tests and expectations so correct solutions pass and wrong ones fail as intended.",
+    "進捗と解答ごとの結果を見て、正解が全て通り誤答が想定どおり失敗するようテストと条件を調整します。",
+    "查看进度和各解法的结果。完善测试和预期条件，使正确解法全部通过，错误解法按预期失败。"
+  ],
+  "실행 결과 · 진행 상태·로그·결과 읽기": [
+    "Runs · Progress, logs and results",
+    "実行結果・進捗とログの見方",
+    "运行结果 · 进度、日志与结果解读"
+  ],
+  "작업을 찾아 판정, 입출력과 오류 메시지를 확인합니다.": [
+    "Find a job to inspect its verdicts, inputs, outputs and errors.",
+    "ジョブを探し、判定、入出力、エラーを確認します。",
+    "找到任务，查看判定、输入输出与错误信息。"
+  ],
+  "기록 종류 · 실행 자료 기준 · 새로고침": [
+    "Filter and refresh runs",
+    "履歴の種類・実行対象・更新",
+    "按类型与版本筛选并刷新"
+  ],
+  "작업 유형과 저장본 기준으로 기록을 좁히고 새로고침합니다. 각 탭의 최근 실행 기록에서 해당 작업을 바로 열 수도 있습니다.": [
+    "Filter by job type and saved version, then refresh. You can also open recent runs directly from each tab.",
+    "種類と保存版で履歴を絞り込み、更新します。各タブの最近の履歴からも直接開けます。",
+    "按任务类型和保存版本筛选记录并刷新。也可从各选项卡的最近运行记录直接打开任务。"
+  ],
+  "테스트별 결과": ["Results by test", "テスト別の結果", "各测试结果"],
+  "테스트 번호를 눌러 입력·기대 출력·실제 출력과 판정 메시지를 비교합니다. CPU 시간은 연산 시간이고 경과 시간은 대기를 포함한 시간입니다.": [
+    "Select a test number to compare input, expected and actual output and verdict messages. CPU time measures computation. Elapsed time includes waiting.",
+    "テスト番号を選び、入力、正解出力、実際の出力、判定を比較します。CPU 時間は計算時間で、経過時間には待機も含まれます。",
+    "点击测试编号对比输入、标准输出、实际输出与判定信息。CPU 时间指计算时间，经过时间还包括等待时间。"
+  ],
+  "에이전트 실행 기록": [
+    "Agent logs",
+    "エージェント実行履歴",
+    "评测代理运行记录"
+  ],
+  "컴파일·실행 단계에서 실패한 경우 실행 기록과 에이전트 정보를 펼쳐 원인을 찾습니다.": [
+    "For compilation or execution failures, expand the run log and agent details to find the cause.",
+    "コンパイルや実行に失敗した場合は履歴とエージェント情報を開いて原因を調べます。",
+    "编译或运行失败时，展开运行记录和代理信息查找原因。"
+  ],
+  "결과 사용": ["Use the results", "結果の利用", "使用结果"],
+  "입력·정답 생성 결과는 자료가 같은 작업 사본에 반영합니다. 렌더링 파일과 패키지는 완료된 실행 결과에서 다운로드합니다. 자료를 변경했다면 새로 검증합니다.": [
+    "Apply generated inputs and answers to the matching working copy. Download rendered files and packages from completed runs. Verify again after changes.",
+    "生成した入力と正解は同じ内容の作業コピーに反映します。生成ファイルやパッケージは完了した実行から取得します。変更後は再検証します。",
+    "将生成的输入和答案应用到内容一致的工作副本。从已完成的任务下载渲染文件和题目包。修改后请重新验证。"
+  ],
+  "스트레스 테스트 · 반례 찾기와 등록": [
+    "Stress testing · Find and save counterexamples",
+    "ストレステスト・反例の検索と登録",
+    "压力测试 · 查找和保存反例"
+  ],
+  "입력을 반복 생성해 두 풀이를 비교하고 재현할 수 있는 반례를 남깁니다.": [
+    "Generate inputs repeatedly, compare two solutions and save reproducible counterexamples.",
+    "入力を繰り返し生成して二つの解答を比較し、再現可能な反例を残します。",
+    "反复生成输入，对比两份解法并保存可复现的反例。"
+  ],
+  "생성기·실행 조건": [
+    "Generator and run settings",
+    "生成器と実行条件",
+    "生成器与运行条件"
+  ],
+  "기준 풀이, 비교 풀이와 생성 명령을 지정합니다. 반복 횟수, 시드, 반례 탐색·축소 조건을 정합니다.": [
+    "Choose the reference and candidate solutions and generation command. Set iterations, seed and conditions for finding and shrinking counterexamples.",
+    "基準解、比較対象、生成コマンドを指定します。反復回数、シード、反例の探索・縮小条件を決めます。",
+    "选择参考解法、待测解法和生成命令。设置重复次数、种子及反例搜索和缩减条件。"
+  ],
+  "스트레스 테스트 실행": [
+    "Run a stress test",
+    "ストレステストを実行",
+    "运行压力测试"
+  ],
+  "유효한 입력을 생성하고 기준 풀이의 기대 출력과 비교 풀이의 출력을 대조합니다.": [
+    "Generate valid inputs and compare the candidate output with the reference output.",
+    "有効な入力を生成し、基準解の正解出力と比較対象の出力を照合します。",
+    "生成合法输入，对比参考解法和待测解法的输出。"
+  ],
+  "반례 확인 · 테스트 추가": [
+    "Inspect and add a counterexample",
+    "反例の確認とテスト追加",
+    "检查反例并添加测试"
+  ],
+  "반례의 시드, 입력, 기대 출력, 실제 출력을 확인합니다. 같은 오류를 다시 검증할 수 있도록 테스트 세트에 추가합니다.": [
+    "Review the seed, input, expected and actual output. Add the case to a test set to reproduce the error later.",
+    "シード、入力、正解出力、実際の出力を確認し、再検証用にテストセットへ追加します。",
+    "检查种子、输入、标准输出和实际输出。将反例加入测试集以便复现错误。"
+  ],
+  "검수와 협업": [
+    "Review and collaboration",
+    "レビューと共同作業",
+    "审核与协作"
+  ],
+  "동료와 문제를 검수하고 변경 공유하기": [
+    "Review problems and share changes with teammates",
+    "チームで問題をレビューし変更を共有する",
+    "与队友审核题目并共享更改"
+  ],
+  "문제 미리보기, 이슈, 협업 권한, 리비전과 공유 작업 폴더를 사용하는 방법입니다.": [
+    "Learn how to use previews, issues, permissions, revisions and shared folders.",
+    "プレビュー、課題、共同作業権限、リビジョン、共有フォルダの使い方を紹介します。",
+    "了解预览、议题、协作权限、版本和共享文件夹的用法。"
+  ],
+  "문제 미리보기 · 인쇄 · 검수 의견": [
+    "Preview, print and review a problem",
+    "問題のプレビュー・印刷・レビュー",
+    "预览、打印与审核题目"
+  ],
+  "참가자가 볼 지문을 확인하고 인쇄할 수 있습니다.": [
+    "Preview and print the statement as contestants will see it.",
+    "参加者向けの問題文を確認し、印刷できます。",
+    "以选手视角预览和打印题面。"
+  ],
+  "미리보기 언어": ["Preview language", "プレビュー言語", "预览语言"],
+  "언어별 제목, 지문, 제한, 예제, 노트를 참가자 시점으로 읽습니다. 표·수식·이미지와 예제 입출력의 줄바꿈을 확인하세요.": [
+    "Read each language version as a contestant. Check the title, text, limits, examples, notes, tables, formulas, images and line breaks in sample data.",
+    "各言語の題名、本文、制限、サンプル、注記を参加者の視点で読み、表、数式、画像、入出力例の改行も確認します。",
+    "以选手视角阅读各语言版本的标题、题面、限制、样例和提示。检查表格、公式、图片及样例换行。"
+  ],
+  "인쇄": ["Print", "印刷", "打印"],
+  "인쇄 옵션에서 글자 크기, 제목·제한·예제 등 포함할 항목을 고르고 브라우저의 인쇄 또는 PDF 저장을 사용합니다.": [
+    "Select font size and sections such as the title, limits and examples. Print or save as PDF in your browser.",
+    "文字サイズ、題名、制限、サンプルなどの印刷項目を選び、ブラウザで印刷または PDF 保存します。",
+    "设置字号，选择要包含的标题、限制和样例等内容。使用浏览器打印或另存为 PDF。"
+  ],
+  "검수 의견 남기기": [
+    "Leave feedback",
+    "レビューコメントを残す",
+    "留下审核意见"
+  ],
+  "발견한 문제를 이슈로 남깁니다. 특정 실행에 관한 의견은 실행 결과의 댓글에 남겨 결과와 같이 봅니다.": [
+    "Open an issue for each problem you find. Comment directly on a run to keep feedback with the results.",
+    "気付いた点を課題として登録します。特定の実行に関する意見は該当する結果にコメントします。",
+    "将发现的问题登记为议题。针对某次运行的意见请直接在对应结果下评论。"
+  ],
+  "협업 권한 · 동료 초대와 권한 변경": [
+    "Invite collaborators and change access",
+    "メンバーの招待と権限変更",
+    "邀请协作者与修改权限"
+  ],
+  "이메일 또는 아이디로 동료를 찾고 역할에 필요한 권한을 고릅니다.": [
+    "Find teammates by email or ID and grant permissions for their role.",
+    "メールアドレスか ID でメンバーを探し、役割に必要な権限を選びます。",
+    "按邮箱或 ID 查找队友并授予所需权限。"
+  ],
+  "이메일 또는 아이디 · 권한 추가": [
+    "Email or ID · Grant access",
+    "メールアドレス・ID と権限の追加",
+    "邮箱或 ID · 添加权限"
+  ],
+  "협업 권한에서 동료를 입력하고 읽기·편집·검수·번역 프리셋 또는 기능별 권한을 고릅니다.": [
+    "In collaboration settings, enter a teammate and choose a read, edit, review or translation preset, or set individual permissions.",
+    "共同作業権限でメンバーを入力し、閲覧、編集、レビュー、翻訳のプリセットか機能別権限を選びます。",
+    "在协作权限中输入队友，选择阅读、编辑、审核、翻译预设或单独设置各功能权限。"
+  ],
+  "기능별 권한 수정": [
+    "Edit permissions by feature",
+    "機能別の権限変更",
+    "按功能修改权限"
+  ],
+  "자료 편집, 검증 실행, 입력·정답 생성, 결과 반영, 패키지, ZOJ 전송, 이슈와 구성원 관리를 필요한 범위에 맞춰 조정합니다. 권한 변경은 즉시 적용됩니다.": [
+    "Control editing, verification, input and answer generation, applying results, packages, ZOJ transfers, issues and members. Changes take effect immediately.",
+    "編集、検証、入力と正解の生成、結果の反映、パッケージ、ZOJ 転送、課題、メンバー管理の権限を調整します。変更は即時反映されます。",
+    "按需设置编辑、验证、生成输入和答案、应用结果、打包、发送到 ZOJ、议题和成员管理权限。更改立即生效。"
+  ],
+  "직접 공유 · 폴더 권한": [
+    "Direct and inherited permissions",
+    "直接共有とフォルダ権限",
+    "直接共享与文件夹权限"
+  ],
+  "문제에 직접 받은 권한과 공유 폴더에서 물려받은 권한이 합쳐집니다. 폴더 권한은 공유 폴더의 구성원 메뉴에서 관리합니다.": [
+    "Direct problem permissions combine with inherited folder permissions. Manage inherited permissions under folder members.",
+    "問題の直接権限とフォルダから継承した権限が合算されます。継承権限は共有フォルダのメンバー画面で管理します。",
+    "题目直接权限与共享文件夹继承权限叠加。请在文件夹成员菜单管理继承权限。"
+  ],
+  "이슈 · 검수 요청 · 댓글": [
+    "Issues, review requests and comments",
+    "課題・レビュー依頼・コメント",
+    "议题、审核请求与评论"
+  ],
+  "검수할 지점과 처리 상황을 팀에 남깁니다.": [
+    "Track items for review and their progress with your team.",
+    "確認点と対応状況をチームで共有します。",
+    "与团队共享待审核事项和处理进度。"
+  ],
+  "새 이슈": ["New issue", "新しい課題", "新建议题"],
+  "발견한 문제나 확인이 필요한 항목을 제목·내용과 함께 등록합니다. 관련 테스트 번호, 풀이, 리비전을 적으면 재현하기 쉽습니다.": [
+    "Describe the issue with a title and details. Include test numbers, solutions and revisions to help others reproduce it.",
+    "題名と詳細を入力します。関連するテスト番号、解答、リビジョンがあると再現しやすくなります。",
+    "填写标题和详情，附上相关测试编号、解法和版本，便于复现。"
+  ],
+  "댓글 · 상태 변경": [
+    "Comment and change status",
+    "コメントと状態変更",
+    "评论与更改状态"
+  ],
+  "이슈를 열어 논의하고 처리 상태를 변경합니다. 수정한 자료의 커밋과 검증 결과를 댓글에 남길 수 있습니다.": [
+    "Discuss the issue and update its status. Link your changes to a commit and verification results in a comment.",
+    "課題を開いて相談し、対応状況を変更します。修正コミットや検証結果をコメントに残せます。",
+    "打开议题进行讨论并更新处理状态。可在评论中注明修复提交和验证结果。"
+  ],
+  "실행 결과 댓글": ["Run comments", "実行結果へのコメント", "运行结果评论"],
+  "어떤 실행에 대한 의견인지 명확하면 해당 작업의 댓글에 남깁니다.": [
+    "For feedback on a particular job, comment on that run.",
+    "特定のジョブに関する意見はその実行にコメントします。",
+    "针对特定任务的意见，请在该次运行下评论。"
+  ],
+  "리비전 · 변경 비교와 충돌 해결": [
+    "Revisions · Compare changes and resolve conflicts",
+    "リビジョン・差分比較と競合解決",
+    "版本 · 对比更改与解决冲突"
+  ],
+  "공유 변경을 검토하고 같은 자료를 보며 작업합니다.": [
+    "Review shared changes and work from the same revision.",
+    "共有変更を確認し、同じ版で作業します。",
+    "检查共享更改，基于同一版本工作。"
+  ],
+  "새로고침 · 자료 확인": [
+    "Refresh and inspect files",
+    "更新と資料の確認",
+    "刷新与检查资料"
+  ],
+  "리비전에서 작성자, 커밋 메시지와 변경 시간을 봅니다. 자료 확인을 눌러 이전 버전과 달라진 파일·설정을 비교합니다.": [
+    "Check the author, commit message and time in Revisions. Inspect changes to files and settings since the previous revision.",
+    "リビジョンで作者、コミットメッセージ、変更日時を確認し、資料確認で前の版とのファイルや設定の差分を見ます。",
+    "在版本中查看作者、提交说明和更改时间。点击查看资料，对比上一版的文件和设置。"
+  ],
+  "업데이트 · 충돌 해결": [
+    "Update and resolve conflicts",
+    "更新と競合解決",
+    "更新与解决冲突"
+  ],
+  "최신 리비전을 가져오다가 동일 항목 변경이 겹치면 각 항목에서 내 변경 또는 공유 변경을 선택합니다. 비교한 결과를 저장하고 커밋합니다.": [
+    "When updating, choose your version or the shared version for each conflict. Save and commit the merged result.",
+    "更新時に競合した項目ごとに自分の変更か共有変更を選び、比較結果を保存してコミットします。",
+    "更新时逐项选择保留个人更改或共享更改，保存合并结果并提交。"
+  ],
+  "공유 검수": ["Review the same revision", "同じ版をレビュー", "共同审核"],
+  "팀원에게 검수할 커밋 번호를 전달합니다. 같은 공유 리비전에서 미리보기와 검증 결과를 확인합니다.": [
+    "Give teammates the commit number. Review the preview and verification results on the same shared revision.",
+    "レビュー対象のコミット番号を伝え、同じ共有リビジョンでプレビューと検証結果を確認します。",
+    "将待审核的提交编号发给队友，基于同一共享版本检查预览和验证结果。"
+  ],
+  "공유 작업 폴더 · 팀 문제 관리": [
+    "Shared folders · Manage team problems",
+    "共有フォルダとチームの問題管理",
+    "共享文件夹 · 管理团队题目"
+  ],
+  "문제 여러 개를 함께 관리하고 팀원에게 권한을 한 번에 부여합니다.": [
+    "Manage multiple problems together and grant team access in one step.",
+    "複数の問題をまとめて管理し、メンバーに一括で権限を付与します。",
+    "统一管理多道题，一次授予团队成员权限。"
+  ],
+  "공유 작업 폴더 만들기": [
+    "Create a shared folder",
+    "共有フォルダの作成",
+    "创建共享文件夹"
+  ],
+  "내 문제의 폴더 메뉴에서 공유 작업 폴더를 만들고 필요한 하위 폴더를 추가합니다.": [
+    "Use the folder menu in My problems to create a shared folder and add subfolders as needed.",
+    "「自分の問題」のフォルダメニューから共有フォルダを作成し、必要なサブフォルダを追加します。",
+    "在“我的题目”的文件夹菜单创建共享文件夹，按需添加子文件夹。"
+  ],
+  "구성원 초대 · 수락": [
+    "Invite members and accept invitations",
+    "メンバー招待と承認",
+    "邀请成员与接受邀请"
+  ],
+  "폴더 구성원에서 이메일 또는 아이디로 초대하고 역할을 정합니다. 받은 초대는 내 문제에서 수락하고 해당 폴더를 엽니다.": [
+    "Invite by email or ID under folder members and choose a role. Accept invitations in My problems and open the folder.",
+    "フォルダのメンバー画面でメールアドレスか ID を指定し役割を選びます。招待は「自分の問題」で承認してフォルダを開きます。",
+    "在文件夹成员页面按邮箱或 ID 邀请并指定角色。收到邀请后在“我的题目”中接受并打开文件夹。"
+  ],
+  "폴더에 새 문제 · 폴더 이동": [
+    "Create or move problems in a folder",
+    "フォルダ内の問題作成と移動",
+    "在文件夹中新建或移动题目"
+  ],
+  "문제 생성 권한이 있다면 공유 폴더 안에 직접 만듭니다. 문제 정리·이동은 허용된 폴더 범위에서 할 수 있습니다.": [
+    "With creation permission you can add problems directly to a shared folder. Organize and move problems within permitted folders.",
+    "作成権限があれば共有フォルダ内で直接作成できます。許可された範囲で問題を整理・移動できます。",
+    "具备创建权限时，可直接在共享文件夹创建题目。只能在获准的文件夹范围内整理和移动。"
+  ],
+  "여러 문제 패키지": [
+    "Package multiple problems",
+    "複数問題のパッケージ",
+    "批量打包题目"
+  ],
+  "문제 제작 가이드": ["Authoring guide", "作問ガイド", "出题指南"],
+  "문제 제작 순서와 작업 메뉴별 사용법을 확인하세요.": [
+    "Learn how to create a problem and use each tool in the editor.",
+    "作問の手順と各メニューの使い方を確認できます。",
+    "了解出题流程和编辑器各菜单的用法。"
+  ],
+  "제작 가이드 살펴보기": ["Explore the guide", "ガイドを見る", "浏览指南"],
+  "문제 제작": ["Problem authoring", "作問", "出题"],
+  "가이드북": ["guidebook", "ガイドブック", "手册"],
+  "새 문제 만들기부터 테스트 제작, 협업 검수와 대회 등록까지 안내합니다.": [
+    "Create a problem, prepare tests, review it with teammates and add it to a contest.",
+    "問題の作成からテストの準備、共同レビュー、コンテスト登録までを解説します。",
+    "从创建题目和编写测试到协作审核、加入比赛，逐步了解出题流程。"
+  ],
+  "내 문제 열기": ["Open my problems", "自分の問題を開く", "打开我的题目"],
+  "에디터 도움말 검색": [
+    "Search editor help",
+    "エディタのヘルプを検索",
+    "搜索编辑器帮助"
+  ],
+  "탭 이름, 버튼 또는 기능을 검색하세요": [
+    "Search for a tab, button or feature",
+    "タブ名、ボタン、機能を検索",
+    "搜索选项卡、按钮或功能"
+  ],
+  "검색어 지우기": ["Clear search", "検索をクリア", "清空搜索"],
+  "주요 기능": ["Key features", "主な機能", "主要功能"],
+  "단일 검증": ["Single verification", "単体検証", "单独验证"],
+  "서브태스크": ["Subtasks", "サブタスク", "子任务"],
+  "권한 추가": ["Grant access", "権限の追加", "添加权限"],
+  "가이드 목차": ["Contents", "ガイドの目次", "指南目录"],
+  "검색 결과": ["Search results", "検索結果", "搜索结果"],
+  "일치하는 안내가 없습니다": [
+    "No matching articles",
+    "該当する記事はありません",
+    "没有匹配的文章"
+  ],
+  "‘파일’, ‘Validator’, ‘커밋’처럼 짧은 단어로 찾아보세요.": [
+    "Try a shorter term like “file”, “Validator” or “commit”.",
+    "「ファイル」「Validator」「コミット」などの短い語句をお試しください。",
+    "请尝试搜索简短的词，如“文件”“Validator”或“提交更改”。"
+  ],
+  "전체 가이드 보기": [
+    "View the full guide",
+    "ガイド全体を見る",
+    "查看完整指南"
+  ],
+  "다음 장": ["Next chapter", "次の章", "下一章"],
+  "Polygon 공식 API 문서": [
+    "Official Polygon API documentation",
+    "Polygon 公式 API ドキュメント",
+    "Polygon 官方 API 文档"
+  ],
+  "공식 testlib 라이브러리": [
+    "Official testlib library",
+    "testlib 公式ライブラリ",
+    "官方 testlib 库"
+  ],
+  "에디터 문의": ["Editor support", "エディタのお問い合わせ", "编辑器支持"],
+  "문제 제작과 검증 중 궁금한 점을 남겨 주세요. 입력한 이메일로 답변을 보내드립니다.": [
+    "Ask us about creating and verifying problems. We’ll reply by email.",
+    "作問や検証に関するご質問をお寄せください。入力したメールアドレスに返信します。",
+    "如有出题或验证方面的问题，请留言。我们将通过您填写的邮箱回复。"
+  ],
+  "문의 남기기": ["Contact us", "問い合わせる", "联系我们"],
+  "문제 제작을 함께 해결해요": [
+    "Get help with your problem",
+    "作問をサポートします",
+    "为您解答出题问题"
+  ],
+  "검증과 실행": ["Verification and runs", "検証と実行", "验证与运行"],
+  "협업과 패키지": [
+    "Collaboration and packages",
+    "共同作業とパッケージ",
+    "协作与打包"
+  ]
+}

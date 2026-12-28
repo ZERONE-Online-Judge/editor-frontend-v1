@@ -33,7 +33,40 @@ export function translateEditor(
     return problems(previous).slice(previous.length);
   if (Object.hasOwn(catalogue, label)) return catalogue[label][index];
 
+  if (label === '번째' && previous && /^\d+$/.test(previous)) {
+    const ordinal = new Intl.PluralRules('en', { type: 'ordinal' }).select(
+      Number(previous),
+    );
+    const suffix = {
+      one: 'st',
+      two: 'nd',
+      few: 'rd',
+      other: 'th',
+      zero: 'th',
+      many: 'th',
+    };
+    return pick(suffix[ordinal], '番目', '项');
+  }
   let m;
+  if (
+    (m =
+      /^테스트 (\d+) (선택|제거|그룹|점수|입력·출력 보기|지문 예제로 표시)$/.exec(
+        label,
+      ))
+  )
+    return pick('Test ', 'テスト ', '测试 ') + m[1] + ' · ' + t(m[2]);
+  if ((m = /^(.+) · 등록 테스트 (\d+)개$/.exec(label)))
+    return m[1] + ' · ' + t('등록 테스트') + ' ' + m[2];
+  if ((m = /^(.+) · 생성 스크립트$/.exec(label)))
+    return m[1] + ' · ' + t('생성 스크립트');
+  // The test set label is UI text, its name comes from the author.
+  if (
+    (m =
+      /^(ZOJ에서 사용할 테스트 세트|검증 테스트 세트|단일 검증 테스트 세트): (.+)$/.exec(
+        label,
+      ))
+  )
+    return t(m[1]) + ': ' + m[2];
   if ((m = /^([\d,]+)개 언어( 설정됨)?$/.exec(label))) {
     const n = m[1];
     return (

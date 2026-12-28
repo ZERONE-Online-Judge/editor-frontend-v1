@@ -93,9 +93,57 @@ test('problem and statement counts support split React text and English plurals'
   const t = await translator('en');
   assert.equal('1' + t('개 문제', '1'), '1 problem');
   assert.equal('21' + t('개 문제', '21'), '21 problems');
+  assert.equal(t('번째', '1'), 'st');
+  assert.equal(t('번째', '12'), 'th');
+  assert.equal(t('번째', '23'), 'rd');
   assert.equal(t('1개 언어'), '1 language');
   assert.equal(t('3개 언어'), '3 languages');
   assert.equal(t('펜윅 트리 제거'), 'Remove · Fenwick tree');
   assert.equal(t('문제 목록 다음 페이지'), 'Problem list · Next page');
   assert.equal(t('내 폴더 이름 열기'), 'Open · 내 폴더 이름');
+});
+
+test('all authoring chapters, articles and actions are translated and searchable', () => {
+  const guide = {};
+  const filename = path.resolve(__dirname, '../src/data/editorGuide.ts');
+  const { outputText } = ts.transpileModule(fs.readFileSync(filename, 'utf8'), {
+    compilerOptions: {
+      target: ts.ScriptTarget.ES2022,
+      module: ts.ModuleKind.CommonJS,
+    },
+  });
+  new Function('exports', outputText)(guide);
+  const catalog = require('../src/data/authoringMessages.json');
+  const source = guide.editorGuideChapters;
+  assert.equal(source.length, 7);
+  for (const column of [0, 1, 2]) {
+    const translate = (label) => {
+      if (!/[가-힣]/.test(label)) return label;
+      const value = catalog[label]?.[column];
+      assert.ok(value?.trim(), label);
+      assert.doesNotMatch(value, /[가-힣]/, label);
+      return value;
+    };
+    const chapters = guide.localizeChapters(translate);
+    const search = guide.createGuideSearch(chapters);
+    for (const [i, chapter] of chapters.entries()) {
+      for (const [j, article] of chapter.articles.entries()) {
+        const original = source[i].articles[j];
+        assert.equal(article.id, original.id);
+        assert.equal(article.example, original.example);
+        assert.ok(search(article.title).some((r) => r.article === article));
+        assert.ok(search(original.title).some((r) => r.article === article));
+      }
+    }
+    for (const topic of [
+      '입력·정답 생성',
+      '단일 검증',
+      '서브태스크',
+      '커밋',
+      '권한 추가',
+      '패키지 준비',
+    ]) {
+      assert.ok(search(translate(topic)).length, topic);
+    }
+  }
 });

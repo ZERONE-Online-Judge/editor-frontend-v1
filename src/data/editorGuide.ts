@@ -752,47 +752,79 @@ function normalize(value: string) {
     .replace(/[\s·.-]+/g, '');
 }
 
-const searchIndex = editorGuideChapters.flatMap((chapter) =>
-  chapter.articles.map((article) => ({
-    chapter,
-    article,
-    title: normalize(article.title),
-    labels: normalize(article.actions.map(({ label }) => label).join(' ')),
-    contents: normalize(
-      [
-        chapter.label,
-        article.summary,
-        article.note,
-        article.example,
-        article.keywords,
-        ...article.actions.map(({ description }) => description),
-      ]
-        .filter(Boolean)
-        .join(' '),
-    ),
-  })),
-);
+// Keep the source keywords searchable alongside the labels displayed in this locale.
+export function localizeChapters(
+  t: (text: string) => string,
+): readonly GuideChapter[] {
+  return editorGuideChapters.map((chapter) => ({
+    ...chapter,
+    label: t(chapter.label),
+    title: t(chapter.title),
+    description: t(chapter.description),
+    articles: chapter.articles.map((article) => ({
+      ...article,
+      title: t(article.title),
+      summary: t(article.summary),
+      note: article.note && t(article.note),
+      actions: article.actions.map(({ label, description }) =>
+        action(t(label), t(description)),
+      ),
+    })),
+  }));
+}
 
-export function searchEditorGuide(query: string) {
-  const terms = query.trim().split(/\s+/).map(normalize).filter(Boolean);
-  if (!terms.length) return [];
+export function createGuideSearch(chapters: readonly GuideChapter[]) {
+  const searchIndex = chapters.flatMap((chapter, i) =>
+    chapter.articles.map((article, j) => ({
+      chapter,
+      article,
+      title: normalize(article.title),
+      labels: normalize(article.actions.map(({ label }) => label).join(' ')),
+      contents: normalize(
+        [
+          chapter.label,
+          chapter.title,
+          chapter.description,
+          editorGuideChapters[i].label,
+          editorGuideChapters[i].articles[j].title,
+          ...editorGuideChapters[i].articles[j].actions.flatMap(
+            ({ label, description }) => [label, description],
+          ),
+          editorGuideChapters[i].articles[j].summary,
+          editorGuideChapters[i].articles[j].note,
+          article.summary,
+          article.note,
+          article.example,
+          article.keywords,
+          ...article.actions.map(({ description }) => description),
+        ]
+          .filter(Boolean)
+          .join(' '),
+      ),
+    })),
+  );
 
-  return searchIndex
-    .flatMap(({ chapter, article, title, labels, contents }) => {
-      const scores = terms.map((term) => {
-        if (title.includes(term)) return 4;
-        if (labels.includes(term)) return 3;
-        return contents.includes(term) ? 1 : 0;
-      });
-      return scores.includes(0)
-        ? []
-        : [
-            {
-              chapter,
-              article,
-              score: scores.reduce<number>((sum, score) => sum + score, 0),
-            },
-          ];
-    })
-    .sort((first, second) => second.score - first.score);
+  return function searchEditorGuide(query: string) {
+    const terms = query.trim().split(/\s+/).map(normalize).filter(Boolean);
+    if (!terms.length) return [];
+
+    return searchIndex
+      .flatMap(({ chapter, article, title, labels, contents }) => {
+        const scores = terms.map((term) => {
+          if (title.includes(term)) return 4;
+          if (labels.includes(term)) return 3;
+          return contents.includes(term) ? 1 : 0;
+        });
+        return scores.includes(0)
+          ? []
+          : [
+              {
+                chapter,
+                article,
+                score: scores.reduce<number>((sum, score) => sum + score, 0),
+              },
+            ];
+      })
+      .sort((first, second) => second.score - first.score);
+  };
 }

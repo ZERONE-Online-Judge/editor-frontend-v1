@@ -1,11 +1,41 @@
-import { createElement, useEffect, useRef } from 'react';
+import {
+  createElement,
+  useEffect,
+  useMemo,
+  useRef,
+  useSyncExternalStore,
+} from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import EditorSupportPage, {
   EditorSupportArtwork,
 } from '../components/EditorSupportPage';
 import { Icon } from '../components/ui';
-import { editorGuideChapters, searchEditorGuide } from '../data/editorGuide';
+import messages from '../data/authoringMessages.json';
+import { createGuideSearch, localizeChapters } from '../data/editorGuide';
 import './EditorHelp.css';
+
+function subscribe(refresh: () => void) {
+  window.addEventListener('zoj:languagechange', refresh);
+  return () => window.removeEventListener('zoj:languagechange', refresh);
+}
+
+const catalog: Record<string, string[]> = messages;
+function useAuthoringLocale() {
+  const language = useSyncExternalStore(
+    subscribe,
+    () => document.documentElement.lang,
+    () => 'ko',
+  );
+  return useMemo(() => {
+    const column = ['en', 'ja', 'zh-CN'].indexOf(language);
+    const t = (key: string) => catalog[key]?.[column] ?? key;
+    const resultCount = (n: number) =>
+      [n === 1 ? '1 article' : n + ' articles', n + '件', n + ' 篇文章'][
+        column
+      ] ?? n + '개 안내';
+    return { t, resultCount };
+  }, [language]);
+}
 
 const guideTopics = [
   '입력·정답 생성',
@@ -23,13 +53,21 @@ function chapterLink(section: string, article?: string) {
 }
 
 export function EditorHelp() {
+  const { t, resultCount } = useAuthoringLocale();
+  const editorGuideChapters = useMemo(() => localizeChapters(t), [t]);
+  const searchEditorGuide = useMemo(
+    () => createGuideSearch(editorGuideChapters),
+    [editorGuideChapters],
+  );
   const [params, setParams] = useSearchParams();
   const searchRef = useRef<HTMLInputElement>(null);
   const contentRef = useRef<HTMLElement>(null);
   const previousPage = useRef<string | null>(null);
   const section = params.get('section');
   const article = params.get('article');
-  const input = params.get('q') ?? '';
+  const term = params.get('q') ?? '';
+  const topic = guideTopics.find((word) => params.get('topic') === word);
+  const input = topic ? t(topic) : term;
   const query = input.trim();
   const chapter =
     editorGuideChapters.find((item) => item.id === section) ??
@@ -55,8 +93,10 @@ export function EditorHelp() {
     target?.scrollIntoView({ block: 'start' });
   }, [activeArticle, chapter.id, query, section]);
 
-  function search(value: string) {
+  function search(value: string, topicKey?: string) {
     const nextParams = new URLSearchParams(params);
+    if (topicKey) nextParams.set('topic', topicKey);
+    else nextParams.delete('topic');
     if (value) nextParams.set('q', value);
     else nextParams.delete('q');
     if (!value.trim())
@@ -75,21 +115,22 @@ export function EditorHelp() {
   return (
     <EditorSupportPage
       className="editor-guide"
-      title="문제 제작 가이드"
-      description="문제 제작 순서와 작업 메뉴별 사용법을 확인하세요."
+      title={t('문제 제작 가이드')}
+      description={t('문제 제작 순서와 작업 메뉴별 사용법을 확인하세요.')}
       contentId="editor-help-content"
-      action="제작 가이드 살펴보기"
+      action={t('제작 가이드 살펴보기')}
       illustration={
         <div className="editor-guide-hero">
           <h2>
-            문제 제작 <em>가이드북</em>
+            {t('문제 제작')} <em>{t('가이드북')}</em>
           </h2>
           <p>
-            새 문제 만들기부터 테스트 제작, 협업 검수와 대회 등록까지
-            안내합니다.
+            {t(
+              '새 문제 만들기부터 테스트 제작, 협업 검수와 대회 등록까지 안내합니다.',
+            )}
           </p>
           <Link className="editor-guide-link" to="/problems">
-            내 문제 열기 <Icon name="arrow" size={16} />
+            {t('내 문제 열기')} <Icon name="arrow" size={16} />
           </Link>
         </div>
       }
@@ -98,20 +139,20 @@ export function EditorHelp() {
         <div className="editor-guide-search" role="search">
           <Icon name="search" size={19} />
           <label className="sr-only" htmlFor="editor-guide-search">
-            에디터 도움말 검색
+            {t('에디터 도움말 검색')}
           </label>
           <input
             ref={searchRef}
             id="editor-guide-search"
             type="search"
             value={input}
-            placeholder="탭 이름, 버튼 또는 기능을 검색하세요"
+            placeholder={t('탭 이름, 버튼 또는 기능을 검색하세요')}
             onChange={(event) => search(event.target.value)}
           />
           {input && (
             <button
               type="button"
-              aria-label="검색어 지우기"
+              aria-label={t('검색어 지우기')}
               onClick={() => {
                 search('');
                 searchRef.current?.focus();
@@ -122,25 +163,25 @@ export function EditorHelp() {
           )}
         </div>
         <div className="editor-guide-topics">
-          <span>주요 기능</span>
+          <span>{t('주요 기능')}</span>
           {guideTopics.map((word) => (
             <button
               key={word}
               type="button"
               onClick={() => {
-                search(word);
+                search(t(word), word);
                 searchRef.current?.focus();
               }}
             >
-              {word}
+              {t(word)}
             </button>
           ))}
         </div>
       </div>
       <div className="editor-guide-layout">
         <aside className="editor-guide-sidebar">
-          <h2>가이드 목차</h2>
-          <nav aria-label="가이드 목차">
+          <h2>{t('가이드 목차')}</h2>
+          <nav aria-label={t('가이드 목차')}>
             {editorGuideChapters.map((item, index) => (
               <Link
                 key={item.id}
@@ -165,9 +206,10 @@ export function EditorHelp() {
         >
           {query ? (
             <>
-              <h2 id="editor-guide-heading">검색 결과</h2>
+              <h2 id="editor-guide-heading">{t('검색 결과')}</h2>
               <p className="editor-guide-description" role="status">
-                ‘{query}’ · {results.length}개 안내
+                ‘<bdi translate="no">{query}</bdi>’ ·{' '}
+                {resultCount(results.length)}
               </p>
               {results.length ? (
                 <ul className="editor-guide-results">
@@ -187,14 +229,18 @@ export function EditorHelp() {
               ) : (
                 <div className="editor-guide-empty">
                   <Icon name="search" size={24} />
-                  <h3>일치하는 안내가 없습니다</h3>
-                  <p>‘파일’, ‘Validator’, ‘커밋’처럼 짧은 단어로 찾아보세요.</p>
+                  <h3>{t('일치하는 안내가 없습니다')}</h3>
+                  <p>
+                    {t(
+                      '‘파일’, ‘Validator’, ‘커밋’처럼 짧은 단어로 찾아보세요.',
+                    )}
+                  </p>
                   <button
                     type="button"
                     className="editor-guide-link"
                     onClick={() => search('')}
                   >
-                    전체 가이드 보기
+                    {t('전체 가이드 보기')}
                   </button>
                 </div>
               )}
@@ -263,7 +309,7 @@ export function EditorHelp() {
                             className="editor-guide-link"
                             to="/help/contact"
                           >
-                            에디터 문의 <Icon name="arrow" size={15} />
+                            {t('에디터 문의')} <Icon name="arrow" size={15} />
                           </Link>
                         )}
                       </div>
@@ -274,7 +320,7 @@ export function EditorHelp() {
               {next && (
                 <Link className="editor-guide-next" to={chapterLink(next.id)}>
                   <span>
-                    <small>다음 장</small>
+                    <small>{t('다음 장')}</small>
                     <strong>{next.label}</strong>
                   </span>
                   <Icon name="arrow" />
@@ -290,17 +336,17 @@ export function EditorHelp() {
           target="_blank"
           rel="noreferrer"
         >
-          Polygon 공식 API 문서 <Icon name="arrow" size={14} />
+          {t('Polygon 공식 API 문서')} <Icon name="arrow" size={14} />
         </a>
         <a
           href="https://github.com/MikeMirzayanov/testlib"
           target="_blank"
           rel="noreferrer"
         >
-          공식 testlib 라이브러리 <Icon name="arrow" size={14} />
+          {t('공식 testlib 라이브러리')} <Icon name="arrow" size={14} />
         </a>
         <Link to="/help/contact">
-          에디터 문의 <Icon name="arrow" size={14} />
+          {t('에디터 문의')} <Icon name="arrow" size={14} />
         </Link>
       </footer>
     </EditorSupportPage>
@@ -308,17 +354,20 @@ export function EditorHelp() {
 }
 
 export function EditorContact() {
+  const { t } = useAuthoringLocale();
   return (
     <EditorSupportPage
-      title="에디터 문의"
-      description="문제 제작과 검증 중 궁금한 점을 남겨 주세요. 입력한 이메일로 답변을 보내드립니다."
+      title={t('에디터 문의')}
+      description={t(
+        '문제 제작과 검증 중 궁금한 점을 남겨 주세요. 입력한 이메일로 답변을 보내드립니다.',
+      )}
       contentId="editor-contact-content"
-      action="문의 남기기"
+      action={t('문의 남기기')}
       illustration={
         <EditorSupportArtwork
           icon="help"
-          title="문제 제작을 함께 해결해요"
-          topics={['문제 제작', '검증과 실행', '협업과 패키지']}
+          title={t('문제 제작을 함께 해결해요')}
+          topics={['문제 제작', '검증과 실행', '협업과 패키지'].map(t)}
         />
       }
     >
