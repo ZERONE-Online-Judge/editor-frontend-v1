@@ -5,9 +5,7 @@
     overflow: hidden;
     border-radius: 16px;
     background: var(--zt-panel, #fff);
-    box-shadow:
-      0 0 0 1px #e0e1ec,
-      0 20px 48px #37355b13;
+    border: 1px solid var(--zh-edge);
   }
 
   .ss-window__bar {
@@ -41,17 +39,19 @@
     color: var(--zt-muted, #606983);
   }
   .editor-example {
-    padding: clamp(20px, 2.3vw, 42px);
-    min-height: 284px;
+    padding: 24px;
+    min-height: 266px;
   }
   .editor-example-heading {
     display: flex;
     align-items: center;
     gap: 10px;
     font-weight: 740;
-    font-size: 22px;
+    font-size: 18px;
   }
   .editor-example-heading span {
+    flex: none;
+    white-space: nowrap;
     font-size: 12px;
     background: var(--zt-inset, #f1effd);
     color: var(--zt-accent, #6056a0);
@@ -60,7 +60,7 @@
   }
   p {
     margin: 12px 0 22px;
-    font-size: 16px;
+    font-size: 14px;
     color: var(--zh-muted);
     line-height: 1.65;
   }
@@ -111,14 +111,15 @@
   }
   @media (max-width: 540px) {
     p {
-      font-size: 14px;
+      font-size: 13px;
     }
     .editor-archive,
     .editor-sample div {
       padding: 13px;
     }
     .editor-example {
-      min-height: 270px;
+      padding: 16px;
+      min-height: 245px;
     }
   }
 }

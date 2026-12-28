@@ -116,7 +116,7 @@
   "해결한 각 문제의 첫 정답 중 가장 늦은 제출 시각을 비교해요. 이 시각이 더 이른 팀이 앞서고, 시각까지 같으면 공동 순위입니다.": ["Compare each team’s latest first acceptance. Earlier wins. Identical timestamps share the same rank.", "各問題の初正解のうち最も遅い時刻を比較し、早いチームが上位です。同時刻なら同順位です。", "取各题首次通过时间中的最晚时间进行比较，较早者领先。时间相同则并列。"],
   "총시간을 계산할 때는 각 문제의 경과 시간을 분 단위로 내림해요. 동점을 비교할 때는 초까지 포함한": ["Each problem’s time is rounded down to minutes. Ties use the exact", "各問題の経過時間は分未満切り捨てです。同点時は秒を含む", "各题用时向下取整至分钟。平局时使用精确到秒的"],
   "실제 제출 시각": ["submission time", "実際の提出時刻", "实际提交时间"],
-  "을 사용해요.": ["including seconds.", "で比較します。", "比较。"],
+  "을 사용해요.": [", including seconds.", "で比較します。", "比较。"],
   "우리 팀의 A번 문제 · 계산 예시": ["Our team · Problem A example", "自分のチーム · 問題Aの計算例", "本队 · A 题计算示例"],
   "35분에 정답을 제출한다면?": ["What if we solve it at minute 35?", "35分で正解したら？", "如果在第 35 分钟通过呢？"],
   "그 전에 틀린 횟수": ["Earlier wrong attempts", "それまでの誤答数", "此前错误次数"],

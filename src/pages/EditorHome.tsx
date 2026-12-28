@@ -45,30 +45,24 @@ export default function EditorHome() {
   const [step, setStep] = useState(0);
   return (
     <div className="zh-home editor-home">
-      <section className="zh-hero" aria-labelledby="editor-home-title">
-        <div className="zh-wrap">
-          <div className="zh-copy">
-            <span className="zh-brand">ZOJ EDITOR</span>
-            <h1 id="editor-home-title">문제 제작부터 검증까지</h1>
-            <p>지문을 쓰고 테스트를 만든 뒤, ZOJ 채점기로 풀이를 검증하세요.</p>
-            <div className="zh-actions">
-              <Link to="/problems">
-                내 문제 열기 <ArrowRight size={17} />
-              </Link>
-              <Link to="/help">
-                제작 가이드 <ArrowRight size={17} />
-              </Link>
-            </div>
-          </div>
-          <div className="zh-art" aria-hidden="true">
-            <i className="zh-orbit" />
-            <i className="zh-orbit" />
-            <div className="zh-object" />
+      <header className="zh-wrap zh-hero" aria-labelledby="editor-home-title">
+        <div className="zh-copy">
+          <span className="zh-brand">ZOJ EDITOR</span>
+          <h1 id="editor-home-title">문제 제작부터 검증까지</h1>
+          <p>지문을 쓰고 테스트를 만든 뒤, ZOJ 채점기로 풀이를 검증하세요.</p>
+          <div className="zh-actions">
+            <Link to="/problems">
+              내 문제 열기 <ArrowRight size={17} />
+            </Link>
+            <Link to="/help">
+              제작 가이드 <ArrowRight size={17} />
+            </Link>
           </div>
         </div>
-      </section>
+        <div className="zh-art" aria-hidden="true" />
+      </header>
       <section
-        className="zh-wrap zh-section editor-flow"
+        className="zh-wrap zh-section zh-dashboard editor-flow"
         aria-labelledby="editor-workflow-title"
       >
         <div>
@@ -95,25 +89,24 @@ export default function EditorHome() {
         </div>
         <EditorPreview step={step} />
       </section>
-      <section className="zh-band" aria-labelledby="editor-package-uses-title">
-        <div className="zh-wrap zh-section">
-          <h2 id="editor-package-uses-title">완성한 문제 활용하기</h2>
-          <ul className="zh-columns">
-            {packageUses.map(({ icon, title, description }) => (
-              <li key={title}>
-                <h3>
-                  <Icon name={icon} size={20} />
-                  {title}
-                </h3>
-                <p>{description}</p>
-              </li>
-            ))}
-          </ul>
-        </div>
+      <section
+        className="zh-wrap zh-section"
+        aria-labelledby="editor-package-uses-title"
+      >
+        <h2 id="editor-package-uses-title">완성한 문제 활용하기</h2>
+        <ul className="zh-rows">
+          {packageUses.map(({ icon, title, description }) => (
+            <li className="zh-row" key={title}>
+              <h3>
+                <Icon name={icon} size={20} />
+                {title}
+              </h3>
+              <p>{description}</p>
+            </li>
+          ))}
+        </ul>
       </section>
-      <div className="zh-wrap">
-        <Comparison />
-      </div>
+      <Comparison />
     </div>
   );
 }
@@ -137,7 +130,10 @@ const differences = [
 ];
 function Comparison() {
   return (
-    <section className="editor-compare" aria-labelledby="compare-title">
+    <section
+      className="zh-wrap zh-section editor-compare"
+      aria-labelledby="compare-title"
+    >
       <h2 id="compare-title">Polygon과 무엇이 다른가요?</h2>
       <p>
         두 도구 모두 지문을 쓰고 테스트를 생성해 정답과 오답 풀이를 검증할 수
