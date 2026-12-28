@@ -1,5 +1,5 @@
 import { connectSelect } from '../v18/zoj-select.js?v=fe16f9c82de6';
-import { translate } from './messages.js?v=285b342f506e';
+import { translate } from './messages.js?v=6b054a73b89c';
 
 const languages = {
   ko: ['한국어', '언어 변경'],
@@ -43,35 +43,7 @@ class LanguagePicker extends HTMLElement {
     const root = this.attachShadow({ mode: 'open' });
     root.innerHTML = `
       <link rel="stylesheet" href="${new URL('../v18/zoj-select.css?v=0aef7f6fd4e9', import.meta.url)}">
-      <style>
-        :host { display:inline-flex; align-items:center; color:inherit; font:inherit; }
-        form { display:flex; align-items:center; position:relative; margin:0; width:100%; }
-        button.zoj-select {
-          display:flex; align-items:center; justify-content:center;
-          font:inherit; font-size:0!important; cursor:pointer; background:none;
-          width:var(--zs-tool-size,38px); height:var(--zs-tool-size,38px); min-height:0;
-          padding:0; color:inherit; border:none; border-radius:50%;
-        }
-        svg { position:absolute; pointer-events:none; left:50%; transform:translateX(-50%); }
-        button.zoj-select:is(:hover,[data-open=true]) { background-color:var(--zt-hover,#f1efff); }
-        form:has(button:is(:hover,[data-open=true])) { color:var(--zt-accent,#5546d9); }
-        .zoj-select-menu { box-sizing:border-box; min-width:144px; margin-left:-104px; }
-        .zoj-select-option { align-items:center; font-weight:550; min-height:38px; box-sizing:border-box; }
-        :host([sidebar]) { display:flex; }
-        :host([dialog]) { margin-inline-start:auto; }
-        button.zoj-select:focus-visible { outline:2px solid var(--zt-accent,#5546d9); }
-        :host([sidebar]) .zoj-select-menu { margin-left:0; }
-        :host([sidebar]) button.zoj-select {
-          width:100%; font-size:14px!important; padding:0 12px 0 36px;
-          justify-content:flex-start; border-radius:8px;
-        }
-        :host([sidebar]) svg { left:19px; }
-        :host([sidebar]) button::after { margin-left:auto; content:'⌄'; }
-        @container (max-width: 100px) {
-          :host([sidebar]) button.zoj-select { font-size:0!important; padding:0; }
-          :host([sidebar]) svg { left:50%; }
-        }
-      </style>
+      <link rel="stylesheet" href="${new URL('./zoj-language.css?v=294884fcec9f', import.meta.url)}">
       <form>
         <label for="locale" id="lang-label" hidden></label>
         <select id="locale" hidden></select>
