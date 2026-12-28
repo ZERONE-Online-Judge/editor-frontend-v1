@@ -161,6 +161,15 @@ zoj-site-nav .zs-tools > zoj-theme-toggle:not(:defined) {
 header.zoj-header:has(zoj-site-nav) .zoj-header__actions {
   justify-content: flex-end;
 }
+/* Desktop labels include up to four full-width characters. Switching from
+   the fallback font must not resize the actions column after login. */
+@media (min-width: 1040px) {
+  header.zoj-header :is(zoj-admin-shortcut, zoj-header-account) > a.zoj-header__action {
+    box-sizing: border-box;
+    width: 92px;
+    padding-inline: 5px;
+  }
+}
 header.zoj-header:has(zoj-site-nav) .zoj-header__actions:has(
   zoj-header-account:is([state="checking"], [hidden]),
   zoj-admin-shortcut[session-url]:not([data-resolved])
@@ -446,7 +455,7 @@ header.zoj-header .zs-photo:not([hidden]) {
   height: 100%;
   object-fit: cover;
 }
-@media (max-width: 980px) {
+@media (max-width: 1120px) {
   zoj-site-nav .zs-global {
     margin-inline: 0;
     padding-left: 10px;
