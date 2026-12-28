@@ -43,7 +43,7 @@ class LanguagePicker extends HTMLElement {
     const root = this.attachShadow({ mode: 'open' });
     root.innerHTML = `
       <link rel="stylesheet" href="${new URL('../v18/zoj-select.css?v=0aef7f6fd4e9', import.meta.url)}">
-      <link rel="stylesheet" href="${new URL('./zoj-language.css?v=2d1bfa545c3b', import.meta.url)}">
+      <link rel="stylesheet" href="${new URL('./zoj-language.css?v=745fa49f648e', import.meta.url)}">
       <form hidden>
         <label for="locale" id="lang-label" hidden></label>
         <select id="locale" hidden></select>

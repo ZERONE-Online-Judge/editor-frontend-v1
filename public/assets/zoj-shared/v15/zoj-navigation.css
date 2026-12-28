@@ -111,7 +111,7 @@ zoj-site-nav button {
   height: 38px;
   border-radius: 50%;
 }
-zoj-site-nav button:hover,
+zoj-site-nav .zs-sheet button:hover,
 zoj-site-nav .zs-results a:hover {
   background: var(--zt-hover, #f1efff);
 }
@@ -214,9 +214,9 @@ zoj-site-nav .zs-support a {
   margin-inline: -10px;
   border-radius: 999px;
 }
-zoj-site-nav .zs-support a:is(:hover, :focus-visible) {
-  background: var(--zt-hover, #f1efff);
-  color: var(--zs-dim);
+header.zoj-header:has(zoj-site-nav) :is(.zoj-header__action, .site-return-link):hover {
+  background: transparent;
+  color: var(--zs-accent);
 }
 zoj-site-nav .zs-tools .zs-toggle,
 zoj-site-nav .zs-tabs:empty,
