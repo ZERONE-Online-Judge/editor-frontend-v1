@@ -1,5 +1,16 @@
 // Korean UI copy → English, Japanese, Simplified Chinese.
 const messages = {
+  "궁금한 점이나 이용 중 겪은 문제를 남겨 주세요. 입력한 이메일로 답변을 보내드립니다.": ["Send us a question or report a problem. We’ll reply by email.", "質問や不具合をお知らせください。入力したメールアドレスに返信します。", "请留言告知疑问或遇到的问题，我们会通过您填写的邮箱回复。"],
+  "solved.ac 인증": ["Verify solved.ac", "solved.ac 認証", "验证 solved.ac"],
+  "인증 요청을 확인할 수 없습니다. 연동을 시작한 탭에서 다시 시도해 주세요.": ["Could not verify this request. Try again in the tab where you started linking accounts.", "認証リクエストを確認できません。連携を開始したタブで再試行してください。", "无法确认验证请求，请在发起绑定的标签页重试。"],
+  "ZOJ로 돌아가기": ["Return to ZOJ", "ZOJ に戻る", "返回 ZOJ"],
+  "기기에서 인증을 완료하면 이 창이 자동으로 닫힙니다.": ["This window closes automatically after you verify on your device.", "端末で認証が完了すると、このウィンドウは自動で閉じます。", "在设备上完成验证后，此窗口会自动关闭。"],
+  "ZOJ 계정으로 로그인": ["Sign in with ZOJ", "ZOJ アカウントでログイン", "使用 ZOJ 账号登录"],
+  "화면을 불러오지 못했습니다": ["Could not load the page", "画面を読み込めませんでした", "无法加载页面"],
+  "로그인 필요": ["Sign in required", "ログインが必要", "需要登录"],
+  "주 메뉴": ["Main navigation", "メインメニュー", "主菜单"],
+  "탭 닫기": ["Close tab", "タブを閉じる", "关闭标签页"],
+  "다시 시도해 주세요.": ["Please try again.", "もう一度お試しください。", "请重试。"],
   "홈": ["Home", "ホーム", "首页"],
   "ZOJ 홈": ["ZOJ Home", "ZOJ ホーム", "ZOJ 首页"],
   "ZOJ 홈으로": ["Go to ZOJ", "ZOJ ホームへ", "前往 ZOJ 首页"],

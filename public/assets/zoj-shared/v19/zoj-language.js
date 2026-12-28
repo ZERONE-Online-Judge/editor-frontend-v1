@@ -1,5 +1,5 @@
 import { connectSelect } from '../v18/zoj-select.js?v=fe16f9c82de6';
-import { translate as translateCommon } from './messages.js?v=6b054a73b89c';
+import { translate as translateCommon } from './messages.js?v=4e489e3c0d2d';
 
 const languages = {
   ko: ['한국어', '언어 변경'],
@@ -100,7 +100,7 @@ const excluded = [
   'kbd','samp','math','.katex','.monaco-editor','.cm-editor','.view-lines',
   '[translate=no]','[data-no-i18n]','zoj-language','option:not([value])','[dir=auto]',
   '.zoj-statement','.prose','.markdown-body','.notice-body','.notice-content','.practice-user-text',
-  '.solver-affiliations','.solver-status-message','.solver-card-link','.practice-detail-title',
+  '.solver-affiliations','.solver-status-message','.solver-card-link','.practice-detail-title > :not(.zoj-tier)',
   '.practice-catalog-heading a','.practice-catalog-source','.board-file','.board-thread h1','.board-article h1','.practice-post-title','.board-mark','.practice-group-post strong',
   '.zoj-header__account-identity','.zoj-header__account-name','.zoj-header__account-email','.zoj-header__account-handle',
   '.zoj-inbox-message','.team-name','.contest-name','.problem-title','.profile-bio',
