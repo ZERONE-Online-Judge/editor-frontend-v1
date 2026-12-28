@@ -13,6 +13,7 @@
     550 4.65cqw/1.65 ui-monospace,
     monospace;
   white-space: pre;
+  text-align: left;
   counter-reset: line;
 }
 .editor-solution span {
