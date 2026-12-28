@@ -94,7 +94,10 @@ customElements.define('zoj-language', LanguagePicker);
 // identity, input state, and subsequent updates from the rendering framework.
 const excluded = [
   'script','style','template','noscript','[contenteditable]:not([contenteditable=false])',
-  'pre','code','kbd','samp','math','.katex','.monaco-editor','.cm-editor','.view-lines',
+  // The verdict diagram contains localized sample labels, not submitted code.
+  'pre:not([data-zoj-judge-section="verdicts"] .judge-verdict-visual)',
+  'code:not([data-zoj-judge-section="verdicts"] .judge-verdict-visual > code)',
+  'kbd','samp','math','.katex','.monaco-editor','.cm-editor','.view-lines',
   '[translate=no]','[data-no-i18n]','zoj-language','option:not([value])','[dir=auto]',
   '.zoj-statement','.prose','.markdown-body','.notice-body','.notice-content','.practice-user-text',
   '.solver-affiliations','.solver-status-message','.solver-card-link','.practice-detail-title',

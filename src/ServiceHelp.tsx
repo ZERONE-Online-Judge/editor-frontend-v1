@@ -1,5 +1,5 @@
 // Shared source in core_services_v1/tools/site_ui. Publish with sync_site_ui.py.
-import { useState, type ReactNode } from "react";
+import { useState, useSyncExternalStore, type ReactNode } from "react";
 import "./ServiceHelp.css";
 
 type HelpPageProps = {
@@ -17,6 +17,11 @@ function searchable(text: string) {
   return text.normalize("NFC").toLowerCase().replace(/\s/g, "");
 }
 
+function subscribe(refresh: () => void) {
+  window.addEventListener("zoj:languagechange", refresh);
+  return () => window.removeEventListener("zoj:languagechange", refresh);
+}
+
 export default function ServiceHelp({
   title,
   questions,
@@ -25,9 +30,29 @@ export default function ServiceHelp({
 }: HelpPageProps) {
   const [query, setQuery] = useState("");
   const term = searchable(query);
-  const answers = questions.filter((q) =>
-    searchable([q.title, ...q.items].join(" ")).includes(term),
+  const language = useSyncExternalStore(
+    subscribe,
+    () => document.documentElement.lang,
+    () => "ko",
   );
+  const translate =
+    language !== "ko"
+      ? (window as Window & { zojTranslate?: (text: string) => string })
+          .zojTranslate
+      : undefined;
+  const answers = questions.filter((q) => {
+    if (!term) return true;
+    const texts = [q.title, ...q.items];
+    return (
+      searchable(texts.join(" ")).includes(term) ||
+      (translate &&
+        searchable(
+          texts
+            .map((text) => translate(text.trim().replace(/\s+/g, " ")))
+            .join(" "),
+        ).includes(term))
+    );
+  });
   return (
     <div className="zh-help" id="support-content">
       <header className="zh-help-top">
