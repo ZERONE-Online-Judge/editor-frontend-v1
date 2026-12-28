@@ -446,6 +446,14 @@ header.zoj-header .zoj-header__account-menu {
   overflow-y: auto;
   border-radius: 16px;
 }
+header.zoj-header a.zoj-header__account-summary {
+  color: inherit;
+  text-decoration: none;
+  border-radius: 8px;
+}
+header.zoj-header a.zoj-header__account-summary:is(:hover, :focus-visible) strong {
+  color: var(--zt-accent, #4f46c9);
+}
 header.zoj-header .zoj-header__account-trigger:has(.zs-photo:not([hidden])) {
   padding: 0;
   border: none;

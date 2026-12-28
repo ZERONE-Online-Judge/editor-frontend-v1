@@ -25,7 +25,7 @@ import {
   useParams,
 } from 'react-router-dom';
 import { api, patch } from './lib/api';
-import { securityUrl } from './lib/sharedLogin';
+import { editorReturnPath, securityUrl } from './lib/sharedLogin';
 import { useAuth } from './lib/authContext';
 import { useEditorTitle } from './lib/pageTitle';
 import type { User } from './lib/types';
@@ -280,7 +280,12 @@ function Layout() {
                 href: loading
                   ? undefined
                   : user
-                    ? securityUrl('profile')
+                    ? authMode === 'sso'
+                      ? `${ssoOrigin}/account?${new URLSearchParams({
+                          client: 'editor',
+                          next: editorReturnPath(),
+                        })}`
+                      : securityUrl('profile')
                     : '/login',
                 'data-zoj-login-url':
                   authMode === 'sso' && !loading && !user

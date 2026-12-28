@@ -16,12 +16,12 @@ template.innerHTML = `
     <span class="zs-photo" aria-hidden="true" hidden></span>${userIcon}<span class="zoj-header__action-label">내 정보</span>
   </button>
   <section class="zoj-header__account-menu" aria-label="내 정보 메뉴" hidden>
-    <div class="zoj-header__account-summary">
+    <a class="zoj-header__account-summary" aria-label="내 프로필">
       <span class="zoj-header__account-avatar" aria-hidden="true"></span>
       <div class="zoj-header__account-identity">
         <strong><b></b><zoj-service-master-badge hidden></zoj-service-master-badge></strong><div><span></span></div>
       </div>
-    </div>
+    </a>
     <zoj-practice-summary hidden></zoj-practice-summary>
     <div class="zoj-header__account-actions">
       <a class="zoj-header__account-edit">
@@ -91,7 +91,8 @@ class ZojHeaderAccount extends HTMLElement {
         trigger,
         logout,
         link: this.querySelector('.zoj-header__account'),
-        edit: menu.querySelector('a'),
+        summary: menu.querySelector('.zoj-header__account-summary'),
+        edit: menu.querySelector('.zoj-header__account-edit'),
         avatar: menu.querySelector('.zoj-header__account-avatar'),
         handle: menu.querySelector('strong > b'),
         badge: menu.querySelector('zoj-service-master-badge'),
@@ -212,7 +213,7 @@ class ZojHeaderAccount extends HTMLElement {
 
   #update() {
     if (!this.#elements) return;
-    const { link, trigger, edit } = this.#elements;
+    const { link, trigger, summary, edit } = this.#elements;
     const state = this.getAttribute('state');
     const signedIn = state === 'signed-in';
     const label =
@@ -222,6 +223,8 @@ class ZojHeaderAccount extends HTMLElement {
           ? '로그인'
           : '내 정보';
     const href = this.getAttribute('href');
+    if (signedIn && href) summary.href = href.split('#')[0] + '#overview';
+    else summary.removeAttribute('href');
     for (const anchor of [link, edit]) {
       if (href) anchor.setAttribute('href', href);
       else anchor.removeAttribute('href');
