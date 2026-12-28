@@ -1,7 +1,6 @@
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Icon } from '../components/ui';
 import EditorPreview from './editor-preview/EditorPreview';
 import '../service-home.css';
 import './EditorHome.css';
@@ -23,19 +22,16 @@ const workflow = [
 
 const packageUses = [
   {
-    icon: 'branch',
     title: 'Polygon 패키지',
     description:
       'Polygon ZIP을 가져와 편집하고, ZOJ 에디터나 Polygon 형식으로 내보내세요.',
   },
   {
-    icon: 'box',
     title: '대회에 출제',
     description:
       '등록 권한이 있는 대회와 부문을 선택해 검증한 버전을 올리세요.',
   },
   {
-    icon: 'upload',
     title: '문제집에 공개',
     description: '문제집에 공개를 요청하면 검토를 거쳐 문제 목록에 올라가요.',
   },
@@ -59,7 +55,27 @@ export default function EditorHome() {
             </Link>
           </div>
         </div>
-        <div className="zh-art" aria-hidden="true" />
+        <div className="zh-visual" aria-hidden="true" translate="no">
+          <code className="editor-solution">
+            <span>
+              <b>def</b> <em>solve</em>(a, b):
+            </span>
+            <span>
+              {'    '}
+              <b>return</b> a + b
+            </span>
+            <span />
+            <span>
+              <b>assert</b> <em>solve</em>(3, 5) == 8
+            </span>
+            <span>
+              <b>assert</b> <em>solve</em>(0, 0) == 0
+            </span>
+            <span>
+              <b>assert</b> <em>solve</em>(-4, 2) == -2
+            </span>
+          </code>
+        </div>
       </header>
       <section
         className="zh-wrap zh-section zh-dashboard editor-flow"
@@ -95,12 +111,9 @@ export default function EditorHome() {
       >
         <h2 id="editor-package-uses-title">완성한 문제 활용하기</h2>
         <ul className="zh-rows">
-          {packageUses.map(({ icon, title, description }) => (
+          {packageUses.map(({ title, description }) => (
             <li className="zh-row" key={title}>
-              <h3>
-                <Icon name={icon} size={20} />
-                {title}
-              </h3>
+              <h3>{title}</h3>
               <p>{description}</p>
             </li>
           ))}

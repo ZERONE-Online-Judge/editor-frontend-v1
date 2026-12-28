@@ -1,6 +1,39 @@
 .editor-home {
-  --zh-art: url('./studio.svg');
   --zh-tint: #5a97ff;
+}
+.editor-home .zh-visual {
+  container-type: inline-size;
+}
+.editor-solution {
+  background: transparent;
+  padding: 0;
+  justify-self: center;
+  color: var(--zh-ink);
+  font:
+    550 4.65cqw/1.65 ui-monospace,
+    monospace;
+  white-space: pre;
+  counter-reset: line;
+}
+.editor-solution span {
+  display: block;
+  counter-increment: line;
+}
+.editor-solution span::before {
+  content: counter(line);
+  display: inline-block;
+  color: var(--zh-muted);
+  opacity: 0.65;
+  margin-right: 1.25em;
+  padding-right: 1em;
+  border-right: 1px solid currentColor;
+}
+.editor-solution b {
+  color: var(--zh-purple);
+}
+.editor-solution em {
+  font-style: normal;
+  color: var(--zt-good, #007a68);
 }
 .editor-flow ol,
 .editor-home .zh-rows {

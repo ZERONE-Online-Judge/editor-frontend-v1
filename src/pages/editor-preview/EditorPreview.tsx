@@ -1,5 +1,5 @@
 import type { PropsWithChildren } from 'react';
-import { CheckCircle2, FileArchive } from 'lucide-react';
+import { CheckCircle2 } from 'lucide-react';
 import './EditorPreview.css';
 
 // The hairline window is adapted from Stageshow's MIT-licensed window kit.
@@ -60,7 +60,6 @@ export default function EditorPreview({ step }: { step: number }) {
             <>
               <p>검증한 지문과 풀이, 테스트를 하나의 파일로 모았어요.</p>
               <div className="editor-archive">
-                <FileArchive size={33} />
                 <code>sum.zip</code>
                 <span>생성 완료</span>
               </div>
