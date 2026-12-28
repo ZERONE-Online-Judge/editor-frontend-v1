@@ -1,4 +1,4 @@
-import { connectSelect } from './zoj-select.js?v=5b97e4ac0960';
+import { connectSelect } from './zoj-select.js?v=fe16f9c82de6';
 
 const endpoint = 'https://sso.zoj.kr/api/public/contact-inquiries';
 const services = {
@@ -77,7 +77,7 @@ class ZojContactForm extends HTMLElement {
     this.#form = content.querySelector('form');
     this.#feedback = content.querySelector('.contact-feedback');
     const hosting = window.location.pathname.replace(/\/$/, '') === '/support/host';
-    const requested = new URLSearchParams(location.search).get('service');
+    const requested = new window.URLSearchParams(window.location.search).get('service');
     const preset = hosting
       ? 'contest'
       : requested === 'admin' ? 'common' : requested;

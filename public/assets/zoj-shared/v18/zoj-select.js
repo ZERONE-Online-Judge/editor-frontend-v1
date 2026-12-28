@@ -81,8 +81,8 @@ export function connectSelect(select) {
     if (!option || option.disabled || select.matches(':disabled')) return;
     close();
     select.value = option.value;
-    select.dispatchEvent(new Event('input', { bubbles: true }));
-    select.dispatchEvent(new Event('change', { bubbles: true }));
+    select.dispatchEvent(new window.Event('input', { bubbles: true }));
+    select.dispatchEvent(new window.Event('change', { bubbles: true }));
     trigger.focus({ preventScroll: true });
   }
   function move(start, direction) {
@@ -143,7 +143,7 @@ export function connectSelect(select) {
   on(window, 'scroll', place, true);
   on(window, 'resize', place);
   on(select, 'change', sync);
-  on(select.form, 'reset', () => { close(); queueMicrotask(sync); });
+  on(select.form, 'reset', () => { close(); window.queueMicrotask(sync); });
   on(select, 'invalid', event => {
     event.preventDefault();
     open();
