@@ -2933,5 +2933,32 @@
     "Could not load the page",
     "画面を読み込めませんでした",
     "无法加载页面"
+  ],
+  "계정을 확인하고 있습니다.": [
+    "Checking your account…",
+    "アカウントを確認しています。",
+    "正在检查账号。"
+  ],
+  "ZOJ 로그인": ["Sign in to ZOJ", "ZOJ にログイン", "登录 ZOJ"],
+  "패스키·이메일·비밀번호로 인증한 뒤 에디터로 돌아옵니다.": [
+    "Sign in with a passkey or your email and password to return to the editor.",
+    "パスキーまたはメールアドレスとパスワードでログインすると、エディタに戻ります。",
+    "使用通行密钥或邮箱和密码登录后，将返回编辑器。"
+  ],
+  "로그인 연결을 확인하지 못했습니다.": [
+    "Could not connect to the sign-in service.",
+    "ログインサービスに接続できませんでした。",
+    "无法连接到登录服务。"
+  ],
+  "다시 시도": ["Try again", "再試行", "重试"],
+  "ZOJ 공통 로그인으로 이동하고 있습니다.": [
+    "Redirecting to ZOJ single sign-on…",
+    "ZOJ 共通ログイン画面に移動しています。",
+    "正在跳转到 ZOJ 统一登录页面。"
+  ],
+  "ZOJ 로그인으로 계속": [
+    "Continue to ZOJ sign-in",
+    "ZOJ ログインに進む",
+    "前往 ZOJ 登录页面"
   ]
 }
