@@ -35,7 +35,6 @@ import PasswordForm from './components/PasswordForm';
 import SiteFooter from './components/SiteFooter';
 import PasswordSetupGuidance from './components/PasswordSetupGuidance';
 import ServiceHelp from './ServiceHelp';
-import EditorHome from './pages/EditorHome';
 const ZojTransfer = lazy(() => import('./pages/ZojTransfer'));
 const Login = lazy(() => import('./pages/Login'));
 const EditorContact = lazy(() =>
@@ -113,6 +112,11 @@ function EditorHeaderLinks({ onNavigate }: { onNavigate?: () => void }) {
       </li>
     </>
   );
+}
+
+function EditorIndex() {
+  const { search, hash } = useLocation();
+  return <Navigate replace to={{ pathname: '/problems', search, hash }} />;
 }
 
 function Layout() {
@@ -518,11 +522,7 @@ const router = createBrowserRouter([
     children: [
       {
         path: '/',
-        element: (
-          <EditorPage>
-            <EditorHome />
-          </EditorPage>
-        ),
+        element: <EditorIndex />,
       },
       {
         path: '/login',

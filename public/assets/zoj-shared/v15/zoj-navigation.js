@@ -17,11 +17,9 @@ const catalogViews = [
   ['알고리즘별로 풀기', '/problems/algorithms'],
 ];
 // Desktop tabs and the mobile groups are built from the same destinations.
-// The mobile service icons already lead to each product's landing page.
 const sections = {
   home: [],
   problems: [
-    ['문제집 홈', '/'],
     ['문제 목록', '/problems', '문제 풀이'],
     ['문제셋', '/problems/workbooks', '문제 풀이'],
     ['제출 현황', '/problems/status', '활동'],
@@ -35,14 +33,12 @@ const sections = {
     ['도움말', '/help', '이용 안내'],
   ],
   editor: [
-    ['에디터 소개', '/'],
     ['내 문제', '/problems', '문제 제작'],
     ['제작 가이드', '/help', '문제 제작'],
     ['지원 언어', '/judge-status', '이용 안내'],
     ['도움말', '/help/faq', '이용 안내'],
   ],
   contest: [
-    ['대회 홈', '/'],
     ['대회 목록', '/contests', '대회 참여'],
     ['참가 방법', '/support', '대회 참여'],
     ['대회 규칙', '/support/rules', '대회 참여'],

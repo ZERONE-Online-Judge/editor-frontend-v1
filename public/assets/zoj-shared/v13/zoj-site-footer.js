@@ -68,7 +68,6 @@ const profiles = {
     description: '알고리즘 문제 제작과 검증',
     explore: [
       ['내 문제', serviceUrl('editor', 'problems')],
-      ['에디터 소개', serviceUrl('editor', '')],
       ['제작 가이드', serviceUrl('editor', 'help')],
       ['채점 안내', serviceUrl('editor', 'judge-status')],
       notices,
