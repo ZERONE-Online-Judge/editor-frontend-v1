@@ -158,6 +158,7 @@ const observer = new window.MutationObserver(records => {
     const target = record.target.nodeType === 3 ? record.target.parentElement : record.target;
     if (!target || target.closest?.(excluded)) continue;
     if (record.type !== 'attributes' && target.localName === 'textarea') continue;
+    if (record.attributeName === 'label' && target.localName !== 'optgroup') continue;
     if (record.attributeName === 'data-no-i18n') visit(target);
     else if (record.type === 'attributes') update(target, record.attributeName);
     else if (record.type === 'characterData') {
@@ -174,6 +175,7 @@ function visit(node) {
     return;
   }
   if (node.nodeType !== 1 || node.matches(excluded)) return;
+  if (node.localName === 'optgroup' && node.hasAttribute('label')) update(node, 'label');
   for (const attr of attributes) if (node.hasAttribute(attr)) update(node, attr);
   // Translate the field hint, never the text a user typed or its default value.
   if (node.localName === 'textarea') return;
@@ -182,7 +184,7 @@ function visit(node) {
 }
 function observe(root) {
   if (locale !== 'ko' && !observed.has(root)) {
-    observer.observe(root, { subtree: true, childList: true, characterData: true, attributeFilter: [...attributes, 'data-no-i18n'] });
+    observer.observe(root, { subtree: true, childList: true, characterData: true, attributeFilter: [...attributes, 'label', 'data-no-i18n'] });
     observed.add(root);
   }
   for (const node of root.children) visit(node);

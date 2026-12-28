@@ -41,9 +41,15 @@ export const translateGuide: Translator = (label, language) => {
   if (/^\d+(?:\.\d+)?초(?: · \d+(?:\.\d+)?초)*$/.test(label)) {
     return label.replace(/초/g, column === 0 ? " s" : " 秒");
   }
-  if (label.startsWith("현재 카탈로그의 ")) {
-    const parts = label.split(/(?<=입니다\.) /);
-    if (parts.every(lookup)) return parts.map(lookup).join(" ");
+  // The benchmark joins the environment description and calibration note
+  // into one text node for both current and historical results.
+  for (const prefix of [
+    "현재 카탈로그의 언어·작업별 실측입니다.",
+    "2026-12-04 이전 실행 환경의 측정값입니다. 현재 환경의 성능을 나타내지 않습니다.",
+  ]) {
+    if (!label.startsWith(prefix + " ")) continue;
+    const note = lookup(label.slice(prefix.length + 1));
+    if (note) return lookup(prefix) + " " + note;
   }
 
   const adjustment =
