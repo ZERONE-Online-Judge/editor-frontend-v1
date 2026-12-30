@@ -9,7 +9,10 @@ const services = {
   sso: 'ZOJ SSO',
   problems: 'ZOJ Problems',
 };
-const styles = new URL('./zoj-contact-form.css?v=282354e1158d', import.meta.url);
+const styles = new URL(
+  './zoj-contact-form.css?v=34219b11dcb1',
+  import.meta.url,
+);
 const template = document.createElement('template');
 template.innerHTML = `
   <section class="contact-page" aria-labelledby="contact-title" hidden>
@@ -46,6 +49,11 @@ template.innerHTML = `
         <label>문의 내용 <span aria-hidden="true">*</span>
           <textarea name="message" rows="6" maxlength="4000" required></textarea>
         </label>
+        <div class="cert-choice contact-note" hidden>
+          <label><input type="checkbox" name="certification_requested" aria-describedby="cert-terms">ZOJ 인증 대회 신청</label>
+          <a href="/support/certification" target="_blank" rel="noopener">ZOJ 인증 대회란? ↗</a>
+          <p id="cert-terms">시작 14일 전까지 신청하고 7일 전까지 검수 자료를 제출해 주세요. 인증을 신청하면 ZOJ의 최종 승인 후에만 대회를 시작할 수 있습니다.</p>
+        </div>
         <p class="contact-note">이름과 이메일은 문의를 처리하고 답변을 보내는 데 사용합니다. <a href="https://zoj.kr/support/privacy/">개인정보처리방침</a></p>
         <button type="submit">문의 보내기</button>
       </fieldset>
@@ -76,17 +84,30 @@ class ZojContactForm extends HTMLElement {
     css.addEventListener('error', reveal, { once: true });
     this.#form = content.querySelector('form');
     this.#feedback = content.querySelector('.contact-feedback');
-    const hosting = window.location.pathname.replace(/\/$/, '') === '/support/host';
-    const requested = new window.URLSearchParams(window.location.search).get('service');
+    const hosting =
+      window.location.pathname.replace(/\/$/, '') === '/support/host';
+    const requested = new window.URLSearchParams(window.location.search).get(
+      'service',
+    );
     const preset = hosting
       ? 'contest'
-      : requested === 'admin' ? 'common' : requested;
+      : requested === 'admin'
+        ? 'common'
+        : requested;
     const service = this.#form.elements.namedItem('service');
     if (Object.hasOwn(services, preset)) {
       for (const option of service.options)
         option.defaultSelected = option.value === preset;
     }
+    const choice = content.querySelector('.cert-choice');
+    if (!hosting) choice.remove();
     if (hosting) {
+      choice.hidden = false;
+      choice.querySelector('input').checked =
+        new window.URLSearchParams(location.search).get('certification') === '1';
+      content.querySelector('button[type="submit"]').textContent = '개최 신청하기';
+      this.#form.elements.namedItem('title').parentNode.firstChild.textContent = '대회명 ';
+      this.#form.elements.namedItem('message').parentNode.firstChild.textContent = '개최 계획 ';
       service.closest('.contact-service').hidden = true;
       const title = this.#form.elements.namedItem('title');
       title.maxLength = 140;
@@ -140,7 +161,7 @@ class ZojContactForm extends HTMLElement {
   }
 
   #notify() {
-    const dirty = ['title', 'name', 'email', 'message'].some(
+    const dirty = this.#form.elements.namedItem('certification_requested')?.checked || ['title', 'name', 'email', 'message'].some(
       (field) => this.#form.elements.namedItem(field).value.length > 0,
     );
     this.dispatchEvent(
@@ -170,9 +191,17 @@ class ZojContactForm extends HTMLElement {
       }
     }
 
-    if (this.#form.elements.namedItem('service').closest('.contact-service').hidden) {
+    if (
+      this.#form.elements.namedItem('service').closest('.contact-service')
+        .hidden
+    ) {
       data.service = 'contest';
-      data.title = '[대회 개최] ' + data.title;
+      if (data.certification_requested) {
+        data.certification_requested = true;
+        data.title = '[ZOJ 인증 대회] ' + data.title;
+      } else {
+        data.title = '[대회 개최] ' + data.title;
+      }
     }
     const request = new AbortController();
     const fieldset = this.#form.querySelector('fieldset');
@@ -180,13 +209,14 @@ class ZojContactForm extends HTMLElement {
     this.#request = request;
     fieldset.disabled = true;
     this.#form.setAttribute('aria-busy', 'true');
+    const submitLabel = submit.textContent;
     submit.textContent = '보내는 중…';
     this.#feedback.hidden = true;
     this.#notify();
     try {
       const response = await fetch(endpoint, {
         method: 'POST',
-        credentials: 'omit',
+        credentials: data.certification_requested ? 'include' : 'omit',
         headers: {
           'Content-Type': 'application/json',
           Accept: 'application/json',
@@ -202,6 +232,7 @@ class ZojContactForm extends HTMLElement {
       if (response.status === 201 && result?.data) {
         this.#form.reset();
         this.#message(
+          data.certification_requested ? 'ZOJ 인증 대회 신청을 접수했습니다. 입력한 이메일로 답변을 보내드릴게요.' :
           '문의를 접수했습니다. 입력한 이메일로 답변을 보내드릴게요.',
           'success',
         );
@@ -224,7 +255,7 @@ class ZojContactForm extends HTMLElement {
       this.#request = undefined;
       fieldset.disabled = false;
       this.#form.removeAttribute('aria-busy');
-      submit.textContent = '문의 보내기';
+      submit.textContent = submitLabel;
       this.#notify();
     }
   }

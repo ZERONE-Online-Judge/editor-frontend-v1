@@ -87,3 +87,25 @@
   .contact-row { grid-template-columns: minmax(0, 1fr); }
   .contact-form button[type=submit] { width: 100%; }
 }
+
+.cert-choice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .4rem 1rem;
+  border-block: 1px solid var(--zt-line, #e2e6ef);
+  padding-block: 1rem;
+}
+.cert-choice label { display: inline-flex; gap: .5rem; align-items: center; cursor: pointer; }
+.cert-choice input[type=checkbox] {
+  width: 1.08rem;
+  height: 1.08rem;
+  min-height: 0;
+  margin: 0;
+  accent-color: var(--zt-accent, #5045d7);
+  cursor: pointer;
+}
+.cert-choice a { font-weight: 600; text-decoration: none; }
+.cert-choice a:hover { text-decoration: underline; }
+.cert-choice p { flex-basis: 100%; margin: 0; line-height: 1.65; }
