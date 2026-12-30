@@ -104,7 +104,7 @@ class ZojContactForm extends HTMLElement {
     if (hosting) {
       choice.hidden = false;
       choice.querySelector('input').checked =
-        new window.URLSearchParams(location.search).get('certification') === '1';
+        new window.URLSearchParams(window.location.search).get('certification') === '1';
       content.querySelector('button[type="submit"]').textContent = '개최 신청하기';
       this.#form.elements.namedItem('title').parentNode.firstChild.textContent = '대회명 ';
       this.#form.elements.namedItem('message').parentNode.firstChild.textContent = '개최 계획 ';
