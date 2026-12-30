@@ -66,14 +66,14 @@
   padding: 0.5rem 1rem;
   border: 0;
   border-radius: 0.52rem;
-  background: #5045d7;
+  background: var(--zt-primary, #5045d7);
   color: #fff;
   font: inherit;
   font-size: 0.88rem;
   font-weight: 680;
   cursor: pointer;
 }
-.contact-form button[type=submit]:hover:not(:disabled) { background: #4136bd; }
+.contact-form button[type=submit]:hover:not(:disabled) { background: var(--zt-primary-hover, #4136bd); }
 .contact-form button:disabled { opacity: 0.68; cursor: default; }
 
 .contact-note { margin: 0; color: var(--zt-muted, #64748b); font-size: 0.8rem; word-break: keep-all; }

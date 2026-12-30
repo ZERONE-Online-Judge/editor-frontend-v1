@@ -1314,7 +1314,7 @@ svg {
   background: #4aaa7b;
 }
 .working-dot.accent {
-  background: #8b83d8;
+  background: var(--zt-accent-edge, #8b83d8);
 }
 .working-dot.warning {
   background: #d0a34c;
@@ -1589,7 +1589,7 @@ svg {
   flex-shrink: 0;
 }
 .editor-modal::backdrop {
-  background: #171a3440;
+  background: var(--zt-overlay, #171a3440);
   backdrop-filter: blur(3px);
 }
 .modal-heading {
@@ -3594,7 +3594,7 @@ svg {
 .check-cell input {
   width: 16px;
   height: 16px;
-  accent-color: #4f46e5;
+  accent-color: var(--zt-accent, #4f46e5);
   cursor: pointer;
 }
 .problem-folder-link {
@@ -5032,7 +5032,7 @@ svg {
   height: 1rem;
   margin-top: 0.15rem;
   flex: none;
-  accent-color: #5547ff;
+  accent-color: var(--zt-accent, #5547ff);
 }
 .permission-option span {
   min-width: 0;
@@ -5489,7 +5489,7 @@ svg {
     width: 3px;
     height: 18px;
     border-radius: 0 3px 3px 0;
-    background: #6354df;
+    background: var(--zt-accent, #6354df);
   }
   .workspace-navigation
     :is(.workspace-nav-label, .nav-readiness, .nav-count, .sidebar-bottom) {

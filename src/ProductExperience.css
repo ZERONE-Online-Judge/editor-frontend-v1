@@ -45,13 +45,13 @@
   border-color: var(--zt-edge, #c4c9d4);
 }
 .editor-app .button.primary {
-  background: #5146d8;
+  background: var(--zt-primary, #5146d8);
   border-color: var(--zt-accent, #5146d8);
   color: white;
   box-shadow: 0 2px 3px #4338ca14;
 }
 .editor-app .button.primary:hover:not(:disabled) {
-  background: #4438c2;
+  background: var(--zt-primary-hover, #4438c2);
   border-color: var(--zt-accent, #4438c2);
 }
 .editor-app .button.danger {

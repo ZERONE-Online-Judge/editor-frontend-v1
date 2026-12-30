@@ -10,7 +10,7 @@ const services = {
   problems: 'ZOJ Problems',
 };
 const styles = new URL(
-  './zoj-contact-form.css?v=34219b11dcb1',
+  './zoj-contact-form.css?v=4bf319c411d6',
   import.meta.url,
 );
 const template = document.createElement('template');

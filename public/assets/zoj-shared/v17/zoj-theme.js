@@ -22,7 +22,7 @@
 
   function apply(theme) {
     root.dataset.zojTheme = theme;
-    if (meta) meta.content = theme === 'dark' ? '#101421' : lightColor;
+    if (meta) meta.content = theme === 'dark' ? '#141414' : lightColor;
     for (const control of document.querySelectorAll('zoj-theme-toggle')) {
       control.update();
     }

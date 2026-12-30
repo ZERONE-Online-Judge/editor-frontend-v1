@@ -27,7 +27,7 @@ const serviceUrl = (id, path) =>
     serviceDestinations.find((item) => item.product === id).href,
   ).href;
 
-const stylesheet = new URL('./zoj-site-footer.css?v=149eb58d9b41', import.meta.url);
+const stylesheet = new URL('./zoj-site-footer.css?v=c737ce408572', import.meta.url);
 const mark = new URL('../v5/zoj-mark.png', import.meta.url);
 const footer = document.createElement('template');
 const home = serviceDestinations.find(({ product }) => product === 'home');

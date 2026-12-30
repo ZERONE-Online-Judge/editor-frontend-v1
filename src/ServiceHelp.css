@@ -23,7 +23,7 @@
   isolation: isolate;
   background:
     radial-gradient(ellipse 42% 130% at 80% 45%, var(--zt-accent-soft, #e3ddff), transparent 95%),
-    radial-gradient(ellipse 34% 100% at 54% 100%, var(--zt-good-soft, #dcf7ef), transparent 98%),
+    radial-gradient(ellipse 34% 100% at 54% 100%, var(--zt-panel, #dcf7ef), transparent 98%),
     var(--zt-inset, #f9f9fd);
   border-bottom: 1px solid var(--faq-edge);
   padding: clamp(34px, 3.4vw, 56px) 0;
@@ -105,6 +105,9 @@
 .zh-help a:hover {
   text-decoration: underline;
   text-underline-offset: 4px;
+}
+:root[data-zoj-theme="dark"] .zh-help-art {
+  filter: grayscale(1);
 }
 .zh-help-art {
   position: absolute;
@@ -299,7 +302,7 @@
   border-radius: 11px;
 }
 .zh-help-contact a:hover {
-  background: #4731bc;
+  background: var(--zt-primary-hover, #4731bc);
   text-decoration: none;
 }
 .zh-help :is(a, button, summary):focus-visible {

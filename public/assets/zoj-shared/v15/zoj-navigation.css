@@ -272,7 +272,7 @@ zoj-site-nav dialog.zs-sheet:not([open]) {
   display: none;
 }
 zoj-site-nav .zs-sheet::backdrop {
-  background: #14112c52;
+  background: var(--zt-overlay, #14112c52);
   backdrop-filter: blur(3px);
 }
 zoj-site-nav .zs-heading {
@@ -409,7 +409,7 @@ zoj-site-nav .zs-results .zs-group a[aria-current] {
   font-weight: 740;
 }
 zoj-site-nav .zs-results .zs-services [aria-current] {
-  box-shadow: inset 0 0 0 1.5px #b8afff;
+  box-shadow: inset 0 0 0 1.5px var(--zt-accent-edge, #b8afff);
 }
 @media (max-width: 392px) {
   zoj-site-nav dialog.zs-drawer[open] {

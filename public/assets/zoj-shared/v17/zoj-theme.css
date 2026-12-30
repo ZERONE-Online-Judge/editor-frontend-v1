@@ -8,28 +8,31 @@
 @media screen {
   :root[data-zoj-theme="dark"] {
     --zt-scheme: dark;
-    --zt-page: #101421;
-    --zt-panel: #191f30;
-    --zt-inset: #222a3e;
-    --zt-hover: #303950;
-    --zt-glass: #191f30ee;
-    --zt-line: #374158;
-    --zt-edge: #65728e;
-    --zt-ink: #f3f5ff;
-    --zt-text: #d6ddf0;
-    --zt-muted: #b3bfd9;
-    --zt-accent: #bab2ff;
-    --zt-accent-hover: #d7d1ff;
-    --zt-accent-soft: #312e58;
-    --zt-accent-edge: #766ccb;
-    --zt-primary: #6151dc;
-    --zt-primary-hover: #5141c8;
+    --zt-page: #141414;
+    --zt-panel: #1e1e1e;
+    --zt-inset: #282828;
+    --zt-hover: #353535;
+    --zt-glass: #1e1e1eee;
+    --zt-overlay: #00000085;
+    --zt-line: #3e3e3e;
+    --zt-edge: #818181;
+    --zt-ink: #f5f5f5;
+    --zt-text: #dbdbdb;
+    --zt-muted: #b3b3b3;
+    --zt-secondary: var(--zt-muted);
+    --zt-accent: #ffffff;
+    --zt-accent-hover: #dedede;
+    --zt-accent-soft: #343434;
+    --zt-accent-edge: #999999;
+    /* Filled actions carry white labels, including inside shadow roots. */
+    --zt-primary: #545454;
+    --zt-primary-hover: #656565;
+    --zt-info: var(--zt-text);
+    --zt-info-soft: var(--zt-inset);
+    --zt-info-edge: #646464;
     --zt-good: #72e5bc;
     --zt-good-soft: #143d37;
     --zt-good-edge: #378872;
-    --zt-info: #90caff;
-    --zt-info-soft: #203955;
-    --zt-info-edge: #4b80b8;
     --zt-warn: #ffd486;
     --zt-warn-soft: #48351c;
     --zt-warn-edge: #ab793c;
@@ -53,7 +56,7 @@
     outline-offset: 2px;
   }
   :where([data-zoj-theme="dark"]) ::selection {
-    background: #574eb2;
+    background: var(--zt-primary);
     color: white;
   }
 }

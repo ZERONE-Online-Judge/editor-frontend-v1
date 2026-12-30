@@ -7,9 +7,9 @@
   box-sizing: border-box;
 }
 .zoj-footer {
-  --footer-surface: #191e30;
-  --footer-text: #c6cbda;
-  --footer-muted: #a1a9bf;
+  --footer-surface: var(--zt-page, #191e30);
+  --footer-text: var(--zt-text, #c6cbda);
+  --footer-muted: var(--zt-secondary, #a1a9bf);
   background: var(--footer-surface);
   color: var(--footer-text);
   border-top: 1px solid #ffffff08;
@@ -38,7 +38,7 @@
   object-fit: contain;
   padding: 6px;
   border-radius: 10px;
-  background: #eeebff;
+  background: var(--zt-ink, #eeebff);
 }
 .zoj-footer-logo > span {
   display: grid;
@@ -49,7 +49,7 @@
   letter-spacing: -0.04em;
 }
 .zoj-footer-logo > span > span {
-  color: #9fa5b8;
+  color: var(--zt-secondary, #9fa5b8);
   font-size: 10px;
   font-weight: 500;
   letter-spacing: 0.025em;
@@ -60,10 +60,10 @@
   font-weight: 550;
   line-height: 1.65;
   letter-spacing: -0.04em;
-  color: #e8e9ef;
+  color: var(--zt-ink, #e8e9ef);
 }
 .zoj-footer-brand > p > span {
-  color: #b8f28b;
+  color: var(--zt-accent, #b8f28b);
 }
 .zoj-footer-brand-links {
   display: flex;
@@ -103,7 +103,7 @@
 }
 .zoj-footer-navigation h2 {
   font-size: 12px;
-  color: #f1f2f7;
+  color: var(--zt-ink, #f1f2f7);
   font-weight: 650;
   margin: 2px 0 10px;
 }
@@ -129,12 +129,12 @@
 }
 .zoj-footer a:hover,
 .zoj-footer button:hover {
-  color: #b8f28b;
+  color: var(--zt-accent, #b8f28b);
 }
 .zoj-footer a:focus-visible,
 .zoj-footer button:focus-visible,
 .zoj-footer summary:focus-visible {
-  outline: 2px solid #b8f28b;
+  outline: 2px solid var(--zt-accent, #b8f28b);
   outline-offset: 6px;
   border-radius: 2px;
 }
@@ -151,7 +151,7 @@
   cursor: pointer;
   list-style: none;
   font-size: 12px;
-  color: #b4b9c9;
+  color: var(--zt-secondary, #b4b9c9);
 }
 .zoj-footer-team summary::-webkit-details-marker {
   display: none;
@@ -165,7 +165,7 @@
 .zoj-footer-team summary > span > span {
   font-size: 9px;
   letter-spacing: 0.12em;
-  color: #828aa2;
+  color: var(--zt-secondary, #828aa2);
 }
 .zoj-footer-plus {
   font-size: 20px;
@@ -189,10 +189,10 @@
 .zoj-footer-team strong {
   font-size: 13px;
   font-weight: 550;
-  color: #e5e8f1;
+  color: var(--zt-text, #e5e8f1);
 }
 .zoj-footer-team > div span {
-  color: #9ca4ba;
+  color: var(--zt-secondary, #9ca4ba);
   font-size: 11px;
   line-height: 1.6;
 }

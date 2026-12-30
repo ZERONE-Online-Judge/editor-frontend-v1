@@ -58,7 +58,7 @@ body:has(> .statement-image-dialog[open]) {
   font-family: inherit;
 }
 .statement-image-dialog::backdrop {
-  background: #0f172a66;
+  background: var(--zt-overlay, #0f172a66);
 }
 .statement-image-dialog__panel {
   display: flex;
@@ -359,11 +359,11 @@ body:has(> .statement-image-dialog[open]) {
 }
 .statement-image-dialog .statement-image-primary {
   border-color: var(--zt-accent, #4f46e5);
-  background: #4f46e5;
+  background: var(--zt-primary, #4f46e5);
   color: #fff;
 }
 .statement-image-dialog .statement-image-primary:hover:not(:disabled) {
-  background: #4338ca;
+  background: var(--zt-primary-hover, #4338ca);
 }
 .statement-image-empty {
   margin: 0;

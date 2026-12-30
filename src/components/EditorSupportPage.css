@@ -15,7 +15,7 @@
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  background: #171c30;
+  background: var(--zt-panel, #171c30);
   color: #fff;
 }
 
@@ -100,7 +100,7 @@
 
 .editor-support-lead {
   margin: 26px 0 32px;
-  color: #b8bdce;
+  color: var(--zt-secondary, #b8bdce);
   font-size: 16px;
   line-height: 1.9;
   word-break: keep-all;
@@ -193,7 +193,7 @@
   padding: 6px 10px;
   border: 1px solid #ffffff1f;
   border-radius: 6px;
-  color: #c8cddd;
+  color: var(--zt-text, #c8cddd);
   font-size: 12px;
 }
 
