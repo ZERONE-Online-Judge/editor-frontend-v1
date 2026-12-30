@@ -27,85 +27,38 @@ const serviceUrl = (id, path) =>
     serviceDestinations.find((item) => item.product === id).href,
   ).href;
 
-const stylesheet = new URL('./zoj-site-footer.css?v=c737ce408572', import.meta.url);
+const stylesheet = new URL('./zoj-site-footer.css?v=48a66c94028a', import.meta.url);
 const mark = new URL('../v5/zoj-mark.png', import.meta.url);
 const footer = document.createElement('template');
 const home = serviceDestinations.find(({ product }) => product === 'home');
 const notices = ['공지사항', serviceUrl('home', 'notices/')];
 const privacy = ['개인정보처리방침', serviceUrl('home', 'support/privacy/')];
-const judge = ['채점 안내', serviceUrl('contest', 'judge-status')];
+const homeSupport = [
+  notices,
+  ['도움말', serviceUrl('home', 'support/help/')],
+  ['문의', serviceUrl('home', 'support/contact/')],
+  privacy,
+];
 const profiles = {
   home: {
     description: '프로그래밍 대회, 문제 제작, 알고리즘 풀이',
-    explore: [
-      ['ZOJ 둘러보기', serviceUrl('home', '#explore')],
-      ['코딩 테스트란?', serviceUrl('home', '#coding-test')],
-      ['ZOJ에서 열린 대회', serviceUrl('home', '#past-contests')],
-      ['ZOJ 소개', serviceUrl('home', 'about/')],
-      ['대회 소개', serviceUrl('home', 'services/contest/')],
-      ['에디터 소개', serviceUrl('home', 'services/editor/')],
-      ['문제집 소개', serviceUrl('home', 'services/problems/')],
-      notices,
-    ],
-    support: [
-      ['도움말', serviceUrl('home', 'support/help/')],
-      ['문의', serviceUrl('home', 'support/contact/')],
-      privacy,
-    ],
+    support: homeSupport,
   },
   contest: {
     description: '프로그래밍 대회',
-    explore: [['대회 목록', serviceUrl('contest', 'contests')], notices, judge],
-    support: [
-      ['대회 참가 규정', serviceUrl('contest', 'support/rules')],
-      ['대회 도움말', serviceUrl('contest', 'support/help')],
-      ['대회 개최 문의', serviceUrl('contest', 'support/host')],
-      ['대회 문의', serviceUrl('contest', 'support/contact')],
-      privacy,
-    ],
+    support: [notices, ['대회 문의', serviceUrl('contest', 'support/contact')], privacy],
   },
   editor: {
     description: '알고리즘 문제 제작과 검증',
-    explore: [
-      ['내 문제', serviceUrl('editor', 'problems')],
-      ['제작 가이드', serviceUrl('editor', 'help')],
-      ['채점 안내', serviceUrl('editor', 'judge-status')],
-      notices,
-    ],
-    support: [
-      ['에디터 도움말', serviceUrl('editor', 'help/faq')],
-      ['에디터 문의', serviceUrl('editor', 'help/contact')],
-      privacy,
-    ],
+    support: [notices, ['에디터 문의', serviceUrl('editor', 'help/contact')], privacy],
   },
   problems: {
     description: '알고리즘 문제 풀이와 학습',
-    explore: [
-      ['문제 목록', serviceUrl('problems', 'problems')],
-      ['문제셋', serviceUrl('problems', 'problems/workbooks')],
-      ['그룹', serviceUrl('problems', 'problems/groups')],
-      ['제출 현황', serviceUrl('problems', 'problems/status')],
-      notices,
-    ],
-    support: [
-      ['채점 안내', serviceUrl('problems', 'judge-status')],
-      ['문제집 도움말', serviceUrl('problems', 'help')],
-      ['문의', serviceUrl('problems', 'support/contact?service=problems')],
-      privacy,
-    ],
+    support: [notices, ['문의', serviceUrl('problems', 'support/contact?service=problems')], privacy],
   },
   admin: {
     description: 'ZOJ 서비스 운영',
-    explore: [
-      ['대시보드', 'https://admin.zoj.kr/'],
-      ['채점 관리', 'https://admin.zoj.kr/judge'],
-      notices,
-    ],
-    support: [
-      ['도움말', serviceUrl('home', 'support/help/')],
-      ['문의', serviceUrl('home', 'support/contact/')],
-      privacy,
-    ],
+    support: homeSupport,
   },
 };
 
@@ -156,7 +109,7 @@ footer.innerHTML = `
 `;
 
 class ZojSiteFooter extends HTMLElement {
-  static observedAttributes = ['hide-judge-management'];
+  static observedAttributes = ['product'];
 
   constructor() {
     super();
@@ -199,25 +152,17 @@ class ZojSiteFooter extends HTMLElement {
     const profile = profiles[product] ?? profiles.home;
     this.shadowRoot.querySelector('.zoj-footer-description').textContent =
       profile.description;
-    const columns = this.shadowRoot.querySelectorAll(
-      '.zoj-footer-navigation nav',
-    );
-    [profile.explore, profile.support].forEach((links, index) => {
-      const column = columns[index];
-      column.querySelectorAll('a').forEach((link) => link.remove());
-      for (const [text, href] of links) {
-        if (
-          product === 'admin' &&
-          href === 'https://admin.zoj.kr/judge' &&
-          this.hasAttribute('hide-judge-management')
-        )
-          continue;
-        const link = document.createElement('a');
-        link.href = href;
-        link.textContent = text;
-        column.append(link);
-      }
-    });
+    const [explore, support] = this.shadowRoot.querySelectorAll('.zoj-footer-navigation nav');
+    const menu = document.createElement('zoj-explore-links');
+    menu.setAttribute('product', product);
+    explore.replaceChildren(explore.querySelector('h2'), menu);
+    support.replaceChildren(support.querySelector('h2'));
+    for (const [text, href] of profile.support) {
+      const link = document.createElement('a');
+      link.href = href;
+      link.textContent = text;
+      support.append(link);
+    }
   }
 }
 

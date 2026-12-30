@@ -101,6 +101,26 @@
   align-items: flex-start;
   gap: 4px;
 }
+zoj-explore-links {
+  display: contents;
+}
+@media (min-width: 800px) {
+  .zoj-footer-navigation:has(zoj-explore-links > :nth-child(8)) {
+    grid-template-columns: 2fr 1fr;
+  }
+  zoj-explore-links:has(> :nth-child(8)) {
+    display: block;
+    columns: 2;
+    column-gap: 1rem;
+    width: 100%;
+  }
+  zoj-explore-links:has(> :nth-child(8)) a {
+    display: flex;
+    width: fit-content;
+    break-inside: avoid;
+    margin-bottom: 4px;
+  }
+}
 .zoj-footer-navigation h2 {
   font-size: 12px;
   color: var(--zt-ink, #f1f2f7);
@@ -260,7 +280,27 @@
   .zoj-footer-navigation nav {
     gap: 2px;
   }
-  .zoj-footer-navigation h2 {
+  zoj-explore-links {
+  display: contents;
+}
+@media (min-width: 800px) {
+  .zoj-footer-navigation:has(zoj-explore-links > :nth-child(8)) {
+    grid-template-columns: 2fr 1fr;
+  }
+  zoj-explore-links:has(> :nth-child(8)) {
+    display: block;
+    columns: 2;
+    column-gap: 1rem;
+    width: 100%;
+  }
+  zoj-explore-links:has(> :nth-child(8)) a {
+    display: flex;
+    width: fit-content;
+    break-inside: avoid;
+    margin-bottom: 4px;
+  }
+}
+.zoj-footer-navigation h2 {
     margin-bottom: 6px;
   }
   .zoj-footer-navigation a {

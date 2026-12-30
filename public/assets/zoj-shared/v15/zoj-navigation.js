@@ -60,7 +60,7 @@ const productIcons = {
 };
 const url = (product, path) => 'https://' + hosts[product] + path;
 const homeInfo = [
-  ['ZOJ 소개', url('home', '/#explore')],
+  ['ZOJ 둘러보기', url('home', '/#explore')],
   ['코딩 테스트란?', url('home', '/#coding-test')],
   ['ZOJ에서 열린 대회', url('home', '/#past-contests')],
   ['ZOJ 도움말', url('home', '/support/help/')],
@@ -86,6 +86,27 @@ function link([title, href], active = false) {
   if (active) a.setAttribute('aria-current', 'page');
   return a;
 }
+// Compact detail views hide the tabs, but their destinations stay available
+// in the footer. Counts and unread badges belong only in the header.
+class ExploreLinks extends HTMLElement {
+  connectedCallback() {
+    const product = this.getAttribute('product');
+    const tabs = sections[product] ?? [];
+    let items = tabs.length
+      ? tabs.map(([label, path]) => [label, url(product, path)])
+      : paths;
+    if (product === 'admin') {
+      // The signed-in workspace already filters its navigation by permission.
+      const entries = document.querySelectorAll('[data-admin-menu] a.nav-link');
+      if (entries.length)
+        items = Array.from(entries, (a) => [a.textContent.trim(), a.href]);
+    }
+    this.replaceChildren(...items.map((item) => link(item)));
+  }
+}
+if (!customElements.get('zoj-explore-links'))
+  customElements.define('zoj-explore-links', ExploreLinks);
+
 // Reserve only the last measured width in this tab while SSO checks the
 // account and admin shortcut. Never restore controls or identity from storage.
 function reserveActions(header, signal) {
