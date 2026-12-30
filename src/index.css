@@ -5557,7 +5557,7 @@ svg {
   animation: workspace-menu-slide-in 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 .editor-modal.workspace-menu-modal::backdrop {
-  background: rgb(15 23 42 / 0.3);
+  background: rgb(var(--zt-shadow-rgb, 15 23 42) / 0.3);
   animation: workspace-menu-backdrop-in 180ms ease-out both;
 }
 .editor-modal.workspace-menu-modal.is-closing {
@@ -5635,7 +5635,7 @@ svg {
     background-color: rgb(15 23 42 / 0);
   }
   to {
-    background-color: rgb(15 23 42 / 0.3);
+    background-color: rgb(var(--zt-shadow-rgb, 15 23 42) / 0.3);
   }
 }
 @media (prefers-reduced-motion: reduce) {
