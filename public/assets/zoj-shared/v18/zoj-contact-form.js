@@ -214,20 +214,37 @@ class ZojContactForm extends HTMLElement {
     this.#feedback.hidden = true;
     this.#notify();
     try {
-      const response = await fetch(endpoint, {
-        method: 'POST',
-        credentials: data.certification_requested ? 'include' : 'omit',
-        headers: {
-          'Content-Type': 'application/json',
-          Accept: 'application/json',
-        },
-        body: JSON.stringify(data),
-        signal: window.AbortSignal.any([
-          request.signal,
-          window.AbortSignal.timeout(12_000),
-        ]),
-      });
-      const result = await response.json().catch(() => null);
+      const send = (body) =>
+        fetch(endpoint, {
+          method: 'POST',
+          credentials: data.certification_requested ? 'include' : 'omit',
+          headers: {
+            'Content-Type': 'application/json',
+            Accept: 'application/json',
+          },
+          body: JSON.stringify(body),
+          signal: window.AbortSignal.any([
+            request.signal,
+            window.AbortSignal.timeout(12_000),
+          ]),
+        });
+      let response = await send(data);
+      let result = await response.json().catch(() => null);
+      if (
+        response.status === 403 &&
+        result?.error?.code === 'verification_required'
+      ) {
+        const { verifyHuman } = await import('../v19/zoj-verification.js');
+        let token;
+        try {
+          token = await verifyHuman(result.error.details, request.signal);
+        } catch (error) {
+          if (!request.signal.aborted) this.#message(error.message, 'error');
+          return;
+        }
+        response = await send({ ...data, turnstile_token: token });
+        result = await response.json().catch(() => null);
+      }
       if (request.signal.aborted) return;
       if (response.status === 201 && result?.data) {
         this.#form.reset();
