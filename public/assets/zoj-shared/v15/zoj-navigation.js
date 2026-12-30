@@ -42,6 +42,7 @@ const sections = {
     ['대회 목록', '/contests', '대회 참여'],
     ['참가 방법', '/support', '대회 참여'],
     ['대회 규칙', '/support/rules', '대회 참여'],
+    ['ZOJ 인증 대회', '/support/certification', '대회 참여'],
     ['지원 언어', '/judge-status', '이용 안내'],
     ['도움말', '/support/help', '이용 안내'],
     ['대회 개최 문의', '/support/host', '대회 참여'],

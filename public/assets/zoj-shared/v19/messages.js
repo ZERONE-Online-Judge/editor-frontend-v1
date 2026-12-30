@@ -527,6 +527,7 @@ const messages = {
   "대회 목록": ["Contest list", "コンテスト一覧", "比赛列表"],
   "참가 방법": ["How to enter", "参加方法", "参赛方式"],
   "대회 규칙": ["Rules", "ルール", "比赛规则"],
+  "ZOJ 인증 대회": ["ZOJ Certified Contest", "ZOJ 認定コンテスト", "ZOJ 认证比赛"],
   "대회 참여": ["Participation", "参加", "参赛"],
   "대회 개최 문의": ["Host a contest", "開催の相談", "咨询办赛"],
   "프로그래밍 대회": ["Programming contests", "プログラミングコンテスト", "编程比赛"],
