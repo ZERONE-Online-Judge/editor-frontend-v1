@@ -1772,6 +1772,15 @@ svg {
   grid-template-columns: minmax(0, 1fr);
   gap: 18px;
 }
+/* Statements share the text editor, but use the page palette. Reset the
+   inherited code colors so focus and read-only states use their own fallbacks. */
+.statement-section .code-editor {
+  --code-bg: initial;
+  --code-fg: initial;
+  --code-cursor: initial;
+  --code-selection: initial;
+  --code-scheme: var(--zt-scheme, light);
+}
 .statement-section h3 {
   margin-bottom: 16px;
 }
