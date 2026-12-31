@@ -5432,9 +5432,11 @@ svg {
     overflow-x: hidden;
     overflow-y: auto;
     overscroll-behavior: contain;
-    scrollbar-width: thin;
-    scrollbar-color: #cbd1df transparent;
+    scrollbar-width: none;
     border-top: 1px solid var(--zt-line, #edf0f4);
+  }
+  .workspace-navigation-rail > nav::-webkit-scrollbar {
+    display: none;
   }
   .workspace-navigation[data-collapsed='true'][data-expanded='false']
     .workspace-navigation-rail {
