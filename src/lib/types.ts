@@ -195,7 +195,7 @@ export type Folder = {
 };
 export type WorkspaceData = {
   import_source?: {
-    kind: 'published' | 'contest' | 'review' | 'revision';
+    kind: 'published' | 'managed' | 'contest' | 'review' | 'revision';
     reference: string;
     revision: number;
   } | null;

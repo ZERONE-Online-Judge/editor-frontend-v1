@@ -5,7 +5,7 @@ import { Notice } from '../components/ui';
 
 type Opened = {
   id: string;
-  source: 'contest' | 'published' | 'review' | 'revision';
+  source: 'contest' | 'published' | 'managed' | 'review' | 'revision';
 };
 
 export default function SourceImport() {
@@ -36,7 +36,9 @@ export default function SourceImport() {
       .then((opened) => {
         const tab = ['review', 'revision'].includes(opened.source)
           ? 'review'
-          : 'overview';
+          : opened.source === 'managed'
+            ? 'statements'
+            : 'overview';
         void navigate('/problems/' + opened.id + '/' + tab, { replace: true });
       })
       .catch((reason: Error) => setError(reason.message));

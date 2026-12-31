@@ -353,14 +353,15 @@ export default function Executions({
     );
   const packagePublishing =
     job?.kind === 'package' &&
-    (reviewing ? (
+    (reviewing || data.import_source?.kind === 'managed' ? (
       hasPackageArchive && (
         <a
           className="button"
           href={`/api/problems/${data.problem.id}/packages/${job.id}`}
           download
         >
-          <Icon name="download" /> 심사용 패키지 다운로드
+          <Icon name="download" />{' '}
+          {reviewing ? '심사용 패키지 다운로드' : '수정 패키지 다운로드'}
         </a>
       )
     ) : (
