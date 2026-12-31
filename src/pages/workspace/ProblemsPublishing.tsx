@@ -1,20 +1,21 @@
 import {
   indexAlgorithms,
-  normalizedTag,
-  selectedTags,
+  knownAlgorithms,
+  pinnedAlgorithms,
   useAlgorithmCatalog,
 } from '../../lib/algorithms';
 import { useEffect, useState } from 'react';
 import { Badge, Icon, Modal, Notice } from '../../components/ui';
 import { api, ApiError, post, time } from '../../lib/api';
 import Select from '../../components/Select';
-import type { Job } from '../../lib/types';
+import type { Job, WorkspaceData } from '../../lib/types';
 
 type RequestStatus = 'pending' | 'approved' | 'rejected' | 'changes_requested';
 type PublicationTarget = {
   id: string;
   title: string;
   revision: number;
+  algorithm_ids?: string[];
   source_kind: 'editor' | 'contest';
   editor_project_id?: string | null;
 };
@@ -63,11 +64,13 @@ const statusTones = {
 
 export default function ProblemsPublishing({
   problemId,
+  source,
   job,
   tags,
   stale,
 }: {
   problemId: string;
+  source?: WorkspaceData['import_source'];
   job: Job;
   tags: string[];
   stale: boolean;
@@ -83,9 +86,7 @@ export default function ProblemsPublishing({
   const [error, setError] = useState<ApiError | Error>();
   const catalog = useAlgorithmCatalog();
   const lookup = indexAlgorithms(catalog.items ?? []);
-  const algorithms = selectedTags(tags, lookup).filter((t) =>
-    lookup.has(normalizedTag(t)),
-  );
+  const selected = knownAlgorithms(tags, lookup);
   const ready =
     job.status === 'completed' &&
     job.result.package?.format === 'zoj' &&
@@ -122,6 +123,10 @@ export default function ProblemsPublishing({
   const mode = chosenMode ?? (linkedTarget ? 'update' : 'new');
   const targetId = chosenTarget ?? linkedTarget?.id ?? '';
   const target = targets.find((item) => item.id === targetId);
+  const algorithms =
+    selected.length || mode !== 'update' || !target || target !== linkedTarget
+      ? selected
+      : knownAlgorithms(pinnedAlgorithms(history, source), lookup);
   const currentTarget =
     intent?.target && targets.find((item) => item.id === intent.target!.id);
   const targetChanged =
@@ -292,7 +297,10 @@ export default function ProblemsPublishing({
       ) : (
         catalog.items &&
         (algorithms.length ? (
-          <p className="muted">알고리즘 분류 · {algorithms.join(' · ')}</p>
+          <p className="muted">
+            {selected.length ? '알고리즘 분류' : '기존 분류 유지'} ·{' '}
+            {algorithms.join(' · ')}
+          </p>
         ) : (
           <Notice tone="info">
             문제 개요에서 알고리즘 분류를 한 개 이상 선택한 후 해당 버전의 검증

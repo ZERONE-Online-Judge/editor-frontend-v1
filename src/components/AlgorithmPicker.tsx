@@ -1,11 +1,14 @@
 import { useId, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import {
   indexAlgorithms,
+  knownAlgorithms,
   matchingAlgorithms,
   normalizedTag,
   selectedTags,
   useAlgorithmCatalog,
+  useImportedAlgorithms,
 } from '../lib/algorithms';
+import type { WorkspaceData } from '../lib/types';
 import Select from './Select';
 import './AlgorithmPicker.css';
 
@@ -20,10 +23,14 @@ function language() {
 }
 
 export default function AlgorithmPicker({
+  problemId,
+  source,
   tags,
   disabled,
   onChange,
 }: {
+  problemId?: string;
+  source?: WorkspaceData['import_source'];
   tags: string[];
   disabled: boolean;
   onChange: (next: string[]) => void;
@@ -49,7 +56,15 @@ export default function AlgorithmPicker({
         : item;
     });
   }, [items, locale]);
-  const selected = selectedTags(tags, lookup);
+  const draft = selectedTags(tags, lookup);
+  const imported = useImportedAlgorithms(
+    items && !knownAlgorithms(draft, lookup).length ? problemId : undefined,
+    source,
+  );
+  const inherited = knownAlgorithms(imported.ids, lookup);
+  const selected =
+    draft.length + inherited.length <= limit ? [...draft, ...inherited] : draft;
+  const locked = inherited.length === 1 ? inherited[0] : undefined;
   const groups = Array.from(new Set(items?.map((a) => a.group)));
   const term = normalizedTag(query);
   const alreadySelected =
@@ -112,8 +127,8 @@ export default function AlgorithmPicker({
               key={name}
               className={unknown.includes(name) ? 'legacy' : ''}
               type="button"
-              disabled={disabled}
-              aria-label={disabled ? name : name + ' 제거'}
+              disabled={disabled || locked === name}
+              aria-label={disabled || locked === name ? name : name + ' 제거'}
               onClick={() => {
                 onChange(selected.filter((t) => t !== name));
                 setActive(0);
@@ -124,7 +139,9 @@ export default function AlgorithmPicker({
               ) : (
                 name
               )}
-              {!disabled && <span aria-hidden="true">×</span>}
+              {!disabled && locked !== name && (
+                <span aria-hidden="true">×</span>
+              )}
             </button>
           ))}
         </div>
@@ -132,6 +149,17 @@ export default function AlgorithmPicker({
       {unknown.length > 0 && (
         <small>
           회색 태그는 기존 프로젝트에만 남고 문제집에는 공개되지 않습니다.
+        </small>
+      )}
+      {imported.failed && (
+        <small role="alert">공개 문제의 기존 분류를 불러오지 못했습니다.</small>
+      )}
+      {inherited.length > 0 && (
+        <small>
+          기존 분류 유지 · {inherited.join(' · ')}
+          {locked &&
+            !disabled &&
+            ' · 다른 분류를 추가한 뒤 기존 분류를 지울 수 있습니다.'}
         </small>
       )}
       {failed ? (
@@ -267,11 +295,13 @@ export default function AlgorithmPicker({
                 </div>
               </div>
             )}
-            <small>
-              {selected.length >= limit
-                ? '분류는 30개까지 선택할 수 있습니다.'
-                : '여러 개를 선택할 수 있습니다. 문제집에 공개하려면 한 개 이상 선택하세요.'}
-            </small>
+            {!inherited.length && (
+              <small>
+                {selected.length >= limit
+                  ? '분류는 30개까지 선택할 수 있습니다.'
+                  : '여러 개를 선택할 수 있습니다. 문제집에 공개하려면 한 개 이상 선택하세요.'}
+              </small>
+            )}
           </>
         )
       )}

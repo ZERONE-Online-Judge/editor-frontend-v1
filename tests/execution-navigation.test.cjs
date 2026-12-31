@@ -5357,6 +5357,102 @@ function verifiedPublicationJob(id = 'verified-update') {
   return result;
 }
 
+function importedPublication(kind = 'managed') {
+  state.import_source = { kind, reference: '80', revision: 2 };
+  state.document.info.tags = ['기존 메모'];
+  problemPublications = {
+    configured: true,
+    requests: [],
+    base_revision: 2,
+    targets: [
+      {
+        id: '80',
+        title: '수정 중인 문제',
+        revision: 2,
+        source_kind: 'editor',
+        algorithm_ids: ['implementation', 'unknown'],
+      },
+    ],
+  };
+  jobs = [verifiedPublicationJob()];
+}
+
+test('verified legacy drafts inherit classifications for the pinned public revision without editing the draft', async () => {
+  importedPublication();
+  await mount('invocations?job=verified-update');
+  const card = host.querySelector('[aria-label="문제집 공개 요청"]');
+  assert.match(card.textContent, /기존 분류 유지 · 구현/);
+  assert.doesNotMatch(card.textContent, /unknown|기존 메모/);
+  assert.deepEqual(state.document.info.tags, ['기존 메모']);
+  await click('수정 검토 요청');
+  await click('수정본 검토 요청');
+  assert.deepEqual(
+    requests.map((request) => request.body),
+    [
+      {
+        job_id: 'verified-update',
+        target_problem_id: '80',
+        expected_revision: 2,
+      },
+    ],
+  );
+});
+
+test('the overview shows inherited tags, allows replacement and preserves notes', async () => {
+  importedPublication('published');
+  saveEnabled = true;
+  await mount('overview');
+  const panel = host.querySelector('.algorithm-picker');
+  assert.match(panel.textContent, /기존 분류 유지 · 구현/);
+  assert.ok(panel.querySelector('[aria-label="구현"]').disabled);
+  assert.deepEqual(state.document.info.tags, ['기존 메모']);
+  const search = panel.querySelector('input[type=search]');
+  await act(() => search.focus());
+  await act(() => panel.querySelector('[role=option]').click());
+  await act(() => panel.querySelector('[aria-label="구현 제거"]').click());
+  await click('작업 사본 저장');
+  assert.deepEqual(state.document.info.tags, [
+    '기존 메모',
+    '다이나믹 프로그래밍',
+  ]);
+});
+
+test('a draft classification takes priority over the published fallback', async () => {
+  importedPublication('published');
+  state.document.info.tags = ['bfs'];
+  await mount('invocations?job=verified-update');
+  const card = host.querySelector('[aria-label="문제집 공개 요청"]');
+  assert.match(card.textContent, /알고리즘 분류 · 너비 우선 탐색/);
+  assert.doesNotMatch(card.textContent, /기존 분류 유지|구현/);
+});
+
+for (const reason of [
+  'unclassified',
+  'unknown',
+  'other problem',
+  'stale revision',
+  'unpinned',
+  'unverified',
+]) {
+  test(
+    'inherited classifications cannot unlock an invalid request: ' + reason,
+    async () => {
+      importedPublication();
+      const target = problemPublications.targets[0];
+      if (reason === 'unclassified') target.algorithm_ids = [];
+      if (reason === 'unknown') target.algorithm_ids = ['unknown'];
+      if (reason === 'other problem') target.id = '81';
+      if (reason === 'stale revision') target.revision = 3;
+      if (reason === 'unpinned') delete problemPublications.base_revision;
+      if (reason === 'unverified') jobs[0].result.package.verified = false;
+      await mount('invocations?job=verified-update');
+      const card = host.querySelector('[aria-label="문제집 공개 요청"]');
+      assert.ok(card.querySelector('button.primary').disabled);
+      assert.equal(requests.length, 0);
+    },
+  );
+}
+
 test('a single explicitly linked publication defaults to an update with a frozen base revision', async () => {
   problemPublications.configured = true;
   problemPublications.targets = [

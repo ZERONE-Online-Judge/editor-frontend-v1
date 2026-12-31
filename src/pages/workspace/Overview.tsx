@@ -5,6 +5,7 @@ import { Link } from 'react-router-dom';
 import { useState } from 'react';
 import { patch, put } from '../../lib/api';
 import { useWorkspace } from '../../lib/workspace';
+import { can } from '../../lib/permissions';
 import { Badge, Icon, Modal, SectionHeading } from '../../components/ui';
 import { preparationCautions } from '../../lib/readiness';
 import ReviewReport from './ReviewReport';
@@ -156,6 +157,10 @@ export default function Overview() {
             <small>표준 출력은 stdout</small>
           </label>
           <AlgorithmPicker
+            problemId={
+              can(data.problem, 'publish') ? data.problem.id : undefined
+            }
+            source={data.import_source}
             tags={doc.info.tags}
             disabled={!editable || busy}
             onChange={(next) =>

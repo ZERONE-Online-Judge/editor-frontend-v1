@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { api } from './api';
+import type { WorkspaceData } from './types';
 
 export type Algorithm = {
   id: string;
@@ -49,6 +50,70 @@ export function selectedTags(tags: string[], lookup: Map<string, Algorithm>) {
   return [
     ...new Set(tags.map((t) => lookup.get(normalizedTag(t))?.label ?? t)),
   ];
+}
+
+type Source = WorkspaceData['import_source'];
+type PinnedHistory = {
+  base_revision?: number;
+  targets?: { id: string; revision: number; algorithm_ids?: string[] }[];
+};
+
+// Existing drafts may predate the transfer of catalog tags into Editor ZIPs.
+// Never borrow tags from a different problem, a newer publication or the
+// general directory of possible update targets.
+export function pinnedAlgorithms(history?: PinnedHistory, source?: Source) {
+  if (history?.base_revision == null || history.targets?.length !== 1)
+    return [];
+  const [target] = history.targets;
+  if (target.revision !== history.base_revision) return [];
+  if (
+    source &&
+    ((source.kind !== 'published' && source.kind !== 'managed') ||
+      target.id !== source.reference ||
+      target.revision !== source.revision)
+  )
+    return [];
+  return target.algorithm_ids ?? [];
+}
+
+export function knownAlgorithms(
+  tags: string[],
+  lookup: Map<string, Algorithm>,
+) {
+  return selectedTags(tags, lookup).filter((tag) =>
+    lookup.has(normalizedTag(tag)),
+  );
+}
+
+export function useImportedAlgorithms(problemId?: string, source?: Source) {
+  const [result, setResult] = useState<{
+    project: string;
+    history?: PinnedHistory;
+  }>();
+  const project =
+    source?.kind === 'published' || source?.kind === 'managed'
+      ? problemId
+      : undefined;
+  useEffect(() => {
+    if (!project) return;
+    const controller = new AbortController();
+    api<PinnedHistory>(`/problems/${project}/zoj-problems-publications`, {
+      signal: controller.signal,
+    })
+      .then((history) => {
+        if (!controller.signal.aborted) setResult({ project, history });
+      })
+      .catch(() => {
+        if (!controller.signal.aborted) setResult({ project });
+      });
+    return () => controller.abort();
+  }, [project]);
+  if (!project || result?.project !== project)
+    return { ids: [], failed: false };
+  return {
+    ids: pinnedAlgorithms(result.history, source),
+    failed: !result.history,
+  };
 }
 
 let cached: Algorithm[] | undefined;
