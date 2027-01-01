@@ -88,8 +88,12 @@ function AuthoringDetails({
       {data && (
         <>
           <header className="master-detail-heading">
-            <h2>{data.problem.name}</h2>
-            <span>{data.problem.slug}</span>
+            <h2>
+              {data.problem.name}
+              {data.problem.published_number &&
+                ' · #' + data.problem.published_number.padStart(5, '0')}
+            </h2>
+            <small translate="no">{data.problem.slug}</small>
             {data.problem.deleted && <Badge tone="danger">삭제된 문제</Badge>}
           </header>
           <dl className="master-detail-summary">
@@ -338,8 +342,12 @@ export default function ServiceMasterProblems() {
             {data.items.map((problem) => (
               <li key={problem.id}>
                 <div className="master-problem-title">
-                  <h2>{problem.name}</h2>
-                  <span>{problem.slug}</span>
+                  <h2>
+                    {problem.name}
+                    {problem.published_number &&
+                      ' · #' + problem.published_number.padStart(5, '0')}
+                  </h2>
+                  <small translate="no">{problem.slug}</small>
                   <div>
                     <span>r{problem.revision}</span>
                     <span>제작자 {problem.editor_count}명</span>

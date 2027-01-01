@@ -11,6 +11,7 @@ export type AuthorIdentity = {
 export type AuthoringProblem = {
   id: string;
   slug: string;
+  published_number?: string | null;
   name: string;
   deleted: boolean;
   owner: AuthorIdentity;

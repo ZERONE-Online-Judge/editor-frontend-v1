@@ -1,4 +1,12 @@
 {
+  "핸들 두 글자 이상 입력": ["Type at least two characters", "ハンドルを2文字以上入力", "输入至少两个字符"],
+  "추가됨": ["Added", "追加済み", "已添加"],
+  "검색 중…": ["Searching…", "検索中…", "正在搜索…"],
+  "핸들을 검색하지 못했습니다.": ["Could not search for handles.", "ハンドルを検索できませんでした。", "无法搜索用户名。"],
+  "일치하는 핸들이 없습니다.": ["No matching handles.", "一致するハンドルがありません。", "没有匹配的用户名。"],
+  "검수자": ["Reviewer", "検討者", "验题人"],
+  "문제 제작자": ["Problem author", "作問者", "出题人"],
+  "검색 결과에서 선택하거나 입력한 핸들을 지워 주세요.": ["Select a result or clear the search field.", "検索結果から選ぶか入力を消してください。", "请从搜索结果中选择或清空输入。"],
   "주고받는 데이터의 순서와 형식, 질의 한도, 종료 조건을 인터랙션 프로토콜에 적습니다.": [
     "Describe the order and format of messages, query limit and termination conditions.",
     "通信の順序、データ形式、質問回数の上限、終了条件を記載します。",

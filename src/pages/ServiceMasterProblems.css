@@ -76,7 +76,7 @@
   word-break: keep-all;
   overflow-wrap: anywhere;
 }
-.master-problem-title > span {
+.master-problem-title > small {
   color: var(--zoj-muted);
   font-size: 12px;
   overflow-wrap: anywhere;
@@ -141,7 +141,7 @@
   margin: 0;
   overflow-wrap: anywhere;
 }
-.master-detail-heading > span {
+.master-detail-heading > small {
   color: var(--zoj-muted);
   font-size: 12px;
   overflow-wrap: anywhere;

@@ -3,7 +3,8 @@ import {
   knownAlgorithms,
   useAlgorithmCatalog,
 } from '../../lib/algorithms';
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
+import { ContributorSearch } from '@zoj/contributor-picker';
 import { Badge, Icon, Modal, Notice } from '../../components/ui';
 import Select from '../../components/Select';
 import { api, ApiError, post, time } from '../../lib/api';
@@ -24,6 +25,9 @@ type PublicationIntent = {
   title: string;
   url: string;
   creditAuthor: boolean;
+  authors: string[];
+  reviewers: string[];
+  queries: Record<'authors' | 'reviewers', string>;
 };
 
 function validSourceUrl(text: string) {
@@ -72,6 +76,16 @@ export default function ProblemsPublishing({
   const { history, endpoint, historyError, refresh, pinned, blocked, target } =
     publication;
   const [intent, setIntent] = useState<PublicationIntent>();
+  const searchContributors = useCallback(
+    async (prefix: string, signal: AbortSignal) => {
+      const data = await api<{ handles: string[] }>(
+        `/problems/${problemId}/zoj-problems-contributors?prefix=${encodeURIComponent(prefix)}`,
+        { signal },
+      );
+      return data.handles;
+    },
+    [problemId],
+  );
   const [contests, setContests] = useState<ZojContest[]>();
   const choosingSource = intent?.mode === 'new';
   useEffect(() => {
@@ -117,8 +131,12 @@ export default function ProblemsPublishing({
     (!target ||
       target.revision !== intent.target?.revision ||
       target.id !== intent.target?.id);
+  const unselected =
+    choosingSource &&
+    (intent.queries.authors.trim() || intent.queries.reviewers.trim());
   const intentReady =
     ready &&
+    !unselected &&
     sourceReady &&
     !blocked &&
     !!history?.configured &&
@@ -137,7 +155,15 @@ export default function ProblemsPublishing({
       await post<Publication>(endpoint, {
         job_id: intent.jobId,
         ...(intent.mode === 'new'
-          ? { credit_author: !intent.origin || intent.creditAuthor }
+          ? {
+              credit_author: !intent.origin || intent.creditAuthor,
+              ...(intent.authors.length
+                ? { author_handles: intent.authors }
+                : {}),
+              ...(intent.reviewers.length
+                ? { reviewer_handles: intent.reviewers }
+                : {}),
+            }
           : {}),
         ...(intent.mode === 'update' && intent.target
           ? {
@@ -200,6 +226,9 @@ export default function ProblemsPublishing({
                 mode,
                 origin: importedContest || history?.last_contest_id || '',
                 creditAuthor: false,
+                authors: [],
+                reviewers: [],
+                queries: { authors: '', reviewers: '' },
                 title: '',
                 url: '',
                 jobId: job.id,
@@ -433,6 +462,66 @@ export default function ProblemsPublishing({
                   </strong>
                 </span>
               </label>
+              {(['authors', 'reviewers'] as const).map((role) => {
+                const label = role === 'authors' ? '문제 제작자' : '검수자';
+                const people = intent[role];
+                const me = role === 'authors' && history?.author_handle;
+                return (
+                  <div key={role}>
+                    <ContributorSearch
+                      label={label}
+                      value={intent.queries[role]}
+                      lookup={searchContributors}
+                      selected={
+                        me && (!intent.origin || intent.creditAuthor)
+                          ? [...people, me]
+                          : people
+                      }
+                      disabled={busy || people.length >= 50}
+                      onChange={(text) =>
+                        setIntent({
+                          ...intent,
+                          queries: { ...intent.queries, [role]: text },
+                        })
+                      }
+                      onPick={(handle) =>
+                        setIntent({
+                          ...intent,
+                          ...(me && me.toLowerCase() === handle.toLowerCase()
+                            ? { creditAuthor: true }
+                            : { [role]: [...people, handle] }),
+                          queries: { ...intent.queries, [role]: '' },
+                        })
+                      }
+                    />
+                    {people.length > 0 && (
+                      <div className="zoj-selected-credits">
+                        {people.map((handle) => (
+                          <button
+                            type="button"
+                            key={handle}
+                            disabled={busy}
+                            aria-label={`${label} @${handle} 삭제`}
+                            onClick={() =>
+                              setIntent({
+                                ...intent,
+                                [role]: people.filter((h) => h !== handle),
+                              })
+                            }
+                          >
+                            @{handle} <span aria-hidden="true">×</span>
+                          </button>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
+              {unselected && (
+                <p className="muted">
+                  검색 결과에서 선택하거나 입력한 핸들을 지워 주세요.
+                </p>
+              )}
             </>
           )}
           {intent.mode === 'update' && intent.target && (

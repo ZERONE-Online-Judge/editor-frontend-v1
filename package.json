@@ -33,6 +33,7 @@
   },
   "dependencies": {
     "@zoj/code-editor": "file:vendor/zoj-code-editor-1.7.2.tgz",
+    "@zoj/contributor-picker": "file:vendor/zoj-contributor-picker-1.0.0.tgz",
     "@zoj/judge-guide-ui": "file:vendor/zoj-judge-guide-ui-1.1.9.tgz",
     "@zoj/problem-workspace-ui": "file:vendor/zoj-problem-workspace-ui-1.7.1.tgz",
     "hast-util-from-html": "2.0.3",

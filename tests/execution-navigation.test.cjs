@@ -182,6 +182,12 @@ async function get(url, options = {}) {
   if (url.includes('/zoj-publications')) return [];
   if (url === '/problems/p/zoj-problems-publications')
     return problemPublications;
+  if (url.startsWith('/problems/p/zoj-problems-contributors?prefix='))
+    return {
+      handles: ['creator', 'alice', 'bob'].filter((h) =>
+        h.startsWith(url.split('=')[1]),
+      ),
+    };
   if (url === '/zoj/contests')
     return {
       configured: true,
@@ -909,6 +915,44 @@ test('publication suggests the last contest and only submits its identifier', as
     job_id: 'verified-update',
     contest_id: 'cup',
     credit_author: true,
+  });
+});
+
+test('contributors can share roles, with duplicates disabled only within a role', async () => {
+  problemPublications = {
+    configured: true,
+    author_handle: 'creator',
+    requests: [],
+  };
+  jobs = [verifiedPublicationJob()];
+  await mount('invocations?job=verified-update');
+  await click('공개 검토 요청');
+  async function find(label, prefix) {
+    await setControl(label, prefix);
+    assert.ok(
+      host.querySelector('dialog[open] .modal-footer .primary').disabled,
+    );
+    await act(
+      async () => new Promise((resolve) => window.setTimeout(resolve, 260)),
+    );
+    return host.querySelector('.zoj-contributor-results button');
+  }
+  assert.ok((await find('문제 제작자', '@Cr')).disabled);
+  await find('문제 제작자', 'al');
+  await click('@alice');
+  assert.ok((await find('문제 제작자', 'al')).disabled);
+  await setControl('문제 제작자', '');
+  await find('검수자', 'al');
+  await click('@alice');
+  await find('검수자', 'bo');
+  await click('@bob');
+  assert.equal(host.querySelectorAll('.zoj-selected-credits button').length, 3);
+  await click('검토 요청 보내기');
+  assert.deepEqual(requests[0].body, {
+    job_id: 'verified-update',
+    credit_author: true,
+    author_handles: ['alice'],
+    reviewer_handles: ['alice', 'bob'],
   });
 });
 
