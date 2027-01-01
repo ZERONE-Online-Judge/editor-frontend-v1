@@ -16,7 +16,15 @@ export default function Login() {
   const [error, setError] = useState(false);
   const [retry, setRetry] = useState(0);
   useEffect(() => {
-    if (loading || user || connectionError) return;
+    if (
+      loading ||
+      user ||
+      connectionError ||
+      document.querySelector(
+        '.zoj-session-notice[open], .zoj-account-suspension[open]',
+      )
+    )
+      return;
     let active = true;
     const abort = new AbortController();
     authRequest<{ mode: 'local' | 'zoj' | 'sso' }>('/auth/config', abort.signal)

@@ -760,3 +760,72 @@ body .editor-guide-layout :is(.editor-guide-sidebar, .editor-guide-articles) {
 body .practice-queue-metrics {
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
+
+/* Account sessions use the same dialog on every service, outside the SPA. */
+html:has(.zoj-session-notice[open]) { overflow: hidden; }
+dialog.zoj-session-notice {
+  position: fixed;
+  inset: 0;
+  box-sizing: border-box;
+  width: min(28rem, 100% - 2rem);
+  max-width: none;
+  max-height: calc(100dvh - 2rem);
+  margin: auto;
+  padding: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 1px solid var(--zs-line);
+  border-radius: 16px;
+  outline: none;
+  background: var(--zt-panel, white);
+  color: var(--zs-ink);
+  box-shadow: 0 24px 80px rgb(15 23 42 / 20%);
+  text-align: left;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  font: 400 14px/1.75 Pretendard, system-ui, sans-serif;
+}
+dialog.zoj-session-notice::backdrop {
+  background: var(--zt-overlay, rgb(15 23 42 / 45%));
+  backdrop-filter: blur(3px);
+}
+.zoj-session-notice #zoj-session-title {
+  margin: 0;
+  padding: 20px;
+  border-bottom: 1px solid var(--zs-line);
+  font: 650 18px/1.5 Pretendard, system-ui, sans-serif;
+  color: inherit;
+  letter-spacing: -.025em;
+}
+.zoj-session-notice #zoj-session-message { padding: 20px; }
+.zoj-session-notice #zoj-session-message p { margin: 0; color: var(--zs-dim); font: inherit; }
+.zoj-session-notice #zoj-session-message p + p { margin-top: 12px; }
+.zoj-session-notice .zoj-session-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 16px 20px;
+  border-top: 1px solid var(--zs-line);
+}
+.zoj-session-notice .zoj-session-actions button {
+  margin: 0;
+  min-height: 42px;
+  padding: 8px 16px;
+  border: 1px solid var(--zs-line);
+  border-radius: 10px;
+  background: var(--zt-panel, white);
+  color: inherit;
+  font: 600 14px/1.5 Pretendard, system-ui, sans-serif;
+  cursor: pointer;
+}
+.zoj-session-notice .zoj-session-actions button:last-child {
+  border-color: transparent;
+  color: white;
+  background: var(--zt-primary, #5145cd);
+}
+.zoj-session-notice .zoj-session-actions button:hover { filter: brightness(.95); }
+.zoj-session-notice .zoj-session-actions button:focus-visible { outline: 2px solid var(--zs-accent); outline-offset: 2px; }
+@media (max-width: 400px) {
+  .zoj-session-notice .zoj-session-actions button { width: 100%; }
+}

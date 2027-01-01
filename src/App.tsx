@@ -478,7 +478,13 @@ function Logout() {
     let active = true;
     void logout()
       .then(() => {
-        if (active) navigate('/login', { replace: true });
+        if (!active) return;
+        window.dispatchEvent(
+          new window.CustomEvent('zoj:logout-complete', {
+            detail: { onLogin: () => window.location.replace('/login') },
+          }),
+        );
+        navigate('/problems', { replace: true });
       })
       .catch((e) => {
         if (active) setError(e.message);

@@ -18,6 +18,13 @@ export default function AuthGuard() {
         onRetry={retryAuthentication}
       />
     );
+  if (
+    !user &&
+    document.querySelector(
+      '.zoj-session-notice[open], .zoj-account-suspension[open]',
+    )
+  )
+    return null;
   return user ? (
     <Outlet />
   ) : (

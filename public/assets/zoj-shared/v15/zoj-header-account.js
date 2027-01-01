@@ -1,3 +1,4 @@
+import './zoj-session-notice.js?v=589c973cf425';
 import { readHeaderSession } from './zoj-header-session.js';
 import '../v8/zoj-service-master-badge.js';
 import { renderAvatar } from '../v11/zoj-avatar.js';
@@ -128,6 +129,8 @@ class ZojHeaderAccount extends HTMLElement {
 
   attributeChangedCallback(name, oldValue, newValue) {
     if (oldValue === newValue) return;
+    if (name === 'state' && newValue === 'signed-in' && oldValue === 'signed-out')
+      window.dispatchEvent(new window.Event('zoj:session-restored'));
     const identityChanged =
       name === 'handle' &&
       (this.#profile ? this.#profile.handle !== newValue : Boolean(oldValue));
@@ -352,6 +355,7 @@ class ZojHeaderAccount extends HTMLElement {
         this.dispatchEvent(
           new window.Event('zoj-account-logged-out', { bubbles: true }),
         );
+        window.dispatchEvent(new window.Event('zoj:logout-complete'));
       }
       this.#closeMenu();
       (trigger.hidden ? link : trigger).focus({ preventScroll: true });

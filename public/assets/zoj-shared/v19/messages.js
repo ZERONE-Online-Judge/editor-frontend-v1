@@ -1,5 +1,10 @@
 // Korean UI copy → English, Japanese, Simplified Chinese.
 const messages = {
+  "로그아웃되었습니다": ["You’ve been signed out", "ログアウトしました", "已退出登录"],
+  "메인으로 돌아가기": ["Back to home", "ホームに戻る", "返回首页"],
+  "이 브라우저에서 ZOJ 통합 로그인 세션이 종료되었습니다.": ["You’ve signed out of ZOJ in this browser.", "このブラウザで ZOJ からログアウトしました。", "你已在此浏览器中退出 ZOJ。"],
+  "로그인 유지 시간이 지났거나 다른 기기 또는 운영자가 세션을 종료했습니다.": ["Your session expired or was ended by an administrator or from another device.", "セッションが期限切れになったか、別の端末または管理者によって終了されました。", "会话已过期，或被其他设备或管理员终止。"],
+  "계속 이용하려면 다시 로그인해 주세요.": ["Sign in again to continue.", "続けるにはもう一度ログインしてください。", "请重新登录以继续。"],
   "궁금한 점이나 이용 중 겪은 문제를 남겨 주세요. 입력한 이메일로 답변을 보내드립니다.": ["Send us a question or report a problem. We’ll reply by email.", "質問や不具合をお知らせください。入力したメールアドレスに返信します。", "请留言告知疑问或遇到的问题，我们会通过您填写的邮箱回复。"],
   "solved.ac 인증": ["Verify solved.ac", "solved.ac 認証", "验证 solved.ac"],
   "인증 요청을 확인할 수 없습니다. 연동을 시작한 탭에서 다시 시도해 주세요.": ["Could not verify this request. Try again in the tab where you started linking accounts.", "認証リクエストを確認できません。連携を開始したタブで再試行してください。", "无法确认验证请求，请在发起绑定的标签页重试。"],

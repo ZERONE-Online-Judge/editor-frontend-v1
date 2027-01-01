@@ -1,5 +1,5 @@
 import { connectSelect } from '../v18/zoj-select.js?v=fe16f9c82de6';
-import { translate as translateCommon } from './messages.js?v=f640767343e5';
+import { translate as translateCommon } from './messages.js?v=d7540c1437ad';
 
 const languages = {
   ko: ['한국어', '언어 변경'],

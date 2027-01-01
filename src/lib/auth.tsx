@@ -31,6 +31,29 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     setAttempt((previous) => previous + 1);
   }, []);
   const accountId = user?.account_id;
+  const hadAccount = useRef(false);
+  useEffect(() => {
+    if (
+      hadAccount.current &&
+      !accountId &&
+      window.location.pathname !== '/logout'
+    ) {
+      const login =
+        '/login?' +
+        new URLSearchParams({
+          next:
+            window.location.pathname +
+            window.location.search +
+            window.location.hash,
+        });
+      window.dispatchEvent(
+        new window.CustomEvent('zoj:session-lost', {
+          detail: { onLogin: () => window.location.replace(login) },
+        }),
+      );
+    }
+    hadAccount.current = Boolean(accountId);
+  }, [accountId]);
   useEffect(() => {
     let active = true;
     const abort = new AbortController();
