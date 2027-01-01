@@ -5453,104 +5453,90 @@ for (const reason of [
   );
 }
 
-test('a single explicitly linked publication defaults to an update with a frozen base revision', async () => {
-  problemPublications.configured = true;
-  problemPublications.targets = [
-    {
-      id: '21',
-      title: '기존 공개 문제',
-      revision: 4,
-      source_kind: 'editor',
-      editor_project_id: 'p',
+for (const section of ['overview', 'invocations?job=verified-update']) {
+  test(
+    'original project links to the approved version in ' + section,
+    async () => {
+      problemPublications = {
+        configured: true,
+        public_origin: 'https://problems.zoj.kr',
+        requests: [],
+        targets: [
+          {
+            id: '21',
+            title: '기존 문제',
+            revision: 4,
+            source_kind: 'editor',
+            editor_project_id: 'p',
+          },
+        ],
+      };
+      jobs = [verifiedPublicationJob()];
+      await mount(section);
+      const guide = host.querySelector('[aria-label="최신 승인본 안내"]');
+      assert.equal(
+        guide.querySelector('a').href,
+        'https://problems.zoj.kr/problems/21',
+      );
+      assert.ok(
+        !host.querySelector('[aria-label="문제집 공개 요청"] button.primary'),
+      );
+      assert.deepEqual(requests, []);
     },
-  ];
+  );
+}
+test('an unrelated target can never turn a new publication into a replacement', async () => {
+  problemPublications = {
+    configured: true,
+    requests: [],
+    targets: [
+      { id: '7', title: '기존 문제', revision: 4, source_kind: 'contest' },
+    ],
+  };
+  state.document.info.tags = ['bfs'];
   jobs = [verifiedPublicationJob()];
   await mount('invocations?job=verified-update');
   const card = host.querySelector('[aria-label="문제집 공개 요청"]');
-  assert.equal(card.querySelectorAll('input[type="radio"]')[1].checked, true);
+  assert.equal(card.querySelectorAll('input[type=radio]').length, 0);
   assert.equal(
-    card.querySelector('[aria-label="수정할 공개 문제"]').value,
-    '21',
+    card.querySelector('button.primary').textContent.trim(),
+    '공개 검토 요청',
   );
-  await click('수정 검토 요청');
-  assert.match(
-    host.querySelector('dialog').textContent,
-    /승인 전까지 현재 공개 문제/,
-  );
-  // A refreshed server object cannot silently change the user's confirmed base.
-  problemPublications.targets[0].revision = 5;
-  await click('수정본 검토 요청');
-  assert.deepEqual(requests, [
-    {
-      url: '/problems/p/zoj-problems-publications',
-      body: {
-        job_id: 'verified-update',
-        target_problem_id: '21',
-        expected_revision: 4,
-      },
-    },
-  ]);
-  assert.match(card.textContent, /공개 문제 #21 수정/);
+  assert.equal(card.querySelector('button.primary').disabled, false);
 });
-
-test('an unrelated target never defaults to replacement and requires explicit target selection', async () => {
-  problemPublications.configured = true;
-  problemPublications.targets = [
-    {
-      id: '7',
-      title: '대회 이관 문제',
-      revision: 2,
-      source_kind: 'contest',
-      editor_project_id: null,
+for (const kind of ['managed', 'published']) {
+  test(
+    'even explicitly tagged drafts cannot submit stale ' + kind + ' updates',
+    async () => {
+      importedPublication(kind);
+      state.document.info.tags = ['bfs'];
+      problemPublications.targets[0].revision = 3;
+      await mount('invocations?job=verified-update');
+      const card = host.querySelector('[aria-label="문제집 공개 요청"]');
+      assert.ok(card.querySelector('button.primary').disabled);
+      const guide = card.querySelector('.source-guide a');
+      assert.equal(
+        guide.href,
+        kind === 'managed'
+          ? 'https://admin.zoj.kr/problems/manage/80'
+          : 'https://problems.zoj.kr/problems/80',
+      );
+      assert.equal(requests.length, 0);
     },
-  ];
-  jobs = [verifiedPublicationJob()];
-  await mount('invocations?job=verified-update');
-  const card = host.querySelector('[aria-label="문제집 공개 요청"]');
-  const radios = card.querySelectorAll('input[type="radio"]');
-  assert.equal(radios[0].checked, true);
-  await act(() => radios[1].click());
-  await flush();
-  assert.equal(
-    [...card.querySelectorAll('button')].find(
-      (button) => button.textContent.trim() === '수정 검토 요청',
-    ).disabled,
-    true,
   );
-  const selection = card.querySelector('[aria-label="수정할 공개 문제"]');
-  await act(() => {
-    selection.value = '7';
-    selection.dispatchEvent(new window.Event('change', { bubbles: true }));
-  });
-  await flush();
+}
+test('refreshing the approved version blocks the open confirmation dialog', async () => {
+  importedPublication('published');
+  await mount('invocations?job=verified-update');
   await click('수정 검토 요청');
-  await click('수정본 검토 요청');
-  assert.equal(requests[0].body.target_problem_id, '7');
-  assert.equal(requests[0].body.expected_revision, 2);
-});
-
-test('new publication remains available for a linked project without sending update fields', async () => {
-  problemPublications.configured = true;
-  problemPublications.targets = [
-    {
-      id: '21',
-      title: '기존 문제',
-      revision: 4,
-      source_kind: 'editor',
-      editor_project_id: 'p',
-    },
-  ];
-  jobs = [verifiedPublicationJob()];
-  await mount('invocations?job=verified-update');
-  await act(() =>
-    host
-      .querySelector('[aria-label="문제집 공개 요청"] input[type="radio"]')
-      .click(),
-  );
-  await flush();
-  await click('공개 검토 요청');
-  await click('검토 요청 보내기');
-  assert.deepEqual(requests[0].body, { job_id: 'verified-update' });
+  problemPublications = {
+    ...problemPublications,
+    targets: [{ ...problemPublications.targets[0], revision: 3 }],
+  };
+  await click('상태 새로고침');
+  assert.match(host.querySelector('dialog[open]').textContent, /리비전이 변경/);
+  assert.ok(host.querySelector('dialog[open] button.primary').disabled);
+  assert.deepEqual(requests, []);
 });
 
 test('change-request feedback preserves access to the existing public problem', async () => {
@@ -5584,16 +5570,7 @@ test('change-request feedback preserves access to the existing public problem', 
 
 for (const invalid of ['unverified', 'stale'])
   test(`publication update stays blocked for ${invalid} packages`, async () => {
-    problemPublications.configured = true;
-    problemPublications.targets = [
-      {
-        id: '21',
-        title: '기존 문제',
-        revision: 1,
-        source_kind: 'editor',
-        editor_project_id: 'p',
-      },
-    ];
+    importedPublication('published');
     const current = verifiedPublicationJob();
     if (invalid === 'unverified') current.result.package.verified = false;
     else current.document_hash = 'different-commit';
@@ -5607,16 +5584,7 @@ for (const invalid of ['unverified', 'stale'])
   });
 
 test('a revision conflict leaves the selected update and feedback visible without retrying as a new problem', async () => {
-  problemPublications.configured = true;
-  problemPublications.targets = [
-    {
-      id: '21',
-      title: '기존 문제',
-      revision: 4,
-      source_kind: 'editor',
-      editor_project_id: 'p',
-    },
-  ];
+  importedPublication('published');
   problemPublicationFailure = new (source('lib/api.ts').ApiError)(409, {
     code: 'revision_conflict',
     message: '공개 리비전이 변경되었습니다.',
@@ -5630,7 +5598,7 @@ test('a revision conflict leaves the selected update and feedback visible withou
     /공개 리비전이 변경/,
   );
   assert.equal(requests.length, 1);
-  assert.equal(requests[0].body.target_problem_id, '21');
+  assert.equal(requests[0].body.target_problem_id, '80');
 });
 
 test('overview tags use catalog choices while preserving old private labels', async () => {

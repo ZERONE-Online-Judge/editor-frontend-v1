@@ -1,51 +1,24 @@
 import {
   indexAlgorithms,
   knownAlgorithms,
-  pinnedAlgorithms,
   useAlgorithmCatalog,
 } from '../../lib/algorithms';
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { Badge, Icon, Modal, Notice } from '../../components/ui';
-import { api, ApiError, post, time } from '../../lib/api';
-import Select from '../../components/Select';
+import { ApiError, post, time } from '../../lib/api';
+import PublishedProblemGuide from '../../components/PublishedProblemGuide';
+import {
+  useProblemPublication,
+  type Publication,
+  type PublicationTarget,
+} from '../../lib/problemPublication';
 import type { Job, WorkspaceData } from '../../lib/types';
 
-type RequestStatus = 'pending' | 'approved' | 'rejected' | 'changes_requested';
-type PublicationTarget = {
-  id: string;
-  title: string;
-  revision: number;
-  algorithm_ids?: string[];
-  source_kind: 'editor' | 'contest';
-  editor_project_id?: string | null;
-};
 type PublicationIntent = {
   mode: 'new' | 'update';
   jobId: string;
   sourceRevision: number;
   target?: PublicationTarget;
-};
-
-type Publication = {
-  id: string;
-  title: string;
-  status: RequestStatus;
-  source_revision: number;
-  created_at: string;
-  review_note?: string | null;
-  problem_id?: string | null;
-  request_kind?: 'new' | 'update';
-  target_problem_id?: string | null;
-  base_revision?: number | null;
-};
-
-type PublicationHistory = {
-  configured: boolean;
-  review_only?: boolean;
-  base_revision?: number;
-  public_origin?: string;
-  requests: Publication[];
-  targets?: PublicationTarget[];
 };
 
 const statusLabels = {
@@ -75,13 +48,10 @@ export default function ProblemsPublishing({
   tags: string[];
   stale: boolean;
 }) {
-  const endpoint = `/problems/${problemId}/zoj-problems-publications`;
-  const [history, setHistory] = useState<PublicationHistory>();
-  const [historyError, setHistoryError] = useState('');
-  const [refresh, setRefresh] = useState(0);
+  const publication = useProblemPublication(problemId, source);
+  const { history, endpoint, historyError, refresh, pinned, blocked, target } =
+    publication;
   const [intent, setIntent] = useState<PublicationIntent>();
-  const [chosenMode, chooseMode] = useState<'new' | 'update'>();
-  const [chosenTarget, chooseTarget] = useState<string>();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<ApiError | Error>();
   const catalog = useAlgorithmCatalog();
@@ -93,48 +63,20 @@ export default function ProblemsPublishing({
     job.result.package.verified &&
     !stale;
 
-  useEffect(() => {
-    const controller = new AbortController();
-    api<PublicationHistory>(endpoint, { signal: controller.signal })
-      .then((result) => {
-        if (!controller.signal.aborted) {
-          setHistory(result);
-          setHistoryError('');
-        }
-      })
-      .catch((error: Error) => {
-        if (!controller.signal.aborted) setHistoryError(error.message);
-      });
-    return () => controller.abort();
-  }, [endpoint, refresh]);
-
-  const targets = history?.targets ?? [];
-  const linked = targets.filter(
-    (target) => target.editor_project_id === problemId,
-  );
-  const pinned = history?.base_revision != null;
-  const linkedTarget = pinned
-    ? targets[0]
-    : linked.length === 1
-      ? linked[0]
-      : undefined;
-  const staleSource =
-    pinned && linkedTarget?.revision !== history?.base_revision;
-  const mode = chosenMode ?? (linkedTarget ? 'update' : 'new');
-  const targetId = chosenTarget ?? linkedTarget?.id ?? '';
-  const target = targets.find((item) => item.id === targetId);
-  const algorithms =
-    selected.length || mode !== 'update' || !target || target !== linkedTarget
-      ? selected
-      : knownAlgorithms(pinnedAlgorithms(history, source), lookup);
-  const currentTarget =
-    intent?.target && targets.find((item) => item.id === intent.target!.id);
+  const mode = pinned ? 'update' : 'new';
+  const algorithms = selected.length
+    ? selected
+    : knownAlgorithms(target?.algorithm_ids ?? [], lookup);
   const targetChanged =
     intent?.mode === 'update' &&
-    (!currentTarget || currentTarget.revision !== intent.target?.revision);
+    (!target ||
+      target.revision !== intent.target?.revision ||
+      target.id !== intent.target?.id);
   const intentReady =
     ready &&
-    !staleSource &&
+    !blocked &&
+    !!history?.configured &&
+    intent?.mode === mode &&
     algorithms.length > 0 &&
     !!intent &&
     intent.jobId === job.id &&
@@ -146,7 +88,7 @@ export default function ProblemsPublishing({
     setBusy(true);
     setError(undefined);
     try {
-      const result = await post<Publication>(endpoint, {
+      await post<Publication>(endpoint, {
         job_id: intent.jobId,
         ...(intent.mode === 'update' && intent.target
           ? {
@@ -155,17 +97,7 @@ export default function ProblemsPublishing({
             }
           : {}),
       });
-      setHistory(
-        (current) =>
-          current && {
-            ...current,
-            requests: [
-              result,
-              ...current.requests.filter((row) => row.id !== result.id),
-            ],
-          },
-      );
-      setRefresh((value) => value + 1);
+      refresh();
       setIntent(undefined);
     } catch (error) {
       setError(error as Error);
@@ -186,136 +118,95 @@ export default function ProblemsPublishing({
       <div className="section-heading">
         <div>
           <h2>문제집 공개 요청</h2>
-          <p>
-            {pinned
-              ? '가져온 공개 문제에 검증한 수정본을 제출합니다.'
-              : '검증 패키지로 새 문제를 공개하거나 기존 공개 문제의 수정을 요청합니다.'}
-          </p>
+          {!blocked && (
+            <p>
+              {pinned
+                ? '가져온 공개 문제에 검증한 수정본을 제출합니다.'
+                : '검증 패키지로 새 문제의 공개를 요청합니다.'}
+            </p>
+          )}
         </div>
-        <button
-          type="button"
-          className="button primary"
-          disabled={
-            !ready ||
-            staleSource ||
-            !algorithms.length ||
-            !history?.configured ||
-            (mode === 'update' && !target)
-          }
-          onClick={() => {
-            setError(undefined);
-            setIntent({
-              mode,
-              jobId: job.id,
-              sourceRevision: job.revision,
-              ...(mode === 'update' && target ? { target: { ...target } } : {}),
-            });
-          }}
-        >
-          <Icon name="upload" />
-          {mode === 'update' ? '수정 검토 요청' : '공개 검토 요청'}
-        </button>
-      </div>
-      {pinned ? (
-        <Notice>
-          {staleSource
-            ? '가져온 뒤 공개 문제가 변경되었습니다. 최신 공개본을 다시 열어 주세요.'
-            : '문제 ' +
-              linkedTarget?.id.padStart(5, '0') +
-              ' · ' +
-              linkedTarget?.title +
-              ' · r' +
-              history?.base_revision}
-        </Notice>
-      ) : (
-        <div className="form-grid">
-          <label className="checkbox">
-            <input
-              type="radio"
-              name={`publication-mode-${problemId}`}
-              checked={mode === 'new'}
-              disabled={busy}
-              onChange={() => chooseMode('new')}
-            />
-            새 문제 공개
-          </label>
-          <label className="checkbox">
-            <input
-              type="radio"
-              name={`publication-mode-${problemId}`}
-              checked={mode === 'update'}
-              disabled={busy || !targets.length}
-              onChange={() => chooseMode('update')}
-            />
-            기존 공개 문제 수정
-          </label>
-        </div>
-      )}
-      {!pinned && mode === 'update' && (
-        <label>
-          수정할 공개 문제
-          <Select
-            aria-label="수정할 공개 문제"
-            value={targetId}
-            disabled={busy}
-            onChange={(event) => chooseTarget(event.target.value)}
+        {(pinned || !blocked) && (
+          <button
+            type="button"
+            className="button primary"
+            disabled={
+              !ready ||
+              blocked ||
+              !algorithms.length ||
+              !history?.configured ||
+              (mode === 'update' && !target)
+            }
+            onClick={() => {
+              setError(undefined);
+              setIntent({
+                mode,
+                jobId: job.id,
+                sourceRevision: job.revision,
+                ...(mode === 'update' && target
+                  ? { target: { ...target } }
+                  : {}),
+              });
+            }}
           >
-            <option value="">공개 문제를 선택하세요</option>
-            {targets.map((row) => (
-              <option key={row.id} value={row.id}>
-                #{row.id} {row.title} · r{row.revision}
-                {row.source_kind === 'contest' ? ' · 대회에서 가져온 문제' : ''}
-              </option>
-            ))}
-          </Select>
-        </label>
-      )}
-      {mode === 'update' && (
-        <p className="muted">
-          수정본이 승인될 때까지 현재 공개된 문제와 문제 번호는 유지됩니다.
-        </p>
-      )}
-      {ready ? (
-        <div className="zoj-publish-ready">
-          <Badge tone="success">검증 완료</Badge>
-          <span>
-            리비전 r{job.revision} · {job.result.package?.filename}
-          </span>
-        </div>
-      ) : (
-        <p className="muted">
-          현재 커밋의 검증을 완료한 ZOJ 형식 패키지를 선택하세요.
-        </p>
-      )}
-      {catalog.failed ? (
-        <p role="alert">
-          분류를 불러오지 못했습니다.{' '}
-          <button type="button" className="button" onClick={catalog.retry}>
-            다시 시도
+            <Icon name="upload" />
+            {mode === 'update' ? '수정 검토 요청' : '공개 검토 요청'}
           </button>
-        </p>
-      ) : (
-        catalog.items &&
-        (algorithms.length ? (
-          <p className="muted">
-            {selected.length ? '알고리즘 분류' : '기존 분류 유지'} ·{' '}
-            {algorithms.join(' · ')}
-          </p>
-        ) : (
-          <Notice tone="info">
-            문제 개요에서 알고리즘 분류를 한 개 이상 선택한 후 해당 버전의 검증
-            패키지로 요청하세요.
-          </Notice>
-        ))
+        )}
+      </div>
+      <PublishedProblemGuide publication={publication} />
+      {!blocked && history?.configured && (
+        <>
+          {target && (
+            <Notice>
+              문제 {target.id.padStart(5, '0')} · {target.title} · r
+              {target.revision}
+            </Notice>
+          )}
+          {mode === 'update' && (
+            <p className="muted">
+              수정본이 승인될 때까지 현재 공개된 문제와 문제 번호는 유지됩니다.
+            </p>
+          )}
+          {ready ? (
+            <div className="zoj-publish-ready">
+              <Badge tone="success">검증 완료</Badge>
+              <span>
+                리비전 r{job.revision} · {job.result.package?.filename}
+              </span>
+            </div>
+          ) : (
+            <p className="muted">
+              현재 커밋의 검증을 완료한 ZOJ 형식 패키지를 선택하세요.
+            </p>
+          )}
+          {catalog.failed ? (
+            <p role="alert">
+              분류를 불러오지 못했습니다.{' '}
+              <button type="button" className="button" onClick={catalog.retry}>
+                다시 시도
+              </button>
+            </p>
+          ) : (
+            catalog.items &&
+            (algorithms.length ? (
+              <p className="muted">
+                {selected.length ? '알고리즘 분류' : '기존 분류 유지'} ·{' '}
+                {algorithms.join(' · ')}
+              </p>
+            ) : (
+              <Notice tone="info">
+                문제 개요에서 알고리즘 분류를 한 개 이상 선택한 후 해당 버전의
+                검증 패키지로 요청하세요.
+              </Notice>
+            ))
+          )}
+        </>
       )}
       <div className="publication-history">
         <div className="section-heading">
           <h3>내 공개 요청</h3>
-          <button
-            type="button"
-            className="button small"
-            onClick={() => setRefresh((value) => value + 1)}
-          >
+          <button type="button" className="button small" onClick={refresh}>
             <Icon name="refresh" size={14} />
             상태 새로고침
           </button>

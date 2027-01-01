@@ -6,9 +6,8 @@ import {
   normalizedTag,
   selectedTags,
   useAlgorithmCatalog,
-  useImportedAlgorithms,
 } from '../lib/algorithms';
-import type { WorkspaceData } from '../lib/types';
+
 import Select from './Select';
 import './AlgorithmPicker.css';
 
@@ -23,14 +22,14 @@ function language() {
 }
 
 export default function AlgorithmPicker({
-  problemId,
-  source,
+  inheritedIds,
+  loadFailed,
   tags,
   disabled,
   onChange,
 }: {
-  problemId?: string;
-  source?: WorkspaceData['import_source'];
+  inheritedIds?: string[];
+  loadFailed: boolean;
   tags: string[];
   disabled: boolean;
   onChange: (next: string[]) => void;
@@ -57,11 +56,8 @@ export default function AlgorithmPicker({
     });
   }, [items, locale]);
   const draft = selectedTags(tags, lookup);
-  const imported = useImportedAlgorithms(
-    items && !knownAlgorithms(draft, lookup).length ? problemId : undefined,
-    source,
-  );
-  const inherited = knownAlgorithms(imported.ids, lookup);
+  const hasTags = knownAlgorithms(draft, lookup).length > 0;
+  const inherited = hasTags ? [] : knownAlgorithms(inheritedIds ?? [], lookup);
   const selected =
     draft.length + inherited.length <= limit ? [...draft, ...inherited] : draft;
   const locked = inherited.length === 1 ? inherited[0] : undefined;
@@ -151,7 +147,7 @@ export default function AlgorithmPicker({
           회색 태그는 기존 프로젝트에만 남고 문제집에는 공개되지 않습니다.
         </small>
       )}
-      {imported.failed && (
+      {loadFailed && !hasTags && (
         <small role="alert">공개 문제의 기존 분류를 불러오지 못했습니다.</small>
       )}
       {inherited.length > 0 && (

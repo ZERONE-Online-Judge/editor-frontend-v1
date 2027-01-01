@@ -1,3 +1,5 @@
+import { useProblemPublication } from '../../lib/problemPublication';
+import PublishedProblemGuide from '../../components/PublishedProblemGuide';
 import AlgorithmPicker from '../../components/AlgorithmPicker';
 import LanguageLimits from '../../components/LanguageResourceLimits';
 import { configuredLanguageCount } from '../../lib/languageLimits';
@@ -19,6 +21,10 @@ export default function Overview() {
     dirty,
     notify,
   } = useWorkspace();
+  const publication = useProblemPublication(
+    can(data.problem, 'publish') ? data.problem.id : undefined,
+    data.import_source,
+  );
   const [note, setNote] = useState(data.problem.note);
   const [deleting, setDeleting] = useState(false);
   const configuredLanguages = configuredLanguageCount(
@@ -41,6 +47,7 @@ export default function Overview() {
         title="문제 개요"
         description="채점 기준과 문제 정보를 설정하고 준비 상태를 확인하세요."
       />
+      <PublishedProblemGuide publication={publication} />
       <div className="stat-strip">
         {[
           ['file', '지문', `${Object.keys(doc.statements).length}개 언어`],
@@ -157,10 +164,8 @@ export default function Overview() {
             <small>표준 출력은 stdout</small>
           </label>
           <AlgorithmPicker
-            problemId={
-              can(data.problem, 'publish') ? data.problem.id : undefined
-            }
-            source={data.import_source}
+            inheritedIds={publication.target?.algorithm_ids}
+            loadFailed={publication.pinned && !!publication.historyError}
             tags={doc.info.tags}
             disabled={!editable || busy}
             onChange={(next) =>
