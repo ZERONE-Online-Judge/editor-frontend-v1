@@ -13,6 +13,8 @@ map "$editor_ingress_allowed:$editor_health_allowed:$uri" $editor_request_allowe
     "0:1:/healthz" 1;
 }
 server {
+    server_tokens off;
+    absolute_redirect off;
     listen 80;
     server_name editor.zoj.kr;
     root /usr/share/nginx/html;
@@ -103,7 +105,13 @@ server {
         add_header Cache-Control "public, immutable";
     }
     location / {
-        try_files $uri $uri/ /index.html;
+        try_files $uri $uri/ @app_route;
         add_header Cache-Control "no-cache";
+    }
+    # Keep the SPA shell for client routes. Unknown documents need an HTTP
+    # 404 so the common ZOJ error renderer can respond before app startup.
+    location @app_route {
+        if ($uri !~* "^/(?:login|logout|help(?:/faq|/contact)?|judge-status|service-master/problems|contests|problems(?:/[^/]+){0,2})/?$") { return 404; }
+        rewrite ^ /index.html last;
     }
 }

@@ -29,7 +29,7 @@ import { editorReturnPath, securityUrl } from './lib/sharedLogin';
 import { useAuth } from './lib/authContext';
 import { useEditorTitle } from './lib/pageTitle';
 import type { User } from './lib/types';
-import { Empty, Icon, Modal, Notice } from './components/ui';
+import { Icon, Modal, Notice } from './components/ui';
 import AuthGuard from './components/AuthGuard';
 import PasswordForm from './components/PasswordForm';
 import SiteFooter from './components/SiteFooter';
@@ -673,18 +673,19 @@ const router = createBrowserRouter([
       {
         path: '*',
         element: (
-          <EditorPage title="페이지를 찾을 수 없습니다">
-            <div className="page-container">
-              <Empty
-                title="페이지를 찾을 수 없습니다."
-                action={
-                  <Link className="button primary" to="/problems">
-                    문제 목록
-                  </Link>
-                }
-              />
-            </div>
-          </EditorPage>
+          <iframe
+            title="404 · ZOJ"
+            src="/_zoj/errors/404"
+            referrerPolicy="no-referrer"
+            style={{
+              position: 'fixed',
+              inset: 0,
+              width: '100%',
+              height: '100%',
+              border: 0,
+              zIndex: 2147483647,
+            }}
+          />
         ),
       },
     ],
