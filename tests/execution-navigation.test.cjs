@@ -183,7 +183,11 @@ async function get(url, options = {}) {
   if (url === '/problems/p/zoj-problems-publications')
     return problemPublications;
   if (url === '/zoj/contests')
-    return { configured: true, email: 'author@example.com', contests: [] };
+    return {
+      configured: true,
+      email: 'author@example.com',
+      contests: problemPublications.contests ?? [],
+    };
   if (url.includes('/revision-status?'))
     return new Promise((resolve, reject) => {
       revisionRequests.push({ url, signal: options.signal, resolve, reject });
@@ -852,6 +856,7 @@ test('execution results include verification history while launch controls remai
 
 test('verified ZOJ package opens the publication review request from its result', async () => {
   problemPublications.configured = true;
+  problemPublications.author_handle = 'creator';
   const packageJob = job('verified-zoj', 'package', '문제집 공개 검증');
   packageJob.result.package = {
     format: 'zoj',
@@ -870,15 +875,63 @@ test('verified ZOJ package opens the publication review request from its result'
   );
   await click('공개 검토 요청');
   assert.match(host.querySelector('dialog[open]').textContent, /리비전 r1/);
+  assert.match(
+    host.querySelector('dialog[open]').textContent,
+    /문제 제작 @creator/,
+  );
   await click('검토 요청 보내기');
   assert.deepEqual(requests, [
     {
       url: '/problems/p/zoj-problems-publications',
-      body: { job_id: 'verified-zoj' },
+      body: { job_id: 'verified-zoj', credit_author: true },
     },
   ]);
   assert.match(publication.textContent, /검토 대기/);
   assert.equal(host.querySelector('dialog[open]'), null);
+});
+
+test('publication suggests the last contest and only submits its identifier', async () => {
+  problemPublications = {
+    configured: true,
+    requests: [],
+    last_contest_id: 'cup',
+    contests: [{ id: 'cup', title: '2026 HEPC' }],
+  };
+  jobs = [verifiedPublicationJob()];
+  await mount('invocations?job=verified-update');
+  await click('공개 검토 요청');
+  assert.equal(control('문제 출처').value, 'cup');
+  const credit = host.querySelector('dialog[open] input[type="checkbox"]');
+  assert.equal(credit.checked, false);
+  await act(async () => credit.click());
+  await click('검토 요청 보내기');
+  assert.deepEqual(requests[0].body, {
+    job_id: 'verified-update',
+    contest_id: 'cup',
+    credit_author: true,
+  });
+});
+
+test('external contests require a title and accept an optional web address', async () => {
+  problemPublications.configured = true;
+  jobs = [verifiedPublicationJob()];
+  await mount('invocations?job=verified-update');
+  await click('공개 검토 요청');
+  await setControl('문제 출처', 'external');
+  const submit = () =>
+    host.querySelector('dialog[open] .modal-footer .primary');
+  assert.ok(submit().disabled);
+  await setControl('대회명', '  External Cup ');
+  await setControl('원문 링크', 'javascript:alert(1)');
+  assert.ok(submit().disabled);
+  await setControl('원문 링크', 'https://example.org/');
+  await click('검토 요청 보내기');
+  assert.deepEqual(requests[0].body, {
+    job_id: 'verified-update',
+    contest_title: 'External Cup',
+    credit_author: false,
+    source_url: 'https://example.org/',
+  });
 });
 
 for (const [tab, category] of [

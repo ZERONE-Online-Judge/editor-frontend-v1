@@ -1217,6 +1217,36 @@
   ],
   "제작 가이드 살펴보기": ["Explore the guide", "ガイドを見る", "浏览指南"],
   "문제 제작": ["Problem authoring", "作問", "出题"],
+  "문제 출처": ["Problem source", "問題の出典", "题目来源"],
+  "직접 제작": ["My own problem", "自作問題", "原创题目"],
+  "기여자 · 문제 제작": ["Problem author", "作問者", "出题人"],
+  "원문 링크 (선택)": [
+    "Original link (optional)",
+    "原文のリンク（任意）",
+    "原文链接（选填）"
+  ],
+  "외부 대회": ["External contest", "外部コンテスト", "外部比赛"],
+  "대회명": ["Contest name", "コンテスト名", "比赛名称"],
+  "대회 확인 중…": [
+    "Loading contests…",
+    "コンテストを取得中…",
+    "正在加载比赛…"
+  ],
+  "대회를 확인할 수 없습니다.": [
+    "Contest unavailable.",
+    "コンテストを確認できません。",
+    "无法确认比赛。"
+  ],
+  "원문 주소를 확인해 주세요.": [
+    "Check the original URL.",
+    "原文のURLを確認してください。",
+    "请检查原文链接。"
+  ],
+  "대회명이 문제 카드와 지문 출처에 표시됩니다.": [
+    "The contest name will appear on the problem card and in the statement.",
+    "コンテスト名は問題カードと問題文の出典に表示されます。",
+    "比赛名称将显示在题目卡片和题面来源中。"
+  ],
   "가이드북": ["guidebook", "ガイドブック", "手册"],
   "새 문제 만들기부터 테스트 제작, 협업 검수와 대회 등록까지 안내합니다.": [
     "Create a problem, prepare tests, review it with teammates and add it to a contest.",

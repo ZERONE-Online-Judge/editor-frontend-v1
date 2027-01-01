@@ -3,23 +3,43 @@ import {
   knownAlgorithms,
   useAlgorithmCatalog,
 } from '../../lib/algorithms';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Badge, Icon, Modal, Notice } from '../../components/ui';
-import { ApiError, post, time } from '../../lib/api';
+import Select from '../../components/Select';
+import { api, ApiError, post, time } from '../../lib/api';
 import PublishedProblemGuide from '../../components/PublishedProblemGuide';
 import {
   useProblemPublication,
   type Publication,
   type PublicationTarget,
 } from '../../lib/problemPublication';
-import type { Job, WorkspaceData } from '../../lib/types';
+import type { Job, WorkspaceData, ZojContest } from '../../lib/types';
 
 type PublicationIntent = {
   mode: 'new' | 'update';
   jobId: string;
   sourceRevision: number;
   target?: PublicationTarget;
+  origin: string;
+  title: string;
+  url: string;
+  creditAuthor: boolean;
 };
+
+function validSourceUrl(text: string) {
+  if (!text.trim()) return true;
+  try {
+    const url = new URL(text.trim());
+    return (
+      ['https:', 'http:'].includes(url.protocol) &&
+      !url.username &&
+      !url.password &&
+      !/\s/.test(text.trim())
+    );
+  } catch {
+    return false;
+  }
+}
 
 const statusLabels = {
   pending: '검토 대기',
@@ -52,6 +72,22 @@ export default function ProblemsPublishing({
   const { history, endpoint, historyError, refresh, pinned, blocked, target } =
     publication;
   const [intent, setIntent] = useState<PublicationIntent>();
+  const [contests, setContests] = useState<ZojContest[]>();
+  const choosingSource = intent?.mode === 'new';
+  useEffect(() => {
+    if (!choosingSource) return;
+    const controller = new AbortController();
+    api<{ contests: ZojContest[] }>('/zoj/contests', {
+      signal: controller.signal,
+    })
+      .then((result) => {
+        if (!controller.signal.aborted) setContests(result.contests ?? []);
+      })
+      .catch(() => {
+        if (!controller.signal.aborted) setContests([]);
+      });
+    return () => controller.abort();
+  }, [choosingSource]);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<ApiError | Error>();
   const catalog = useAlgorithmCatalog();
@@ -64,6 +100,15 @@ export default function ProblemsPublishing({
     !stale;
 
   const mode = pinned ? 'update' : 'new';
+  const importedContest =
+    source?.kind === 'contest' ? source.reference.split('/')[0] : undefined;
+  const sourceReady =
+    !intent ||
+    intent.mode === 'update' ||
+    !intent.origin ||
+    (intent.origin === 'external'
+      ? !!intent.title.trim() && validSourceUrl(intent.url)
+      : contests?.some((c) => c.id === intent.origin));
   const algorithms = selected.length
     ? selected
     : knownAlgorithms(target?.algorithm_ids ?? [], lookup);
@@ -74,6 +119,7 @@ export default function ProblemsPublishing({
       target.id !== intent.target?.id);
   const intentReady =
     ready &&
+    sourceReady &&
     !blocked &&
     !!history?.configured &&
     intent?.mode === mode &&
@@ -90,12 +136,22 @@ export default function ProblemsPublishing({
     try {
       await post<Publication>(endpoint, {
         job_id: intent.jobId,
+        ...(intent.mode === 'new'
+          ? { credit_author: !intent.origin || intent.creditAuthor }
+          : {}),
         ...(intent.mode === 'update' && intent.target
           ? {
               target_problem_id: intent.target.id,
               expected_revision: intent.target.revision,
             }
-          : {}),
+          : intent.origin === 'external'
+            ? {
+                contest_title: intent.title.trim(),
+                ...(intent.url.trim() ? { source_url: intent.url.trim() } : {}),
+              }
+            : intent.origin
+              ? { contest_id: intent.origin }
+              : {}),
       });
       refresh();
       setIntent(undefined);
@@ -139,8 +195,13 @@ export default function ProblemsPublishing({
             }
             onClick={() => {
               setError(undefined);
+              setContests(undefined);
               setIntent({
                 mode,
+                origin: importedContest || history?.last_contest_id || '',
+                creditAuthor: false,
+                title: '',
+                url: '',
                 jobId: job.id,
                 sourceRevision: job.revision,
                 ...(mode === 'update' && target
@@ -285,6 +346,95 @@ export default function ProblemsPublishing({
             에디터 리비전 r{intent.sourceRevision}의 검증 패키지를 검토용으로
             보냅니다.
           </p>
+          {intent.mode === 'new' && (
+            <>
+              <label>
+                문제 출처
+                <Select
+                  aria-label="문제 출처"
+                  disabled={busy || !!importedContest}
+                  value={intent.origin}
+                  onChange={(e) =>
+                    setIntent({ ...intent, origin: e.target.value })
+                  }
+                >
+                  {!importedContest && <option value="">직접 제작</option>}
+                  {intent.origin &&
+                    intent.origin !== 'external' &&
+                    !contests?.some((c) => c.id === intent.origin) && (
+                      <option value={intent.origin} disabled>
+                        {contests
+                          ? '대회를 확인할 수 없습니다.'
+                          : '대회 확인 중…'}
+                      </option>
+                    )}
+                  {contests?.map((c) => (
+                    <option value={c.id} key={c.id}>
+                      {c.title}
+                    </option>
+                  ))}
+                  {!importedContest && (
+                    <option value="external">외부 대회</option>
+                  )}
+                </Select>
+              </label>
+              {intent.origin === 'external' ? (
+                <>
+                  <label>
+                    대회명
+                    <input
+                      maxLength={200}
+                      required
+                      disabled={busy}
+                      value={intent.title}
+                      onChange={(e) =>
+                        setIntent({ ...intent, title: e.target.value })
+                      }
+                    />
+                  </label>
+                  <label>
+                    원문 링크 (선택)
+                    <input
+                      type="url"
+                      maxLength={1000}
+                      placeholder="https://"
+                      disabled={busy}
+                      value={intent.url}
+                      aria-invalid={!validSourceUrl(intent.url)}
+                      onChange={(e) =>
+                        setIntent({ ...intent, url: e.target.value })
+                      }
+                    />
+                  </label>
+                  {!validSourceUrl(intent.url) && (
+                    <Notice tone="error">원문 주소를 확인해 주세요.</Notice>
+                  )}
+                </>
+              ) : intent.origin ? (
+                <p className="muted">
+                  대회명이 문제 카드와 지문 출처에 표시됩니다.
+                </p>
+              ) : null}
+              <label className="checkbox">
+                <input
+                  type="checkbox"
+                  checked={!intent.origin || intent.creditAuthor}
+                  disabled={busy || !intent.origin}
+                  onChange={(event) =>
+                    setIntent({ ...intent, creditAuthor: event.target.checked })
+                  }
+                />
+                <span>
+                  기여자 · 문제 제작{' '}
+                  <strong>
+                    {history?.author_handle
+                      ? '@' + history.author_handle
+                      : '내 계정'}
+                  </strong>
+                </span>
+              </label>
+            </>
+          )}
           {intent.mode === 'update' && intent.target && (
             <>
               <p>
@@ -295,7 +445,7 @@ export default function ProblemsPublishing({
               </p>
               <Notice tone="info">
                 승인 전까지 현재 공개 문제는 그대로 유지됩니다. 승인 후에도 공개
-                문제 번호와 기존 제출 이력은 유지됩니다.
+                문제 번호와 기존 제출 이력, 출처와 기여자는 유지됩니다.
               </Notice>
             </>
           )}

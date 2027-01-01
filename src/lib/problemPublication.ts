@@ -26,6 +26,8 @@ export type Publication = {
 
 type PublicationHistory = {
   configured: boolean;
+  author_handle?: string;
+  last_contest_id?: string;
   review_only?: boolean;
   base_revision?: number;
   public_origin?: string;
