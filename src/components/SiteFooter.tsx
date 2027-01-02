@@ -8,7 +8,7 @@ export default function SiteFooter() {
     const script = document.createElement('script');
     script.id = moduleId;
     script.type = 'module';
-    script.src = '/assets/zoj-shared/v13/zoj-site-footer.js?v=3bc4b707632f';
+    script.src = '/assets/zoj-shared/v13/zoj-site-footer.js?v=f6678517db1c';
     document.head.append(script);
   }, []);
 

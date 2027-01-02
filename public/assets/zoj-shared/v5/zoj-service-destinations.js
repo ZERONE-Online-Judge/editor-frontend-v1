@@ -2,7 +2,7 @@ export const serviceDestinations = [
   { product: 'home', label: '홈', href: 'https://zoj.kr/' },
   { product: 'contest', label: '대회', href: 'https://contest.zoj.kr/' },
   { product: 'editor', label: '에디터', href: 'https://editor.zoj.kr/' },
-  { product: 'problems', label: '문제집', href: 'https://zoj.kr/services/problems/' },
+  { product: 'problems', label: '문제집', href: 'https://problems.zoj.kr/' },
 ];
 
 export function serviceUrl(product, path = '') {

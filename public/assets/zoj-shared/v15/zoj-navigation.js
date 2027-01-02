@@ -7,10 +7,10 @@ const hosts = {
   sso: 'sso.zoj.kr',
 };
 const products = [
-  ['home', '홈', '/'],
-  ['problems', '문제집', '/problems'],
-  ['contest', '대회', '/contests'],
-  ['editor', '에디터', '/problems'],
+  ['home', '홈'],
+  ['problems', '문제집'],
+  ['contest', '대회'],
+  ['editor', '에디터'],
 ];
 const catalogViews = [
   ['단계별로 풀기', '/problems/steps'],
@@ -20,6 +20,7 @@ const catalogViews = [
 const sections = {
   home: [],
   problems: [
+    ['추천 문제', '/problems/recommendations', '문제 풀이'],
     ['문제 목록', '/problems', '문제 풀이'],
     ['문제셋', '/problems/workbooks', '문제 풀이'],
     ['제출 현황', '/problems/status', '활동'],
@@ -73,7 +74,8 @@ const contacts = {
   sso: '/support/contact',
 };
 const notice = ['공지사항', url('home', '/notices/')];
-const paths = products.map(([id, label, path]) => [label, url(id, path)]);
+// Each service owns the default page served at its root.
+const paths = products.map(([id, label]) => [label, url(id, '/')]);
 const icon = (d) =>
   '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' +
   d +
@@ -240,7 +242,15 @@ class SiteNavigation extends HTMLElement {
             current.startsWith(path + '/')) ||
           (path === '/problems/status' &&
             /^\/problems\/submissions(?:\/|$)/.test(current));
-        return link([label, url(product, path)], active);
+        const item = link([label, url(product, path)], active);
+        if (product === 'problems' && path === '/problems/recommendations') {
+          const badge = document.createElement('span');
+          badge.className = 'weekly-new';
+          badge.setAttribute('aria-label', '새 기능');
+          badge.textContent = 'NEW';
+          item.append(badge);
+        }
+        return item;
       });
     };
     let prevPath;
@@ -277,8 +287,9 @@ class SiteNavigation extends HTMLElement {
     const showMenu = () => {
       menuGroup(
         '서비스 홈',
-        products.map(([id, label]) => {
-          const item = link([id === 'home' ? 'ZOJ 홈' : label, url(id, '/')]);
+        paths.map(([label, href], i) => {
+          const [id] = products[i];
+          const item = link([id === 'home' ? 'ZOJ 홈' : label, href]);
           item.insertAdjacentHTML('afterbegin', icon(productIcons[id]));
           if (id === product) item.setAttribute('aria-current', 'location');
           return item;

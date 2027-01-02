@@ -3,17 +3,17 @@ const serviceDestinations = [
   {
     product: 'problems',
     label: '문제집',
-    href: 'https://problems.zoj.kr/problems',
+    href: 'https://problems.zoj.kr/',
   },
   {
     product: 'contest',
     label: '대회',
-    href: 'https://contest.zoj.kr/contests',
+    href: 'https://contest.zoj.kr/',
   },
   {
     product: 'editor',
     label: '에디터',
-    href: 'https://editor.zoj.kr/problems',
+    href: 'https://editor.zoj.kr/',
   },
   {
     product: 'developer',
