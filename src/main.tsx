@@ -7,6 +7,7 @@ import { AuthProvider } from './lib/auth';
 import './index.css';
 import './components/Select.css';
 import '@zoj/contributor-picker/styles.css';
+import '@zoj/source-picker/styles.css';
 installGuideTranslations(translateEditor);
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

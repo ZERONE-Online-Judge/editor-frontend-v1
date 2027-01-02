@@ -1,4 +1,13 @@
 import {
+  SourcePicker,
+  sourceError,
+  emptyDraft,
+  selection,
+  type Section,
+  type Draft,
+  type Source,
+} from '@zoj/source-picker';
+import {
   indexAlgorithms,
   knownAlgorithms,
   useAlgorithmCatalog,
@@ -22,27 +31,25 @@ type PublicationIntent = {
   sourceRevision: number;
   target?: PublicationTarget;
   origin: string;
-  title: string;
-  url: string;
+  draft?: Draft;
   creditAuthor: boolean;
   authors: string[];
   reviewers: string[];
   queries: Record<'authors' | 'reviewers', string>;
 };
 
-function validSourceUrl(text: string) {
-  if (!text.trim()) return true;
-  try {
-    const url = new URL(text.trim());
-    return (
-      ['https:', 'http:'].includes(url.protocol) &&
-      !url.username &&
-      !url.password &&
-      !/\s/.test(text.trim())
-    );
-  } catch {
-    return false;
-  }
+function publicationSource(origin: string, draft: Draft, contest?: ZojContest) {
+  if (!origin) return {};
+  const { title, url, ...path } = selection(draft, contest?.title);
+  return {
+    ...(origin === 'external'
+      ? {
+          ...(title ? { contest_title: title } : {}),
+          ...(url ? { source_url: url } : {}),
+        }
+      : { contest_id: origin }),
+    ...(Object.keys(path).length ? { source_path: path } : {}),
+  };
 }
 
 const statusLabels = {
@@ -116,13 +123,97 @@ export default function ProblemsPublishing({
   const mode = pinned ? 'update' : 'new';
   const importedContest =
     source?.kind === 'contest' ? source.reference.split('/')[0] : undefined;
+  const searchSources = useCallback(
+    async (query: string, signal: AbortSignal) => {
+      const data = await api<{ sources: Source[] }>(
+        `/problems/${problemId}/zoj-problems-sources?q=${encodeURIComponent(query)}`,
+        { signal },
+      );
+      return data.sources;
+    },
+    [problemId],
+  );
+  const contest = contests?.find((c) => c.id === intent?.origin);
+  const links =
+    history?.contest_links?.filter((t) => t.contest_id === contest?.id) ?? [];
+  const importedId =
+    source?.kind === 'contest' ? source.reference.split('/')[1] : undefined;
+  const linkedIds = [
+    ...new Set([
+      ...links.map((t) => t.id),
+      ...(importedId ? [importedId] : []),
+    ]),
+  ].join(',');
+  const [linked, setLinked] = useState<{ key: string; entries?: Section[] }>();
+  const matchKey =
+    contest && linkedIds ? [problemId, contest.id, linkedIds].join('/') : '';
+  useEffect(() => {
+    if (!contest || !matchKey) return;
+    const controller = new AbortController();
+    api<{ problems: { id: string; code: string; division_id: string }[] }>(
+      `/zoj/contests/${contest.id}/problems`,
+      { signal: controller.signal },
+    )
+      .then(({ problems }) => {
+        const ids = new Set(linkedIds.split(','));
+        const entries = problems
+          .filter((p) => ids.has(p.id))
+          .flatMap((p) => {
+            const division = contest.divisions?.find(
+              (d) => d.id === p.division_id,
+            );
+            return division
+              ? [
+                  {
+                    division_id: division.id,
+                    division: division.name,
+                    code: p.code,
+                  },
+                ]
+              : [];
+          });
+        if (!controller.signal.aborted) setLinked({ key: matchKey, entries });
+      })
+      .catch(() => {
+        if (!controller.signal.aborted) setLinked({ key: matchKey });
+      });
+    return () => controller.abort();
+  }, [contest, linkedIds, matchKey]);
+  const matching = !!matchKey && linked?.key !== matchKey;
+  let autoEntries: Section[] | undefined;
+  if (!intent?.draft && matchKey && linked?.key === matchKey) {
+    if (linked.entries?.length) autoEntries = linked.entries;
+    else if (!linked.entries) {
+      const previous = links
+        .filter((t, i) => links.findIndex((p) => p.id === t.id) === i)
+        .flatMap((t) => {
+          const division = contest?.divisions?.find(
+            (d) => d.id === t.division_id,
+          );
+          return division
+            ? [
+                {
+                  division_id: t.division_id,
+                  division: division.name,
+                  code: t.code,
+                },
+              ]
+            : [];
+        });
+      if (previous.length) autoEntries = previous;
+    }
+  }
+  const sourceDraft = intent?.draft ?? {
+    ...emptyDraft(),
+    entries: autoEntries ?? [{}],
+  };
   const sourceReady =
     !intent ||
     intent.mode === 'update' ||
     !intent.origin ||
-    (intent.origin === 'external'
-      ? !!intent.title.trim() && validSourceUrl(intent.url)
-      : contests?.some((c) => c.id === intent.origin));
+    (!matching &&
+      (intent.origin === 'external' || !!contest) &&
+      !sourceError(sourceDraft, contest?.title));
   const algorithms = selected.length
     ? selected
     : knownAlgorithms(target?.algorithm_ids ?? [], lookup);
@@ -170,14 +261,7 @@ export default function ProblemsPublishing({
               target_problem_id: intent.target.id,
               expected_revision: intent.target.revision,
             }
-          : intent.origin === 'external'
-            ? {
-                contest_title: intent.title.trim(),
-                ...(intent.url.trim() ? { source_url: intent.url.trim() } : {}),
-              }
-            : intent.origin
-              ? { contest_id: intent.origin }
-              : {}),
+          : publicationSource(intent.origin, sourceDraft, contest)),
       });
       refresh();
       setIntent(undefined);
@@ -222,6 +306,7 @@ export default function ProblemsPublishing({
             onClick={() => {
               setError(undefined);
               setContests(undefined);
+              setLinked(undefined);
               setIntent({
                 mode,
                 origin: importedContest || history?.last_contest_id || '',
@@ -229,8 +314,7 @@ export default function ProblemsPublishing({
                 authors: [],
                 reviewers: [],
                 queries: { authors: '', reviewers: '' },
-                title: '',
-                url: '',
+
                 jobId: job.id,
                 sourceRevision: job.revision,
                 ...(mode === 'update' && target
@@ -384,7 +468,11 @@ export default function ProblemsPublishing({
                   disabled={busy || !!importedContest}
                   value={intent.origin}
                   onChange={(e) =>
-                    setIntent({ ...intent, origin: e.target.value })
+                    setIntent({
+                      ...intent,
+                      origin: e.target.value,
+                      draft: undefined,
+                    })
                   }
                 >
                   {!importedContest && <option value="">직접 제작</option>}
@@ -407,43 +495,51 @@ export default function ProblemsPublishing({
                   )}
                 </Select>
               </label>
-              {intent.origin === 'external' ? (
-                <>
-                  <label>
-                    대회명
-                    <input
-                      maxLength={200}
-                      required
-                      disabled={busy}
-                      value={intent.title}
-                      onChange={(e) =>
-                        setIntent({ ...intent, title: e.target.value })
-                      }
-                    />
-                  </label>
-                  <label>
-                    원문 링크 (선택)
-                    <input
-                      type="url"
-                      maxLength={1000}
-                      placeholder="https://"
-                      disabled={busy}
-                      value={intent.url}
-                      aria-invalid={!validSourceUrl(intent.url)}
-                      onChange={(e) =>
-                        setIntent({ ...intent, url: e.target.value })
-                      }
-                    />
-                  </label>
-                  {!validSourceUrl(intent.url) && (
-                    <Notice tone="error">원문 주소를 확인해 주세요.</Notice>
-                  )}
-                </>
-              ) : intent.origin ? (
-                <p className="muted">
-                  대회명이 문제 카드와 지문 출처에 표시됩니다.
-                </p>
-              ) : null}
+              {matching && (
+                <p role="status">대회 부문과 문제 번호를 확인하고 있습니다.</p>
+              )}
+              {matchKey && !matching && !linked?.entries?.length && (
+                <Notice tone="info">
+                  대회에서 일치하는 문제를 확인하지 못했습니다. 부문과 문제
+                  번호를 확인해 주세요.
+                </Notice>
+              )}
+              {(intent.origin === 'external' || (!!contest && !matching)) && (
+                <SourcePicker
+                  value={sourceDraft}
+                  onChange={(draft) => setIntent({ ...intent, draft })}
+                  disabled={busy}
+                  hostedTitle={contest?.title}
+                  search={searchSources}
+                  renderDivision={
+                    contest
+                      ? (entry, set) => (
+                          <label>
+                            부문
+                            <Select
+                              aria-label="부문"
+                              value={entry.division_id || ''}
+                              disabled={busy}
+                              onChange={(e) => {
+                                const d = contest.divisions?.find(
+                                  (x) => x.id === e.target.value,
+                                );
+                                set({ division_id: d?.id, division: d?.name });
+                              }}
+                            >
+                              <option value="">공통</option>
+                              {contest.divisions?.map((d) => (
+                                <option key={d.id} value={d.id}>
+                                  {d.name}
+                                </option>
+                              ))}
+                            </Select>
+                          </label>
+                        )
+                      : undefined
+                  }
+                />
+              )}
               <label className="checkbox">
                 <input
                   type="checkbox"

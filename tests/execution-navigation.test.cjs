@@ -182,6 +182,26 @@ async function get(url, options = {}) {
   if (url.includes('/zoj-publications')) return [];
   if (url === '/problems/p/zoj-problems-publications')
     return problemPublications;
+  if (url.startsWith('/problems/p/zoj-problems-sources?q='))
+    return {
+      sources: [
+        {
+          id: 7,
+          title: 'External Cup 2025',
+          series: 'External Cup',
+          year: 2025,
+          url: 'https://example.org',
+          hosted: false,
+        },
+      ],
+    };
+  if (url === '/zoj/contests/cup/problems')
+    return {
+      problems: [
+        { id: 'linked', division_id: 'd', code: 'A' },
+        { id: 'different', division_id: 'd', code: 'B' },
+      ],
+    };
   if (url.startsWith('/problems/p/zoj-problems-contributors?prefix='))
     return {
       handles: ['creator', 'alice', 'bob'].filter((h) =>
@@ -916,6 +936,54 @@ test('publication suggests the last contest and only submits its identifier', as
     contest_id: 'cup',
     credit_author: true,
   });
+});
+
+test('publication previews linked contest divisions and submits the edited path', async () => {
+  problemPublications = {
+    configured: true,
+    requests: [],
+    last_contest_id: 'cup',
+    contests: [
+      { id: 'cup', title: '2027 HEPC', divisions: [{ id: 'd', name: 'COSS' }] },
+    ],
+    contest_links: [
+      { contest_id: 'cup', id: 'linked', division_id: 'd', code: 'Z' },
+    ],
+  };
+  jobs = [verifiedPublicationJob()];
+  await mount('invocations?job=verified-update');
+  await click('공개 검토 요청');
+  await flush();
+  const preview = host.querySelector('dialog[open] .zsp-preview');
+  assert.match(preview.textContent, /HEPC › 2027 › COSS › A/);
+  assert.doesNotMatch(preview.textContent, /COSS › B/);
+  await setControl('라운드', '본선');
+  await click('검토 요청 보내기');
+  assert.deepEqual(requests[0].body.source_path, {
+    entries: [{ stage: '본선', division_id: 'd', division: 'COSS', code: 'A' }],
+  });
+});
+
+test('external source search reuses an ID without copying the selected title', async () => {
+  problemPublications = { configured: true, requests: [] };
+  jobs = [verifiedPublicationJob()];
+  await mount('invocations?job=verified-update');
+  await click('공개 검토 요청');
+  await setControl('문제 출처', 'external');
+  await setControl('기존 출처 검색', 'cup');
+  await act(async () => new Promise((r) => window.setTimeout(r, 300)));
+  await act(async () => host.querySelector('.zsp-results button').click());
+  await setControl('문제 번호', 'C');
+  assert.match(
+    host.querySelector('.zsp-preview').textContent,
+    /External Cup › 2025 › C/,
+  );
+  await click('검토 요청 보내기');
+  assert.deepEqual(requests[0].body.source_path, {
+    source_id: 7,
+    entries: [{ code: 'C' }],
+  });
+  assert.equal(requests[0].body.contest_title, undefined);
 });
 
 test('contributors can share roles, with duplicates disabled only within a role', async () => {

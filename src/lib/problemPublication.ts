@@ -28,6 +28,12 @@ type PublicationHistory = {
   configured: boolean;
   author_handle?: string;
   last_contest_id?: string;
+  contest_links?: {
+    contest_id: string;
+    id: string;
+    code: string;
+    division_id: string;
+  }[];
   review_only?: boolean;
   base_revision?: number;
   public_origin?: string;
