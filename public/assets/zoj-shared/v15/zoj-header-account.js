@@ -33,7 +33,20 @@ template.innerHTML = `
         <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
           <path d="M14.5 4.5 19 9M4 20l4.2-.9L20 7.3a1.6 1.6 0 0 0-2.3-2.3L5 17z"/>
         </svg>
-        계정 관리
+        계정 설정
+      </a>
+      <a class="zs-profile-link" href="https://contest.zoj.kr/contests?view=mine">
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6 3h12v5c0 5-3 8-6 8s-6-3-6-8ZM6 5H2v2a5 5 0 0 0 5 5M18 5h4v2a5 5 0 0 1-5 5M12 16v5m-4 0h8"/>
+        </svg>
+        내 대회
+      </a>
+      <a class="zs-profile-link" href="https://problems.zoj.kr/problems/groups?scope=mine">
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="9" cy="7" r="4"/>
+          <path d="M2 21v-2a4 4 0 0 1 4-4h6a4 4 0 0 1 4 4v2M16 3.2a4 4 0 0 1 0 7.6M18 15a5 5 0 0 1 4 5v1"/>
+        </svg>
+        내 그룹
       </a>
       <a class="zs-profile-link" href="https://problems.zoj.kr/problems/submissions">
         <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">

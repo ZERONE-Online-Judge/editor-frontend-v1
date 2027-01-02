@@ -195,7 +195,7 @@ class SiteNavigation extends HTMLElement {
         : url('sso', '/account');
     const accountLinks = [
       ['내 프로필', account + '#overview'],
-      ['계정 관리', account + '#profile'],
+      ['계정 설정', account + '#profile'],
     ];
     const support = [
       ['문의', url(product, contacts[product]) + '?service=' + product],
