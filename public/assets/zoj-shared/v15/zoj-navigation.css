@@ -188,6 +188,24 @@ header.zoj-header zoj-inbox:not([account-email]),
 header.zoj-header zoj-inbox[account-email=""] {
   display: none;
 }
+header.zoj-header .zoj-header__account-identity strong {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+header.zoj-header .zoj-header__account-identity strong > b {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+header.zoj-header .zoj-header__account-identity .zoj-account-tier {
+  /* The small ZOJ mark extends beyond the 17px shield. */
+  flex: none;
+  margin: 0 10px 0 0;
+}
+header.zoj-header .zoj-header__account-identity zoj-service-master-badge {
+  flex: none;
+  margin-inline-start: 4px;
+}
 zoj-site-nav .zs-tools button,
 header.zoj-header .zoj-header__account-trigger:has(.zs-photo:not([hidden])) {
   width: var(--zs-tool-size);
