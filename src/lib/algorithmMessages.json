@@ -96,6 +96,7 @@
   ],
   "암시적 그래프": ["Implicit graph", "暗黙グラフ", "隐式图"],
   "함수형 그래프": ["Functional graph", "関数グラフ", "基环树森林"],
+  "토너먼트 그래프": ["Tournament graph", "トーナメントグラフ", "竞赛图"],
   "단절점": ["Articulation points", "関節点", "割点"],
   "단절선": ["Bridges", "橋", "桥"],
   "이중 연결 요소": ["Biconnected components", "二重連結成分", "双连通分量"],
@@ -499,6 +500,7 @@
   "픽의 정리": ["Pick’s theorem", "ピックの定理", "皮克定理"],
   "격자점": ["Lattice points", "格子点", "格点"],
   "3차원 기하학": ["3D geometry", "三次元幾何", "三维几何"],
+  "공간 분할": ["Spatial partitioning", "空間分割", "空间划分"],
   "4차원 이상의 기하학": [
     "Higher-dimensional geometry",
     "四次元以上の幾何",
