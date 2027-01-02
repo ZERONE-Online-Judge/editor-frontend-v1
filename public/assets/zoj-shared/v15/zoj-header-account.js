@@ -17,7 +17,7 @@ template.innerHTML = `
     <span class="zs-photo" aria-hidden="true" hidden></span>${userIcon}<span class="zoj-header__action-label">내 정보</span>
   </button>
   <section class="zoj-header__account-menu" aria-label="내 정보 메뉴" hidden>
-    <a class="zoj-header__account-summary" aria-label="내 프로필">
+    <a class="zoj-header__account-summary" title="내 프로필">
       <span class="zoj-header__account-avatar" aria-hidden="true"></span>
       <div class="zoj-header__account-identity">
         <strong><b></b><zoj-service-master-badge hidden></zoj-service-master-badge></strong><div><span></span></div>
@@ -25,6 +25,10 @@ template.innerHTML = `
     </a>
     <zoj-practice-summary hidden></zoj-practice-summary>
     <div class="zoj-header__account-actions">
+      <a class="zoj-header__account-overview">
+        ${userIcon}
+        내 프로필
+      </a>
       <a class="zoj-header__account-edit">
         <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
           <path d="M14.5 4.5 19 9M4 20l4.2-.9L20 7.3a1.6 1.6 0 0 0-2.3-2.3L5 17z"/>
@@ -93,6 +97,7 @@ class ZojHeaderAccount extends HTMLElement {
         logout,
         link: this.querySelector('.zoj-header__account'),
         summary: menu.querySelector('.zoj-header__account-summary'),
+        overview: menu.querySelector('.zoj-header__account-overview'),
         edit: menu.querySelector('.zoj-header__account-edit'),
         avatar: menu.querySelector('.zoj-header__account-avatar'),
         handle: menu.querySelector('strong > b'),
@@ -216,7 +221,7 @@ class ZojHeaderAccount extends HTMLElement {
 
   #update() {
     if (!this.#elements) return;
-    const { link, trigger, summary, edit } = this.#elements;
+    const { link, trigger, summary, overview, edit } = this.#elements;
     const state = this.getAttribute('state');
     const signedIn = state === 'signed-in';
     const label =
@@ -226,11 +231,15 @@ class ZojHeaderAccount extends HTMLElement {
           ? '로그인'
           : '내 정보';
     const href = this.getAttribute('href');
-    if (signedIn && href) summary.href = href.split('#')[0] + '#overview';
-    else summary.removeAttribute('href');
-    for (const anchor of [link, edit]) {
-      if (href) anchor.setAttribute('href', href);
-      else anchor.removeAttribute('href');
+    if (href) link.setAttribute('href', href);
+    else link.removeAttribute('href');
+    if (signedIn && href) {
+      const account = href.split('#')[0];
+      summary.href = overview.href = account + '#overview';
+      edit.href = account + '#profile';
+    } else {
+      for (const anchor of [summary, overview, edit])
+        anchor.removeAttribute('href');
     }
     link.querySelector('span').textContent = label;
     link.setAttribute('aria-label', label);

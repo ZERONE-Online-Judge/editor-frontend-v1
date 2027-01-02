@@ -189,6 +189,14 @@ class SiteNavigation extends HTMLElement {
     if (!Object.hasOwn(sections, product)) return;
     reserveActions(this.closest('header.zoj-header'), signal);
     const sub = sections[product];
+    const account =
+      product === 'sso' && window.location.pathname === '/account'
+        ? ''
+        : url('sso', '/account');
+    const accountLinks = [
+      ['내 프로필', account + '#overview'],
+      ['계정 관리', account + '#profile'],
+    ];
     const support = [
       ['문의', url(product, contacts[product]) + '?service=' + product],
       notice,
@@ -297,7 +305,7 @@ class SiteNavigation extends HTMLElement {
       if (product === 'admin')
         menuGroup('관리자', [link(['관리자 홈', url('admin', '/')])]);
       if (product === 'sso')
-        menuGroup('통합 계정', [link(['계정 관리', url('sso', '/account')])]);
+        menuGroup('통합 계정', accountLinks.map((item) => link(item)));
       menuGroup(guide, grouped.get(guide) || []);
       menuGroup(
         '고객 지원',
@@ -315,7 +323,7 @@ class SiteNavigation extends HTMLElement {
           '문제집 / 문제 목록 / ' + title,
           url('problems', path),
         ]),
-        ['계정 관리', url('sso', '/account')],
+        ...accountLinks,
         ['개인정보처리방침', url('home', '/support/privacy/')],
       ];
       for (const [id, label] of products)
