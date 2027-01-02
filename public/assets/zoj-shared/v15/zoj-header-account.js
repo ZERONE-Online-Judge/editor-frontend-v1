@@ -31,7 +31,8 @@ template.innerHTML = `
       </a>
       <a class="zoj-header__account-edit">
         <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M14.5 4.5 19 9M4 20l4.2-.9L20 7.3a1.6 1.6 0 0 0-2.3-2.3L5 17z"/>
+          <path d="M9.8 2h4.4l.55 2.6 1.6.93 2.54-.83 2.2 3.8-2 1.78v3.44l2 1.78-2.2 3.8-2.54-.83-1.6.93-.55 2.6H9.8l-.55-2.6-1.6-.93-2.54.83-2.2-3.8 2-1.78v-3.44l-2-1.78 2.2-3.8 2.54.83 1.6-.93Z"/>
+          <circle cx="12" cy="12" r="3.2"/>
         </svg>
         계정 설정
       </a>
