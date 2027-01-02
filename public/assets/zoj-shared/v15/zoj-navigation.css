@@ -236,6 +236,20 @@ zoj-site-nav .zs-support {
   font-weight: 600;
   gap: 24px;
 }
+zoj-notice-badge:not([hidden]) {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  border-radius: 5px;
+  padding: 3px 5px;
+  background: #c02e53;
+  color: #fff;
+  font: 800 10px/1.1 var(--font-sans, sans-serif);
+  letter-spacing: .02em;
+}
+zoj-site-nav a > zoj-notice-badge {
+  margin-inline-start: 5px;
+}
 zoj-site-nav .zs-support:after {
   content: '';
   border-right: 1px solid var(--zs-line);

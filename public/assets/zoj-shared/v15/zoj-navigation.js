@@ -80,10 +80,97 @@ const icon = (d) =>
   '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' +
   d +
   '"/></svg>';
+// One snapshot for the header, mobile sheet, search and the notice list.
+// Navigation can remount on each route change, but the read queue belongs to the page.
+const noticeEndpoint = url('sso', '/api/header-session/notices');
+let noticeState = null;
+class NoticeBadge extends HTMLElement {
+  connectedCallback() {
+    this.render();
+  }
+  render() {
+    const id = this.getAttribute('notice-id');
+    const visible = id ? noticeState?.unread.has(id) : noticeState?.unread.size;
+    this.hidden = !visible;
+    this.textContent = visible ? 'NEW' : '';
+    this.setAttribute('data-no-i18n', '');
+    this.setAttribute('aria-label', id ? '읽지 않은 공지' : '읽지 않은 공지 있음');
+  }
+}
+if (!customElements.get('zoj-notice-badge'))
+  customElements.define('zoj-notice-badge', NoticeBadge);
+
+function trackNotices() {
+  if (!window.fetch) return;
+  const open = new Set();
+  let current = null;
+  let lastCheck = 0;
+  let checking = false;
+  async function load(id) {
+    const options = {
+      credentials: 'include',
+      cache: 'no-store',
+      signal: window.AbortSignal?.timeout?.(10000),
+    };
+    if (id) {
+      options.method = 'POST';
+      options.headers = { 'Content-Type': 'application/json' };
+      options.body = JSON.stringify({ notice_id: id, account_id: noticeState.account });
+      options.keepalive = true;
+    }
+    const response = await fetch(noticeEndpoint, options);
+    if (!response.ok) throw new Error('Notice status unavailable');
+    const data = (await response.json()).data;
+    if (!Array.isArray(data?.unread_ids)) throw new Error('Invalid notice status');
+    noticeState = { account: data.account_id, unread: new Set(data.unread_ids) };
+    lastCheck = Date.now();
+    document.querySelectorAll('zoj-notice-badge').forEach((item) => item.render());
+  }
+  async function update(refresh = false) {
+    if (checking) return;
+    checking = true;
+    try {
+      if (!lastCheck || refresh) await load();
+      if (current && !document.hidden) open.add(current);
+      // Serialize guest writes so each receipt includes the preceding cookie.
+      for (const id of open) {
+        open.delete(id);
+        if (noticeState.unread.has(id)) await load(id);
+      }
+    } catch {
+      // Leave the last confirmed badges in place. Retry on focus or the next poll.
+      lastCheck = 0;
+      open.clear();
+    } finally {
+      checking = false;
+    }
+  }
+  if (window.location.origin === url('home', '')) {
+    window.addEventListener('zoj:notice-open', ({ detail }) => {
+      current = detail;
+      if (!current || document.hidden) return;
+      open.add(current);
+      void update();
+    });
+  }
+  function refresh() {
+    if (document.hidden) return;
+    const stale = Date.now() - lastCheck > 1000;
+    if (stale || current) void update(stale);
+  }
+  window.addEventListener('focus', refresh);
+  document.addEventListener('visibilitychange', refresh);
+  window.addEventListener('pageshow', refresh);
+  window.setInterval(refresh, 60_000);
+  refresh();
+}
+trackNotices();
+
 function link([title, href], active = false) {
   const a = document.createElement('a');
   a.href = href;
   a.textContent = title;
+  if (href === notice[1]) a.append(document.createElement('zoj-notice-badge'));
   if (active) a.setAttribute('aria-current', 'page');
   return a;
 }
